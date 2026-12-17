@@ -118,8 +118,8 @@
           ${errMsg ? `<div class="om-err" role="alert">${esc(errMsg)}</div>` : ''}
           <form id="stuLoginForm">
             <div class="om-field">
-              <label for="stuId">Login ID or Mobile Number</label>
-              <input id="stuId" required autocomplete="username" placeholder="e.g. ananya101 or 9876543210">
+              <label for="stuId">Login ID, Email ID, or Contact Number</label>
+              <input id="stuId" required autocomplete="username" placeholder="e.g. ananya101, email, or 9876543210">
             </div>
             ${pinMode === 'num' ? `
               <div class="om-field">
@@ -334,8 +334,12 @@
               </select>
             </div>
             <div class="om-field">
-              <label for="suMobile">Mobile Number (Parent's number for under-18s)</label>
-              <input id="suMobile" type="tel" required placeholder="10-digit mobile number">
+              <label for="suEmail">Email ID</label>
+              <input id="suEmail" type="email" required autocomplete="email" placeholder="e.g. learner@gmail.com">
+            </div>
+            <div class="om-field">
+              <label for="suMobile">Contact Number (Parent's number for under-18s)</label>
+              <input id="suMobile" type="tel" required inputmode="numeric" minlength="10" maxlength="15" placeholder="10-digit mobile number">
             </div>
             <div class="om-field">
               <label for="suBranch">Omega Tech Branch</label>
@@ -367,6 +371,7 @@
         try {
           const res = await global.OMEGA_API.quickRegister({
             name: root.querySelector('#suName').value,
+            email: root.querySelector('#suEmail').value,
             mobile: root.querySelector('#suMobile').value,
             gradeOrProfession: root.querySelector('#suGrade').value,
             branchId: root.querySelector('#suBranch').value,

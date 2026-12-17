@@ -9,7 +9,8 @@ body.student-mode button:disabled{cursor:default}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .mut{color:var(--mut)}.c{text-align:center;justify-content:center}
 /* top bar */
-.top{position:sticky;top:0;z-index:20;background:var(--top);border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
+.top{position:sticky;top:0;z-index:20;background:var(--top);border-bottom:1px solid var(--line);backdrop-filter:blur(10px);padding-top:env(safe-area-inset-top,0px)}
+.is-capacitor-android .top{padding-top:max(36px,env(safe-area-inset-top,36px))}
 .topin{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:10px 16px}
 .brand{display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;text-align:left}
 .brand svg{flex:none}

@@ -26,6 +26,7 @@ body.admin-mode h1, body.admin-mode h2, body.admin-mode h3 {
   background: #fff;
   border-right: 1px solid #e5e1f0;
   padding: 18px 14px;
+  padding-top: max(18px, env(safe-area-inset-top, 18px));
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -33,6 +34,10 @@ body.admin-mode h1, body.admin-mode h2, body.admin-mode h3 {
   top: 0;
   height: 100vh;
   overflow-y: auto;
+}
+
+.is-capacitor-android .adm-side {
+  padding-top: max(38px, env(safe-area-inset-top, 38px));
 }
 
 @media (max-width: 960px) {

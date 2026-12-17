@@ -448,13 +448,16 @@
     async loginStudent(identifier, pin) {
       await initCloudSync();
       const idf = String(identifier || '').trim().toLowerCase();
+      const idfDigits = idf.replace(/\D/g, '');
       const p = String(pin || '').trim().toLowerCase();
       const db = getDB();
       const st = db.students.find(s =>
-        (s.username.toLowerCase() === idf || String(s.mobile || '').replace(/\D/g, '') === idf.replace(/\D/g, '')) &&
+        (s.username.toLowerCase() === idf ||
+          (s.email && s.email.toLowerCase() === idf) ||
+          (idfDigits.length >= 7 && String(s.mobile || '').replace(/\D/g, '') === idfDigits)) &&
         (String(s.pin).toLowerCase() === p || String(s.picturePin || '').toLowerCase() === p)
       );
-      if (!st) throw new Error('Wrong Login ID/mobile or password. Please try again.');
+      if (!st) throw new Error('Wrong Login ID / Email / Contact Number or Password. Please try again.');
       if (st.status === 'pending') throw new Error('Your account is waiting for teacher approval.');
       if (st.status === 'inactive') throw new Error('Your account has been deactivated. Please contact your teacher.');
       const safe = Object.assign({ role: 'student' }, clone(st));
@@ -502,8 +505,23 @@
       return { student: safe, batch: clone(batch) };
     },
 
-    async quickRegister({ name, gradeOrProfession, mobile, branchId, username: customUser, pin }) {
+    async quickRegister({ name, gradeOrProfession, mobile, email, branchId, username: customUser, pin }) {
+      await initCloudSync();
       const db = getDB();
+      const cleanMobile = String(mobile || '').trim();
+      const mobileDigits = cleanMobile.replace(/\D/g, '');
+      const cleanEmail = String(email || '').trim().toLowerCase();
+
+      if (mobileDigits.length < 10) {
+        throw new Error('Please enter a valid 10-digit contact number.');
+      }
+      if (db.students.some(s => String(s.mobile || '').replace(/\D/g, '') === mobileDigits)) {
+        throw new Error('Number already exist. Please sign in with your existing account or use a different contact number.');
+      }
+      if (cleanEmail && db.students.some(s => s.email && s.email.toLowerCase() === cleanEmail)) {
+        throw new Error('Email ID already exist. Please sign in with your existing account or use a different email.');
+      }
+
       const category = global.OMEGA_SCORING.mapGradeToCategory(gradeOrProfession);
       const batch = db.batches.find(b => b.category === category && b.active !== false) || db.batches[0] || null;
       const base = (customUser || name).toLowerCase().replace(/[^a-z0-9_.-]/g, '');
@@ -520,7 +538,8 @@
         role: 'student',
         name: name.trim(),
         username,
-        mobile: String(mobile || '').trim(),
+        email: cleanEmail,
+        mobile: cleanMobile,
         grade: String(gradeOrProfession || '').trim(),
         pin: password,
         picturePin: '',
@@ -1068,6 +1087,10 @@
       const added = [];
       for (const r of rows) {
         if (!r.name) continue;
+        const mDigits = String(r.mobile || '').replace(/\D/g, '');
+        if (mDigits.length >= 10 && db.students.some(s => String(s.mobile || '').replace(/\D/g, '') === mDigits)) {
+          throw new Error(`Number already exist (${r.mobile}). Duplicate contact numbers are not allowed.`);
+        }
         const username = (r.username || (r.name.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 9) + Math.floor(100 + Math.random() * 900)));
         const st = {
           id: uid('stu'),

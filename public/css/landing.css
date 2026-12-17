@@ -33,20 +33,35 @@
   position: sticky;
   top: 0;
   z-index: 30;
-  background: rgba(255, 255, 255, .94);
+  background: rgba(255, 255, 255, .96);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--om-line);
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.is-capacitor-android .om-nav {
+  padding-top: max(36px, env(safe-area-inset-top, 36px));
 }
 
 .om-nav-in {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 12px 20px;
+  padding: 10px 18px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
+}
+
+@media (max-width: 640px) {
+  .om-nav-in {
+    justify-content: center;
+    padding: 10px 16px;
+  }
+  .om-nav-actions {
+    display: none;
+  }
 }
 
 .om-brand {
