@@ -1,0 +1,27 @@
+{
+  "name": "omega-tech-english-lab",
+  "version": "1.0.0",
+  "description": "Omega Tech English Lab — Spoken English PWA & Native Android App",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/verify-build.js",
+    "test": "node tests/acceptance.test.js",
+    "cap:sync": "npx cap sync android",
+    "cap:open": "npx cap open android",
+    "android:debug": "cd android && gradlew.bat assembleDebug",
+    "android:release-apk": "cd android && gradlew.bat assembleRelease",
+    "android:release-aab": "cd android && gradlew.bat bundleRelease"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/app": "^7.0.0",
+    "@capacitor/browser": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/keyboard": "^7.0.0",
+    "@capacitor/splash-screen": "^7.0.0",
+    "@capacitor/status-bar": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.0"
+  }
+}

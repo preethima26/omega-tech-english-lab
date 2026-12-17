@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Omega Tech English Lab — Spoken English Platform</title>
+  <meta name="description" content="Omega Tech English Lab: 45-day voice-powered spoken English platform with Student Portal and Admin/Teacher ability tracking.">
+  <meta name="theme-color" content="#5b21b6">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Omega Lab">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/landing.css?v=13">
+  <link rel="stylesheet" href="css/student.css?v=13">
+  <link rel="stylesheet" href="css/admin.css?v=13">
+  <style>
+    .om-splash{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:radial-gradient(circle at 50% 35%,#6d28d9 0%,#3b0764 58%,#17092b 100%);color:#fff;font-family:'Outfit','Inter',system-ui,sans-serif;text-align:center;padding:24px;transition:opacity .45s ease,visibility .45s ease}
+    .om-splash.hide{opacity:0;visibility:hidden;pointer-events:none}
+    .om-splash-ring{position:relative;width:132px;height:132px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.12);box-shadow:0 0 40px rgba(167,139,250,.45)}
+    .om-splash-ring::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:3px solid transparent;border-top-color:#f59e0b;border-right-color:#c4b5fd;animation:omSpin 1.2s linear infinite}
+    .om-splash-ring img{width:104px;height:104px;object-fit:contain;border-radius:24px;background:#fff;padding:6px;box-shadow:0 8px 24px rgba(0,0,0,.35);animation:omPulse 2s ease-in-out infinite}
+    .om-splash h1{margin:6px 0 0;font-size:clamp(22px,4vw,30px);letter-spacing:.04em;font-weight:800}
+    .om-splash p{margin:0;font-size:14px;color:#ddd6fe;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+    .om-splash-bar{width:min(220px,70vw);height:5px;border-radius:999px;background:rgba(255,255,255,.18);overflow:hidden;margin-top:6px}
+    .om-splash-bar i{display:block;height:100%;width:45%;border-radius:999px;background:linear-gradient(90deg,#f59e0b,#e9d5ff,#f59e0b);animation:omSlide 1.1s ease-in-out infinite}
+    @keyframes omSpin{to{transform:rotate(360deg)}}
+    @keyframes omPulse{50%{transform:scale(1.04)}}
+    @keyframes omSlide{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
+    @media(prefers-reduced-motion:reduce){.om-splash-ring::before,.om-splash-ring img,.om-splash-bar i{animation:none}}
+  </style>
+</head>
+<body class="om-landing-body">
+  <div id="omSplash" class="om-splash" role="status" aria-live="polite">
+    <div class="om-splash-ring">
+      <img src="assets/omega-logo.jpg" alt="Omega Tech Logo">
+    </div>
+    <h1>OMEGA TECH ENGLISH LAB</h1>
+    <p>Knowledge · Skills · Excellence</p>
+    <div class="om-splash-bar"><i></i></div>
+  </div>
+  <div id="app"></div>
+
+  <!-- Firebase SDKs (Live Cloud Firestore Sync) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <script src="js/config.js?v=13"></script>
+  <script src="js/seed-data.js?v=13"></script>
+  <script src="js/scoring.js?v=13"></script>
+  <script src="js/api.js?v=13"></script>
+  <script src="js/landing.js?v=13"></script>
+  <script src="js/engine.js?v=13"></script>
+  <script src="js/admin/overview.js?v=13"></script>
+  <script src="js/admin/batches.js?v=13"></script>
+  <script src="js/admin/learner.js?v=13"></script>
+  <script src="js/admin/assessments.js?v=13"></script>
+  <script src="js/admin/reports.js?v=13"></script>
+  <script src="js/admin/management.js?v=13"></script>
+  <script src="js/admin/admin.js?v=13"></script>
+  <script src="js/app.js?v=13"></script>
+  <script src="js/mobile.js?v=13"></script>
+</body>
+</html>

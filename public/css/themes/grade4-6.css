@@ -1,0 +1,3 @@
+/* Theme for grade4-6 (extracted verbatim from Word_Explorers_Grade_4-6.html) */
+:root{color-scheme:light;--bg:#eefaf4;--top:rgba(238,250,244,.92);--card:#fff;--card2:#e1f6ec;--line:#bfe3d1;--ink:#123329;--mut:#55756a;--pri:#0f8f6f;--pri2:#0b7a5e;--onpri:#fff;--acc:#ff5a4e;--onacc:#fff;--soft:#d8f3e7;--okc:#138a4c;--oks:#dcf6e6;--badc:#d7263d;--bads:#ffe3e6;--mic:#ff5a4e;--fh:'Baloo 2',Nunito,sans-serif;--fb:Nunito,system-ui,sans-serif;--fs:16.5px;--r1:22px;--r2:14px;--hero:linear-gradient(135deg,#0f8f6f 0,#14b48a 60%,#7b2ff7 140%);--heroink:#fff;--ringbg:rgba(255,255,255,.25);--ringc:#ffd23f;--sh:0 10px 30px rgba(15,143,111,.25);--bsh:0 4px 0 #066b52}
+.hero .cont .pill{background:#ffe9e6;color:#c2372c}

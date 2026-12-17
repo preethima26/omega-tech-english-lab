@@ -1,0 +1,4 @@
+/* Theme for grade1-3 (extracted verbatim from Little_Speakers_Grade_1-3.html) */
+:root{color-scheme:light;--bg:#fff7e0;--top:rgba(255,247,224,.92);--card:#fff;--card2:#fff3c9;--line:#f1dca0;--ink:#2b1a4a;--mut:#7a6a93;--pri:#7b2ff7;--pri2:#6a1fe0;--onpri:#fff;--acc:#ff8a00;--onacc:#fff;--soft:#efe5ff;--okc:#18a058;--oks:#e3f8ec;--badc:#e5383b;--bads:#ffe5e5;--mic:#ff4f9a;--fh:Fredoka,Nunito,sans-serif;--fb:Nunito,system-ui,sans-serif;--fs:17px;--r1:26px;--r2:16px;--hero:linear-gradient(160deg,#ffd23f 0,#ffb21e 100%);--heroink:#2b1a4a;--ringbg:rgba(43,26,74,.12);--ringc:#7b2ff7;--sh:0 8px 0 #e19a00;--bsh:0 4px 0 #4b12a8}
+.hero::after{content:"☁️      ⭐      ☁️";position:absolute;top:8px;right:20px;font-size:30px;opacity:.6}
+.tile{min-height:104px}.op,.bin,.mb2{font-size:1.1em}.target{font-size:clamp(26px,4vw,36px)}

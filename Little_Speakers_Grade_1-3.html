@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Little Speakers – Spoken English Lab (Grades 1–3)</title>
+<meta name="claude:search" content="A playful spoken English lab app for children in grades 1 to 3 with Ollie the Owl. Forty-five lab days over two months mix short picture lessons with speaking games: listen and repeat with the microphone, tap-to-build sentences, matching, sound pairs, role-plays and talk timers. Bright sunny colours, stars, badges and a certificate. Also called a kids English speaking practice app.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs,16px)/1.55 var(--fb);overflow-x:clip;min-height:100vh}
+h1,h2,h3{font-family:var(--fh);font-weight:var(--hw,700);line-height:1.1;margin:0 0 .3em}
+button{font:inherit;color:inherit;cursor:pointer}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.mut{color:var(--mut)}.c{text-align:center;justify-content:center}
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:var(--top);border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
+.topin{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:10px 16px}
+.brand{display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;text-align:left}
+.brand svg{flex:none}
+.brand b{display:block;font:var(--hw,700) 19px/1.1 var(--fh)}
+.brand small{display:block;font-size:12px;color:var(--mut)}
+.nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.nav button{background:none;border:0;border-radius:var(--r2);padding:8px 14px;font-weight:700;color:var(--mut);min-height:40px}
+.nav button.on{background:var(--pri);color:var(--onpri)}
+.hud{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:14px;font-weight:700;white-space:nowrap}
+.chip b{color:var(--acc2,var(--acc))}
+.vb{font-size:12px;font-weight:800;border-radius:999px;padding:4px 10px;border:1px solid var(--line);white-space:nowrap}
+.vb.ok{color:var(--okc);border-color:var(--okc)}.vb.off{color:var(--mut)}
+#snd{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:800;min-height:32px}
+main{max-width:1240px;margin:0 auto;padding:18px 16px 50px}
+/* buttons */
+.btn{background:var(--pri);color:var(--onpri);border:0;border-radius:var(--r2);padding:11px 20px;font-weight:800;min-height:44px;box-shadow:var(--bsh,none);transition:transform .08s}
+.btn:active{transform:translateY(2px)}
+.btn:disabled{opacity:.45}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.btn.big{font-size:1.15em;padding:14px 26px}
+.btn.sm{padding:6px 12px;min-height:36px;font-size:14px}
+.lnk{background:none;border:0;color:var(--pri2,var(--pri));font-weight:800;padding:6px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:center;background:var(--hero);color:var(--heroink,var(--ink));border-radius:var(--r1);padding:28px;position:relative;overflow:hidden;box-shadow:var(--sh)}
+@media(max-width:820px){.hero{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.05}
+.kick{font-weight:800;margin:0 0 4px;opacity:.85}
+.lead{font-size:1.1em;margin:0 0 14px;opacity:.9;max-width:60ch}
+.masc{font-size:64px;line-height:1;margin-bottom:6px;animation:bob 3s ease-in-out infinite;display:inline-block}
+.masc.sm{font-size:54px}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-4deg)}}
+.cont{background:var(--card);color:var(--ink);border-radius:var(--r1);padding:16px 18px;margin-top:12px;border:1px solid var(--line)}
+.cont h2{font-size:1.45em;margin:6px 0 2px}.cont p{margin:0 0 12px;color:var(--mut)}
+.pill{display:inline-block;background:var(--soft);color:var(--pri2,var(--pri));border-radius:999px;padding:3px 10px;font-size:13px;font-weight:800}
+.hside{display:flex;flex-direction:column;align-items:center;gap:14px}
+.ring .rb{fill:none;stroke:var(--ringbg,rgba(255,255,255,.25));stroke-width:14}
+.ring .rf{fill:none;stroke:var(--ringc,var(--acc));stroke-width:14;stroke-linecap:round;transition:stroke-dashoffset 1s}
+.ring .rt{font:800 30px var(--fh);fill:currentColor}.ring .rs{font:700 12px var(--fb);fill:currentColor;opacity:.75}
+.lvbox{background:var(--card);color:var(--ink);border-radius:var(--r2);padding:10px 14px;width:min(260px,100%);border:1px solid var(--line)}
+.lvbox span{font-size:12px;color:var(--mut);font-weight:800}.lvbox b{display:block;font:var(--hw,700) 1.2em var(--fh)}
+.bar{height:9px;background:var(--soft);border-radius:9px;overflow:hidden;margin:6px 0 2px}.bar i{display:block;height:100%;background:var(--acc);border-radius:9px}
+.lvbox small{color:var(--mut);font-size:13px}
+.namef{margin:0 0 6px}.namef label{display:block;font-weight:800;margin-bottom:4px}
+.namef div{display:flex;gap:8px;max-width:420px}
+input{font:inherit;font-size:16px;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:var(--r2);padding:9px 12px;flex:1}
+/* sections */
+.sec{margin-top:28px}
+.sh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 14px;margin-bottom:12px}
+.sh h2{font-size:clamp(22px,3vw,30px);margin:0}.pt{font-size:clamp(30px,4.5vw,44px);margin:0;width:100%}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.flow div{background:var(--card);border:1px solid var(--line);border-radius:var(--r2);padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.flow span{font-size:26px;line-height:1}.flow b{font-family:var(--fh);font-size:1.08em}.flow small{color:var(--mut);font-size:14px}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.mod{position:relative;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:var(--r1);padding:14px;display:flex;flex-direction:column;gap:3px;transition:transform .12s,border-color .12s}
+.mod:hover{transform:translateY(-3px);border-color:var(--pri)}.mod.on{border-color:var(--acc)}
+.mod b{font-family:var(--fh);font-size:1.12em}.mod small{color:var(--mut);font-size:14px}
+.me{font-size:30px;line-height:1}
+.bdg{position:absolute;top:10px;right:10px;font-size:12px;font-weight:800;background:var(--acc);color:var(--onacc,#fff);border-radius:999px;padding:2px 8px}
+.gymrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.gcard{text-align:left;background:var(--card2,var(--card));border:2px solid var(--line);border-radius:var(--r1);padding:14px;display:flex;flex-direction:column;gap:3px}
+.gcard:hover{border-color:var(--acc)}.gcard span{font-size:30px;line-height:1}.gcard b{font-family:var(--fh);font-size:1.1em}.gcard small{color:var(--mut);font-size:14px}
+.gymrow.big .gcard{padding:22px}
+/* journey */
+.jm{background:var(--card);border:1px solid var(--line);border-radius:var(--r1);padding:16px;margin-bottom:14px}
+.jh{display:flex;gap:12px;align-items:center;margin-bottom:12px}.jh b{font-family:var(--fh);font-size:1.2em;display:block}.jh small{color:var(--mut)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.tile{text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:var(--r2);padding:9px 10px;display:flex;flex-direction:column;gap:2px;min-height:96px}
+.tile b{font:800 1.25em var(--fh);color:var(--pri2,var(--pri))}.tile small{font-size:13px;line-height:1.25;flex:1}
+.tile em{font-style:normal;font-size:12px;font-weight:800;color:var(--acc)}
+.tile.done{border-color:var(--okc);background:var(--oks)}.tile.cur{border-color:var(--acc);box-shadow:0 0 0 3px var(--soft)}
+.tile:hover{border-color:var(--pri)}
+.stars{color:#f5b301;letter-spacing:1px;font-size:15px}.stars i{color:var(--line);font-style:normal}
+/* stats */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.kpis div{background:var(--card);border:1px solid var(--line);border-radius:var(--r2);padding:12px 14px}
+.kpis small{display:block;color:var(--mut);font-size:13px;font-weight:700}.kpis b{font:var(--hw,700) 1.7em var(--fh2,var(--fh))}
+.kpis.sm b{font-size:1.3em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r1);padding:18px;margin-bottom:14px;box-shadow:var(--sh2,none)}
+.spark{display:flex;align-items:flex-end;gap:4px;height:120px;border-bottom:1px solid var(--line)}
+.spark i{flex:1;background:var(--pri);border-radius:4px 4px 0 0;min-height:4px}
+.bdgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.bdgs div{border:2px dashed var(--line);border-radius:var(--r2);padding:10px;text-align:center;opacity:.55}
+.bdgs div.got{opacity:1;border-style:solid;border-color:var(--acc)}
+.bdgs span{font-size:34px;display:block}.bdgs b{display:block;font-size:14px}.bdgs small{color:var(--mut)}
+/* player */
+.player{max-width:820px;margin:0 auto}
+.ptop{display:flex;align-items:center;gap:12px}
+.pt2{flex:1}.pt2 small{display:block;color:var(--mut);font-weight:700;font-size:13px}.pt2 b{font:var(--hw,700) 1.25em var(--fh)}
+.pc{font-weight:800;color:var(--mut)}
+.steps{display:flex;gap:5px;margin:10px 0 12px}.steps i{flex:1;height:8px;border-radius:8px;background:var(--line)}
+.steps i.d{background:var(--okc)}.steps i.c{background:var(--acc)}
+.steps i.k-learn.c,.steps i.k-learn.d{background:var(--pri)}
+.obj{background:var(--soft);border-radius:var(--r2);padding:10px 14px;margin:0 0 12px}
+.stage{min-height:300px}
+.kind{display:inline-block;font-size:13px;font-weight:800;color:var(--pri2,var(--pri));background:var(--soft);border-radius:999px;padding:3px 10px;margin-bottom:8px}
+.stage h2{font-size:clamp(22px,3vw,30px)}
+.pnav{display:flex;justify-content:space-between;margin-top:12px}
+.lbody{font-size:1.06em}.lbody p{margin:.4em 0}.lbody ul{margin:.4em 0;padding-left:1.2em}.lbody li{margin:.25em 0}
+.lbody table{border-collapse:collapse;width:100%;margin:.5em 0;font-size:.95em}.lbody td,.lbody th{border:1px solid var(--line);padding:6px 8px;text-align:left}.lbody th{background:var(--soft)}
+.lbody .tip{background:var(--soft);border-radius:var(--r2);padding:8px 12px}
+.lbody b{color:var(--pri2,var(--pri))}
+.ex{display:flex;flex-direction:column;gap:6px;margin-top:12px}.ex small{color:var(--mut);font-weight:800}
+.exb{display:flex;gap:8px;align-items:center;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:var(--r2);padding:8px 12px;font-weight:700}
+.exb:hover{border-color:var(--pri)}
+.spk,.mic{border:0;border-radius:var(--r2);padding:10px 16px;font-weight:800;min-height:44px}
+.spk{background:var(--soft);color:var(--pri2,var(--pri))}
+.spk.speaking{outline:3px solid var(--acc)}
+.spk.big{font-size:1.2em;padding:14px 26px}
+.q .spk{padding:2px 8px;min-height:30px;font-size:14px;vertical-align:middle}
+.target .spk{padding:2px 8px;min-height:30px;font-size:15px}
+.mic{background:var(--mic,var(--acc));color:#fff;display:inline-flex;gap:8px;align-items:center}
+.mic.rec{background:var(--okc);animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px transparent,0 0 0 4px var(--soft)}}
+.cnt{color:var(--mut);font-weight:800;margin:0;font-size:14px}
+.target{font:var(--hw,700) clamp(22px,3.4vw,32px)/1.3 var(--fh);margin:10px 0;text-align:center}
+.target.sm{font-size:clamp(18px,2.6vw,24px);text-align:left}
+.target.hid{filter:blur(7px);user-select:none}
+.wok{color:var(--okc)}.wno{color:var(--badc);text-decoration:underline wavy}
+.heard{min-height:24px;text-align:center;color:var(--mut)}
+.g{color:var(--okc)}.r{color:var(--badc)}
+.fb{font-weight:800}.big2{font:800 44px var(--fh);margin:8px 0;text-align:center}
+.q{font-size:1.25em;font-weight:700;margin:8px 0 12px}
+.blank{display:inline-block;min-width:60px;border-bottom:3px solid var(--acc);color:transparent}
+.ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.op,.bin,.mb2{background:var(--bg);border:2px solid var(--line);border-radius:var(--r2);padding:12px;font-weight:700;min-height:48px;text-align:left}
+.op:hover:not(:disabled),.bin:hover:not(:disabled),.mb2:hover:not(:disabled){border-color:var(--pri)}
+.op.g,.bin.g,.mb2.g{border-color:var(--okc);background:var(--oks);color:var(--ink)}
+.op.r,.bin.r{border-color:var(--badc);background:var(--bads);color:var(--ink)}
+.why{min-height:24px;margin-top:10px}
+.ansl{min-height:62px;border:2px dashed var(--line);border-radius:var(--r2);padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.ph{color:var(--mut)}
+.pool{display:flex;flex-wrap:wrap;gap:6px}
+.wt{background:var(--card2,var(--soft));border:2px solid var(--line);border-radius:10px;padding:8px 12px;font-weight:800;min-height:44px}
+.wt.a{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mt>div{display:flex;flex-direction:column;gap:8px}
+.mb2.sel{border-color:var(--acc);box-shadow:0 0 0 3px var(--soft)}
+.shake{animation:shk .4s}@keyframes shk{25%{translate:-6px 0}75%{translate:6px 0}}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:10px}.bin{text-align:center;font-size:1.1em}
+.scene{background:var(--soft);border-radius:var(--r2);padding:10px 14px;margin:0 0 10px;font-weight:700}
+.chat{display:flex;flex-direction:column;gap:8px;max-height:340px;overflow:auto;padding:4px}
+.bub{max-width:82%;border-radius:16px;padding:8px 12px}.bub small{display:block;font-size:12px;font-weight:800;opacity:.7}
+.bub.them{background:var(--bg);border:1px solid var(--line);align-self:flex-start}
+.bub.me{background:var(--pri);color:var(--onpri);align-self:flex-end}
+.mine{border-top:1px solid var(--line);margin-top:10px;padding-top:10px}.mine small{font-weight:800;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.chips span{background:var(--soft);border-radius:999px;padding:4px 10px;font-size:14px;font-weight:700}
+.timer{text-align:center;margin:12px 0}.timer b{display:block;font:800 64px/1 var(--fh2,var(--fh));color:var(--pri2,var(--pri))}.timer small{color:var(--mut)}
+.live{min-height:48px;background:var(--bg);border-radius:var(--r2);padding:8px 12px;color:var(--mut)}
+.done{text-align:center}.done .stars{font-size:38px}
+.mb{background:var(--soft);border-radius:var(--r2);padding:8px;font-weight:800}
+.hw{text-align:left;background:var(--bg);border:2px dashed var(--acc);border-radius:var(--r2);padding:12px 16px;margin:14px 0}
+.hw h3{margin:0 0 4px;font-size:1.1em}.hw p{margin:0 0 8px}.hw label{font-weight:800;display:flex;gap:8px;align-items:center}
+.hw input{flex:none;width:22px;height:22px}
+.done .row{justify-content:center}
+.cert{max-width:720px;margin:20px auto;text-align:center;background:var(--card);border:8px double var(--pri);border-radius:var(--r1);padding:36px 24px}
+.cert .ck{font:800 22px var(--fh);color:var(--pri);letter-spacing:.05em}.cert h1{font-size:clamp(32px,6vw,52px);color:var(--pri2,var(--pri));margin:10px 0}.cs .stars{font-size:34px}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 16px;z-index:70;max-width:90vw;font-weight:700}
+.conf{position:fixed;top:-30px;font-size:26px;z-index:60;pointer-events:none;animation:fall 2.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.foot{max-width:1240px;margin:0 auto;padding:18px 16px 30px;color:var(--mut);font-size:13px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
+@media(max-width:600px){.hud .chip.lv{display:none}.nav{margin-left:0;width:100%;flex-wrap:nowrap}.nav button{flex:1;padding:8px 4px;white-space:nowrap;font-size:13.5px}.hero{padding:20px}.mt{grid-template-columns:1fr 1fr}.target{font-size:22px}}
+.namef .btn{background:var(--acc);color:var(--onacc,#fff);box-shadow:none}
+
+:root{color-scheme:light;--bg:#fff7e0;--top:rgba(255,247,224,.92);--card:#fff;--card2:#fff3c9;--line:#f1dca0;--ink:#2b1a4a;--mut:#7a6a93;--pri:#7b2ff7;--pri2:#6a1fe0;--onpri:#fff;--acc:#ff8a00;--onacc:#fff;--soft:#efe5ff;--okc:#18a058;--oks:#e3f8ec;--badc:#e5383b;--bads:#ffe5e5;--mic:#ff4f9a;--fh:Fredoka,Nunito,sans-serif;--fb:Nunito,system-ui,sans-serif;--fs:17px;--r1:26px;--r2:16px;--hero:linear-gradient(160deg,#ffd23f 0,#ffb21e 100%);--heroink:#2b1a4a;--ringbg:rgba(43,26,74,.12);--ringc:#7b2ff7;--sh:0 8px 0 #e19a00;--bsh:0 4px 0 #4b12a8}
+.hero::after{content:"☁️      ⭐      ☁️";position:absolute;top:8px;right:20px;font-size:30px;opacity:.6}
+.tile{min-height:104px}.op,.bin,.mb2{font-size:1.1em}.target{font-size:clamp(26px,4vw,36px)}</style></head><body>
+<header class="top"><div class="topin">
+<button class="brand" data-v="home" aria-label="Home"><svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="20" fill="#5b21b6"/><text x="21" y="22" text-anchor="middle" dominant-baseline="central" font-family="Georgia,serif" font-size="24" font-weight="700" fill="#fff">Ω</text></svg><span><b id="apn"></b><small id="aps"></small></span></button>
+<nav class="nav" aria-label="Main"><button data-v="home">🏠 Home</button><button data-v="journey">🗺️ Journey</button><button data-v="gym">💪 Gym</button><button data-v="stats">📊 Progress</button></nav>
+<div class="hud"><span class="chip">⭐ XP <b id="hxp">0</b></span><span class="chip">🔥 <b id="hst">0</b></span><span class="chip lv">🏅 <b id="hlv"></b></span><span class="vb" id="vb">…</span><button id="snd" aria-pressed="true">🔊</button></div>
+</div></header>
+<main id="main"><p style="padding:40px;text-align:center">Loading your lab…</p></main>
+<footer class="foot"><span>OMEGA TECH · Knowledge · Skills · Excellence</span><span>+91 87542 63141 · omegatechpvt@gmail.com · www.omegatechs.in</span><span>Voice scoring works in Chrome and the Claude desktop app.</span></footer>
+<script>const L=(t,h,e)=>['learn',t,h,e||[]],S=(t,a)=>['say',t,a],Q=(t,a)=>['mcq',t,a],B=(t,a)=>['build',t,a],M=(t,a)=>['match',t,a],O=(t,b,a)=>['sort',t,b,a],PR=(t,a)=>['pairs',t,a],R=(t,sc,tu,who)=>['role',t,sc,tu,who],T=(t,p,s,h)=>['talk',t,p,s,h],D=(t,o,w,hw,...s)=>({t,o,w,hw,s});
+
+window.APP={id:'g13',title:'Little Speakers',sub:'Spoken English Lab · Grades 1–3',tagline:'Listen, speak, play and shine! 45 fun lab days with Ollie the Owl.',
+mascot:'🦉',voice:'buttery',voice2:'airy',wpm:45,nameAsk:'What is your name, little star?',namePh:'Type your name',
+greet:n=>n?'Hoot hoot, '+n+'! 👋':'Hoot hoot, friend! 👋',
+cheer:['Good try! 🌱','Super job! 🌟','WOW! Star speaker! 🏆'],praise:['Hoot hoot! Perfect!','Super star!','Yay! Well said!','Clap clap! 👏','You did it!'],
+confetti:['🎉','⭐','🦉','🍭','🎈','✨'],
+levels:[[0,'Little Egg 🥚'],[150,'Baby Owl 🐣'],[400,'Chirpy Chick 🐤'],[800,'Brave Bird 🐦'],[1300,'Clever Owl 🦉'],[2000,'Star Speaker 🌟'],[2800,'English Champion 🏆']],
+flow:[['☀️','Warm-up','Say a tongue twister'],['📘','Learn','Ollie shows you'],['🎮','Play lab','Games, match & build'],['🎤','Speak lab','Say it out loud'],['📝','Home task','Practise with family']],
+gym:[['👅','Tongue twister fun','Say 5 silly twisters'],['⏱️','Talk timer','Talk for 30 seconds'],['👂','Sound ears','Which word did you hear?'],['🧠','Quiz party','10 quick questions']],
+modules:[{n:'Hello English!',d:[1,7],e:'👋',f:'Hello, my name, naming words, a / an, fun sounds'},{n:'Action Words',d:[8,15],e:'🏃',f:'My day, doing words, yesterday, tomorrow, questions'},{n:'Words Around Me',d:[16,22],e:'🏠',f:'Home & school words, magic words, shop, phone, snacks'},{n:'Talk & Tell',d:[23,30],e:'💬',f:'Big-bigger-biggest, I like, stories, picture talk'},{n:'Show & Share',d:[31,38],e:'🎒',f:'Polite talk, little notes, show and tell, circle time'},{n:'Super Star Speaker',d:[39,45],e:'🌟',f:'Star interview, fun debate, voice, star show'}],
+days:[
+D('Hello & Welcome!','Meet Ollie and show what English you know.','A big black bug bit a big black bear.','Tell your family 3 reasons you want to speak English.',
+ L('Welcome to Little Speakers!','<p>Hello! I am <b>Ollie the Owl<\/b> 🦉. Every day we will <b>listen<\/b>, <b>play<\/b> and <b>speak<\/b> English.<\/p><ul><li>👂 Listen to Ollie<\/li><li>🎮 Play the game<\/li><li>🎤 Tap the mic and talk<\/li><\/ul><p class="tip">Mistakes are OK! Every try makes you stronger. 💪<\/p>',['Hello, Ollie!','I want to speak English.']),
+ Q('My English Star Check',[['Which one is a greeting?',['Hello!','Table','Run'],0],['A cat says…',['Moo','Meow','Quack'],1],['How many legs do you have?',['Two','Ten','Six'],0],['What colour is the sky?',['Green','Blue','Pink'],1],['I ___ a student.',['am','is','are'],0]]),
+ S('Say with Ollie',['Hello!','My name is Ollie.','I like English.']),
+ M('Picture words',[['🍎','apple'],['🐶','dog'],['☀️','sun'],['📚','book']]),
+ T('Talk time','Say hello and tell Ollie your name. 🦉',30,['Hello!','My name is …','I am happy.'])),
+D('Hello, My Name Is…','Greet people and say 4–5 lines about yourself.','Six silly snakes sang songs.','Record yourself saying your introduction on a phone.',
+ L('Magic greetings','<p>We say <b>Good morning<\/b> to the teacher. We say <b>Hi!<\/b> to friends.<\/p><table><tr><th>Time<\/th><th>Say<\/th><\/tr><tr><td>🌅 Morning<\/td><td>Good morning!<\/td><\/tr><tr><td>🌞 Afternoon<\/td><td>Good afternoon!<\/td><\/tr><tr><td>🌙 Night<\/td><td>Good night!<\/td><\/tr><\/table>',['Good morning, teacher!','Hi, Ravi!','Good night, Amma!']),
+ Q('Which greeting?',[['It is 8 o’clock in the morning. You say…',['Good morning!','Good night!'],0],['You go to bed. You say…',['Good afternoon!','Good night!'],1],['You meet your friend. You say…',['Hi!','Bye!'],0]]),
+ L('Tell about me','<p>Say these lines about <b>you<\/b>:<\/p><ul><li>My name is <b>Anu<\/b>.<\/li><li>I am <b>seven<\/b> years old.<\/li><li>I study in <b>Class 2<\/b>.<\/li><li>I like <b>mangoes<\/b>.<\/li><li>My best friend is <b>Kavi<\/b>.<\/li><\/ul>',['My name is Anu.','I am seven years old.','I like mangoes.']),
+ B('Build the sentence',['My name is Anu.','I am seven years old.','I like to play.']),
+ R('Meet a new friend','You meet Bunny at the park. 🐰',[['Hi! I am Bunny. What is your name?','Hi Bunny! My name is Anu.'],['How old are you?','I am seven years old.'],['Nice to meet you!','Nice to meet you too!']],'Bunny 🐰')),
+D('Naming Words','Name things around you and make short sentences.','Red lorry, yellow lorry.','Say 10 sentences about your family: This is my…',
+ L('Naming words (nouns)','<p>A <b>naming word<\/b> tells the name of a person, animal, place or thing.<\/p><ul><li>👩 Person: teacher, mother<\/li><li>🐘 Animal: elephant, cat<\/li><li>🏫 Place: school, park<\/li><li>✏️ Thing: pencil, ball<\/li><\/ul>',['This is a pencil.','That is a ball.']),
+ O('Person or thing?',['Person 👩','Thing ✏️'],[['teacher',0],['pencil',1],['doctor',0],['ball',1],['baby',0],['bag',1]]),
+ L('He, she, it','<p>We can use small words instead of names.<\/p><ul><li>Ravi → <b>he<\/b><\/li><li>Meena → <b>she<\/b><\/li><li>The cat → <b>it<\/b><\/li><li>Ravi and Meena → <b>they<\/b><\/li><\/ul>',['Ravi is tall. He is tall.','Meena is kind. She is kind.']),
+ Q('Pick the small word',[['Ravi is my friend. ___ is funny.',['He','She','It'],0],['Meena sings. ___ sings well.',['He','She','It'],1],['The dog barks. ___ is loud.',['It','She','They'],0]]),
+ S('Say it',['This is my bag.','This is my mother.','She is kind.'])),
+D('I am · He is · They are','Describe yourself and others using am / is / are.','Fuzzy Wuzzy was a bear.','Describe 5 people at home: My father is tall…',
+ L('Am, is, are','<table><tr><th>Who<\/th><th>Use<\/th><\/tr><tr><td>I<\/td><td><b>am<\/b><\/td><\/tr><tr><td>He / She / It<\/td><td><b>is<\/b><\/td><\/tr><tr><td>We / You / They<\/td><td><b>are<\/b><\/td><\/tr><\/table>',['I am happy.','She is tall.','They are friends.']),
+ Q('Fill the gap',[['I ___ happy.',['am','is','are'],0],['The cat ___ small.',['am','is','are'],1],['We ___ friends.',['am','is','are'],2],['He ___ my brother.',['am','is','are'],1],['You ___ kind.',['am','is','are'],2]]),
+ L('Guess who?','<p>Ollie plays “Who am I?” 🦉<\/p><p>“I <b>am<\/b> big. I <b>am<\/b> grey. I have a long nose. Who am I?” 🐘<\/p><p>Say <b>No<\/b> sentences too: I <b>am not<\/b> sad.<\/p>',['I am big and grey.','I am not small.']),
+ M('Who am I?',[['I am yellow and I shine.','☀️ Sun'],['I am big and grey.','🐘 Elephant'],['I say moo.','🐄 Cow'],['I am green and I hop.','🐸 Frog']]),
+ T('Your turn: Who am I?','Pick an animal. Say 3 “I am…” lines. Let your friend guess!',30,['I am…','I have…','I can…'])),
+D('A, An, The','Use a / an / the with everyday things.','I saw a kitten eating chicken in the kitchen.','Name 15 things at home with a or an.',
+ L('A or an?','<p>Use <b>an<\/b> before a, e, i, o, u sounds. Use <b>a<\/b> before other sounds.<\/p><ul><li><b>an<\/b> apple 🍎, <b>an<\/b> egg 🥚, <b>an<\/b> owl 🦉<\/li><li><b>a<\/b> ball ⚽, <b>a<\/b> cat 🐱, <b>a<\/b> pen 🖊️<\/li><\/ul>',['an apple','a ball','an owl']),
+ O('A or an?',['a','an'],[['apple',1],['cat',0],['egg',1],['banana',0],['umbrella',1],['doll',0],['ice cream',1],['kite',0]]),
+ L('The','<p>Use <b>the<\/b> when we know which one.<\/p><p>I see <b>a<\/b> dog. <b>The<\/b> dog is brown.<\/p><p><b>The<\/b> sun, <b>the<\/b> moon, <b>the<\/b> sky — there is only one!<\/p>',['I have a ball. The ball is red.','Look at the moon!']),
+ Q('Choose',[['I have ___ orange.',['a','an'],1],['Look at ___ sun!',['a','the'],1],['She has ___ kite.',['a','an'],0]]),
+ S('Magic bag 🎒',['I have a pencil in my bag.','I have an eraser.','The pencil is blue.'])),
+D('Fun Sounds','Say tricky sounds clearly.','She sells sea shells by the sea shore.','Say today’s 10 sound words aloud every day.',
+ L('Sh or S?','<p>For <b>sh<\/b> 🤫 put your finger on your lips: <b>shhh<\/b>. For <b>s<\/b> 🐍 smile and hiss: <b>sss<\/b>.<\/p>',['ship','sip','shoe','sue']),
+ PR('Which did you hear?',[['ship','sheep'],['sit','seat'],['full','fool'],['cap','cup'],['bat','bad'],['pen','pan']]),
+ L('Long and short','<p><b>ship<\/b> is short. <b>sheep<\/b> is long: sheeeep! 🐑<\/p><p><b>full<\/b> is short. <b>fool<\/b> is long: fooool!<\/p>',['ship, sheep','full, fool']),
+ S('Twister train 🚂',['A big black bug.','Six sticky snakes.','Fresh fish for Fatima.'])),
+D('All About Me Show','Speak for 30 seconds about yourself with confidence.','Peter Piper picked a peck of pickled peppers.','Tell Amma or Appa 3 things to do better next time.',
+ Q('Quick recap quiz',[['An ___',['apple','ball'],0],['They ___ happy.',['is','are'],1],['Meena is kind. ___ is my friend.',['She','He'],0],['Good ___! (bedtime)',['morning','night'],1]]),
+ L('My star talk','<p>Stand tall 🧍, smile 😊, look at your friends 👀, speak loudly 📢!<\/p><ul><li>My name is …<\/li><li>I am … years old.<\/li><li>I live in …<\/li><li>I like … and …<\/li><li>Thank you!<\/li><\/ul>',['Hello everyone!','Thank you for listening!']),
+ B('Order my talk',['Hello everyone, my name is Kavi.','I live in Chennai.','Thank you for listening!']),
+ T('About Me show 🌟','Talk about yourself for 30 seconds!',30,['My name is…','I am … years old','I like…','My family…','Thank you!'])),
+D('My Day','Talk about what you do every day.','Brush, brush, brush your teeth.','Say your whole day to your family: I wake up…',
+ L('Every day words','<p>We use these for things we do <b>every day<\/b>.<\/p><p>I <b>wake<\/b> up. I <b>brush<\/b> my teeth. I <b>eat<\/b> breakfast. I <b>go<\/b> to school.<\/p><p class="tip">For he / she add <b>s<\/b>: She <b>wakes<\/b> up. He <b>goes<\/b> to school.<\/p>',['I wake up at six.','She goes to school.']),
+ B('Morning order',['I wake up early.','I brush my teeth.','I go to school.']),
+ Q('Add s?',[['He ___ milk.',['drink','drinks'],1],['I ___ to school.',['go','goes'],0],['Ollie ___ at night.',['fly','flies'],1]]),
+ M('Time match',[['🌅 Morning','I wake up.'],['🍛 Lunch time','I eat rice.'],['⚽ Evening','I play.'],['🌙 Night','I sleep.']]),
+ T('My day','Tell Ollie about your day from morning to night.',30,['I wake up…','I go…','I play…','I sleep…'])),
+D('What Are You Doing?','Say what is happening now with -ing words.','A flea and a fly flew up in a flue.','Say what 3 people at home are doing at 7 pm.',
+ L('Doing it now!','<p>Use <b>am / is / are + ing<\/b> for right now.<\/p><p>I <b>am jumping<\/b>. 🦘 She <b>is dancing<\/b>. 💃 They <b>are running<\/b>. 🏃<\/p>',['I am jumping.','She is dancing.','They are running.']),
+ M('Act and match',[['🏊','swimming'],['📖','reading'],['🍦','eating'],['😴','sleeping']]),
+ Q('Choose',[['Look! The baby ___ sleeping.',['is','are'],0],['We ___ playing.',['is','are'],1],['I am ___ a song.',['sing','singing'],1]]),
+ S('Mime and say',['I am clapping my hands.','He is drinking water.','The birds are flying.'])),
+D('Yesterday','Talk about yesterday using -ed words.','Betty bought some butter.','Say 5 things you did yesterday.',
+ L('Yesterday words','<p>Add <b>ed<\/b> for yesterday:<\/p><ul><li>play → play<b>ed<\/b><\/li><li>jump → jump<b>ed<\/b><\/li><li>paint → paint<b>ed<\/b><\/li><\/ul>',['Yesterday I played.','I jumped high.','I painted a tree.']),
+ Q('Make it yesterday',[['Today I play. Yesterday I ___.',['play','played'],1],['Today I cook. Yesterday I ___.',['cooked','cooking'],0],['Yesterday we ___ TV.',['watch','watched'],1]]),
+ B('Build it',['Yesterday I played cricket.','We watched a cartoon.']),
+ T('Yesterday chain','What did you do yesterday? Say 3 things.',30,['Yesterday I…','I played…','I watched…'])),
+D('Magic Past Words','Use special past words like went, ate, saw.','Fred fed Ted bread.','Tell a weekend story to your family.',
+ L('Magic changers ✨','<p>Some words change by magic for yesterday!<\/p><table><tr><th>Today<\/th><th>Yesterday<\/th><\/tr><tr><td>go<\/td><td>went<\/td><\/tr><tr><td>eat<\/td><td>ate<\/td><\/tr><tr><td>see<\/td><td>saw<\/td><\/tr><tr><td>run<\/td><td>ran<\/td><\/tr><tr><td>drink<\/td><td>drank<\/td><\/tr><\/table>',['I went to the park.','I ate a banana.','I saw a rainbow.']),
+ M('Magic pairs',[['go','went'],['eat','ate'],['see','saw'],['run','ran'],['sing','sang']]),
+ Q('Pick the magic word',[['Yesterday I ___ to the zoo.',['go','went'],1],['I ___ an elephant.',['saw','see'],0],['We ___ ice cream.',['ate','eat'],0]]),
+ T('Weekend story','Tell Ollie what you did on Sunday.',30,['On Sunday I went…','I saw…','I ate…','It was fun!'])),
+D('Tomorrow I Will','Talk about plans with will.','Will Willy walk with Wally?','Tell your family 3 things you will do this year.',
+ L('Will for tomorrow','<p>Use <b>will<\/b> for what happens later.<\/p><p>Tomorrow I <b>will<\/b> go to grandma’s house. 👵 I <b>will<\/b> eat sweets. 🍬<\/p>',['Tomorrow I will play.','I will read a book.']),
+ B('Build a plan',['I will go to the beach.','We will make a cake.']),
+ Q('Choose',[['Tomorrow I ___ swim.',['will','was'],0],['Next week we ___ go to the zoo.',['will','are'],0]]),
+ R('Plan a picnic','Plan a picnic with Ollie. 🧺',[['Let us have a picnic! Where will we go?','We will go to the park.'],['What will we eat?','We will eat sandwiches.'],['What will we play?','We will play ball.']],'Ollie 🦉')),
+D('I Can, I Can’t','Talk about things you can and cannot do.','Can you can a can as a canner can?','Say 5 things you can do and 2 you want to learn.',
+ L('Can and can’t','<p>I <b>can<\/b> run. 🏃 I <b>can’t<\/b> fly. 🙅<\/p><p>Ask: <b>Can you<\/b> swim? — Yes, I can. / No, I can’t.<\/p>',['I can ride a cycle.','I can’t fly.','Can you swim?']),
+ O('Can a fish…?',['can 🐟','can’t 🐟'],[['swim',0],['walk',1],['fly',1],['eat',0]]),
+ R('Find a friend who…','Ask Ollie questions. 🦉',[['Ask me about swimming!','Can you swim?'],['No, I can’t! But I can fly. Ask me about singing!','Can you sing?'],['Yes I can! Hoot hoot! Now tell me something you can do.','I can draw a cat.']],'Ollie 🦉')),
+D('Question Words','Ask what, where, who, when questions.','Which witch is which?','Write 5 questions to ask a new friend.',
+ L('Question friends','<ul><li><b>What<\/b> → thing: What is your name?<\/li><li><b>Where<\/b> → place: Where do you live?<\/li><li><b>Who<\/b> → person: Who is your teacher?<\/li><li><b>When<\/b> → time: When is your birthday?<\/li><\/ul>',['What is your name?','Where do you live?','When is your birthday?']),
+ M('Question match',[['What is your name?','I am Riya.'],['Where do you live?','In Madurai.'],['Who is your friend?','Kavi.'],['When is your birthday?','In May.']]),
+ Q('Pick the word',[['___ is your favourite colour?',['What','Where'],0],['___ is my bag?',['Where','Who'],0],['___ is your teacher?',['Who','When'],0]]),
+ R('Interview a friend','Ask Bunny questions. 🐰',[['Hi! Ask me anything!','What is your name?'],['I am Bunny! Ask more!','Where do you live?'],['In a carrot garden! One more!','What is your favourite food?'],['Carrots, of course! 🥕','']],'Bunny 🐰')),
+D('Story Time','Tell a picture story using first, then, finally.','Lily ladles little Letty’s lentil soup.','Tell a favourite cartoon story in your words.',
+ L('Story steps','<p>Every story has steps:<\/p><ul><li><b>First<\/b>, the rabbit was hungry. 🐰<\/li><li><b>Then<\/b>, he found a carrot. 🥕<\/li><li><b>Finally<\/b>, he was happy! 😊<\/li><\/ul>',['First, the rabbit was hungry.','Then, he found a carrot.','Finally, he was happy.']),
+ B('Story order',['First the seed was small.','Then it grew big.','Finally it became a tree.']),
+ Q('Review quiz',[['Yesterday I ___ to school.',['go','went'],1],['She ___ dancing now.',['is','are'],0],['Tomorrow we ___ play.',['will','did'],0],['He ___ milk every day.',['drink','drinks'],1]]),
+ T('Picture story 🐢🐇','Tell the story of the hare and the tortoise. Use first, then, finally.',45,['First…','Then…','The hare slept…','Finally…'])),
+D('Home & School Words','Use everyday words for home and school.','Ten tiny tables in a tent.','Learn 5 new words a day in your word book.',
+ L('Word houses','<p>🏠 <b>Home<\/b>: kitchen, bedroom, sofa, fan, spoon<\/p><p>🏫 <b>School<\/b>: classroom, blackboard, desk, bell, library<\/p>',['The fan is in the bedroom.','The bell rings at school.']),
+ O('Where is it?',['Home 🏠','School 🏫'],[['blackboard',1],['sofa',0],['school bell',1],['kitchen',0],['library',1],['bed',0]]),
+ M('Word match',[['🥄','spoon'],['🛏️','bed'],['🪑','chair'],['🔔','bell']]),
+ S('Say the room',['I sleep in my bedroom.','We cook in the kitchen.','I read in the library.'])),
+D('Magic Words','Ask nicely with please, thank you, may I, sorry.','Please pass the purple paper, please.','Use please and thank you 10 times today.',
+ L('Magic words ✨','<ul><li><b>Please<\/b> — when you ask<\/li><li><b>Thank you<\/b> — when you get<\/li><li><b>Sorry<\/b> — when you make a mistake<\/li><li><b>May I…?<\/b> — to ask permission<\/li><\/ul>',['May I come in, please?','Thank you, teacher!','Sorry, I am late.']),
+ O('Nice or not nice?',['Nice 😊','Not nice 😠'],[['Give me water!',1],['May I have water, please?',0],['Can I go out, please?',0],['Move!',1],['Excuse me, please.',0]]),
+ R('In the classroom','Ask your teacher nicely. 👩‍🏫',[['Good morning, class!','Good morning, teacher!'],['You look thirsty.','May I drink water, please?'],['Yes, you may.','Thank you, teacher!']],'Teacher 👩‍🏫'),
+ S('Magic word song',['Please and thank you.','May I help you?','Sorry, my friend.'])),
+D('At the Toy Shop','Ask prices and buy things politely.','Toy boat, toy boat, toy boat.','Play shop at home with a family member.',
+ L('Shop talk','<p>🧸 Ask: <b>How much is this?<\/b><\/p><p>Shopkeeper: It is <b>fifty rupees<\/b>.<\/p><p>Say: <b>I want this one, please.<\/b> / <b>Can I see the red one?<\/b><\/p>',['How much is this teddy?','I want this one, please.']),
+ M('Number match',[['10','ten'],['20','twenty'],['50','fifty'],['100','one hundred']]),
+ R('Buy a teddy 🧸','You are at the toy shop.',[['Hello! What do you want?','I want a teddy bear, please.'],['Here it is.','How much is it?'],['It is one hundred rupees.','Here you are. Thank you!']],'Shopkeeper 👨'),
+ Q('Shop quiz',[['You want to know the price. You ask…',['How much is this?','Where is this?'],0],['After you buy, you say…',['Thank you!','Go away!'],0]])),
+D('Left, Right, Up, Down','Give and follow simple directions.','Left foot, right foot, feet feet feet.','Tell how to go from your room to the kitchen.',
+ L('Direction words','<p>⬅️ <b>left<\/b> &nbsp; ➡️ <b>right<\/b> &nbsp; ⬆️ <b>go straight<\/b> &nbsp; 🔁 <b>turn around<\/b><\/p><p><b>next to<\/b>, <b>near<\/b>, <b>in front of<\/b>, <b>behind<\/b><\/p>',['Turn left.','Go straight.','The park is next to the school.']),
+ Q('Where is it?',[['🐱📦 The cat is ___ the box.',['in','on'],0],['🐱 on top of 📦. The cat is ___ the box.',['in','on'],1],['🏫🌳 The tree is ___ the school.',['next to','in'],0]]),
+ O('Arrow game',['⬅️ left','➡️ right'],[['Raise your left hand.',0],['Turn right.',1],['Look left.',0],['Hop to the right.',1]]),
+ R('Help Lost Larry','Larry wants the park. 🤪',[['Excuse me! Where is the park?','Go straight and turn left.'],['Is it far?','No, it is near the school.'],['Thank you so much!','You are welcome!']],'Lost Larry 🤪')),
+D('Hello on the Phone','Talk on the phone politely.','Ring ring, pick up the thing.','Call a grandparent and say 3 English lines.',
+ L('Phone talk 📞','<ul><li><b>Hello!<\/b> This is Anu speaking.<\/li><li><b>May I speak to<\/b> Kavi, please?<\/li><li><b>Please wait.<\/b><\/li><li><b>Bye! See you!<\/b><\/li><\/ul>',['Hello, this is Anu speaking.','May I speak to Kavi, please?']),
+ B('Phone lines',['Hello, this is Anu speaking.','May I speak to Kavi?','Bye, see you tomorrow!']),
+ R('Call Grandma','Call Grandma on her birthday. 🎂',[['Hello? Who is this?','Hello Grandma! This is Anu speaking.'],['Oh, hello dear!','Happy birthday, Grandma!'],['Thank you, my sweet child!','Bye, Grandma! See you soon!']],'Grandma 👵')),
+D('At the Snack Counter','Order food politely.','I scream, you scream, we all scream for ice cream!','Make a 6-line snack shop dialogue with your family.',
+ L('Ordering food','<p>🍔 <b>Can I have<\/b> a burger, please?<\/p><p>🥤 <b>I would like<\/b> mango juice.<\/p><p>😋 <b>It is yummy!<\/b> / <b>It is too hot!<\/b><\/p>',['Can I have a samosa, please?','I would like mango juice.']),
+ M('Food words',[['🍌','banana'],['🥪','sandwich'],['🍕','pizza'],['🥛','milk']]),
+ R('Snack time','You are at the school canteen.',[['Hello! What would you like?','Can I have a sandwich, please?'],['Anything to drink?','I would like orange juice.'],['Here you go!','Thank you!']],'Canteen Aunty 👩‍🍳'),
+ Q('Choose',[['Polite way to order:',['Can I have a dosa, please?','Give dosa.'],0],['The soup is very hot. You say…',['It is too hot!','It is too cold!'],0]])),
+D('Role-play Party','Use all the talking phrases in fun plays.','Silly Sally swiftly shooed seven silly sheep.','Act out your favourite role-play with family.',
+ Q('Phrase quiz',[['At the shop you ask…',['How much is this?','What is your name?'],0],['On the phone you say…',['Hello, this is Anu.','Turn left.'],0],['To ask permission…',['May I go out?','Go out!'],0],['To order food…',['Can I have juice, please?','Juice now!'],0]]),
+ R('Party shop','Buy balloons for a party. 🎈',[['Welcome to the party shop!','Hello! I want five balloons, please.'],['What colour?','Red and blue, please.'],['That is twenty rupees.','Here you are. Thank you!']],'Shopkeeper 🎈'),
+ R('Doctor play','You visit Doctor Dog. 🐶🩺',[['Hello! What is wrong?','I have a cold.'],['Oh! Drink warm water and rest.','Thank you, doctor!']],'Doctor Dog 🐶'),
+ S('Say the best lines',['May I help you?','How much is this?','Have a nice day!'])),
+D('Big, Bigger, Biggest','Compare things using -er and -est.','Big bad bugs bite big brown bears.','Describe your town in 5 sentences.',
+ L('Compare it!','<p>🐭 small → 🐱 small<b>er<\/b> → 🐜 small<b>est<\/b><\/p><p>🐶 big → 🐴 bigg<b>er<\/b> → 🐘 bigg<b>est<\/b><\/p><p>The elephant is <b>bigger than<\/b> the horse.<\/p>',['The elephant is bigger than the dog.','The ant is the smallest.']),
+ Q('Compare',[['🐘 is ___ than 🐭.',['bigger','biggest'],0],['The giraffe is the ___ animal.',['taller','tallest'],1],['A car is ___ than a cycle.',['faster','fastest'],0]]),
+ M('Opposites',[['big','small'],['hot','cold'],['tall','short'],['happy','sad']]),
+ T('Guess the person','Describe a friend: tall or short? hair? smile? Let others guess!',30,['He is tall…','She has long hair…','He is taller than me…'])),
+D('I Like, I Don’t Like','Say what you like and why.','I like lemon lollies on lazy lunches.','Tell your family 3 likes and 2 dislikes with because.',
+ L('Likes and because','<p>I <b>like<\/b> mangoes <b>because<\/b> they are sweet. 🥭<\/p><p>I <b>don’t like<\/b> rain <b>because<\/b> I get wet. ☔<\/p><p>I think cats are cute!<\/p>',['I like dogs because they are friendly.','I don’t like noise.']),
+ O('Like or don’t like?',['I like 😍','I don’t like 😖'],[['yummy cake',0],['a scary dream',1],['a fun game',0],['a broken toy',1]]),
+ B('Build with because',['I like cats because they are soft.','I like school because I meet friends.']),
+ T('My favourite things','Tell Ollie your favourite food, game and colour, and why!',30,['I like…','because…','My favourite…'])),
+D('Yes! / No, I Think…','Agree and disagree nicely.','Yellow yo-yos yawn.','Talk with family: Is ice cream better than cake?',
+ L('Kind talk','<p>Agree 👍: <b>Yes! I agree.<\/b> / <b>Me too!<\/b><\/p><p>Disagree 🙂: <b>I think…<\/b> / <b>Sorry, I don’t agree.<\/b><\/p><p class="tip">Never say “No! You are wrong!” 😠 Be kind.<\/p>',['Yes, I agree with you.','Sorry, I don’t agree. I think cats are better.']),
+ O('Kind or rude?',['Kind 😊','Rude 😠'],[['I think you are right.',0],['That is silly!',1],['Me too!',0],['Sorry, I don’t agree.',0],['You are wrong!',1]]),
+ R('Cats or dogs?','Talk with Bunny about pets.',[['I think dogs are the best pets!','Sorry, I don’t agree. I think cats are the best.'],['Why?','Because they are soft and quiet.'],['That is a good reason!','Thank you!']],'Bunny 🐰')),
+D('My Best Day Story','Tell a story with a beginning, middle and end.','Wendy went walking with wobbly Wally.','Record a 1-minute story about your best day.',
+ L('Joining words','<p><b>First<\/b> → <b>then<\/b> → <b>after that<\/b> → <b>finally<\/b><\/p><p>First, we went to the beach. Then, we built a sandcastle. After that, we ate corn. Finally, we went home happy.<\/p>',['First, we went to the beach.','Finally, we went home.']),
+ B('Order the story',['First we went to the zoo.','Then we saw a tiger.','After that we ate ice cream.','Finally we went home.']),
+ T('My best day ever','Tell your best day story. Use first, then, after that, finally.',45,['First…','Then…','After that…','Finally…','I felt…'])),
+D('Talk for 30 Seconds','Speak on a topic without stopping.','How can a clam cram in a clean cream can?','Practise talking for 30 seconds on 3 topics.',
+ L('Ollie’s talk rules','<ul><li>⏱️ Talk for 30 seconds<\/li><li>🙅 Don’t stop for long<\/li><li>🔁 Don’t say the same thing again and again<\/li><li>😊 Smile and keep going!<\/li><\/ul>',['My favourite animal is the elephant.']),
+ T('Topic 1: My pet','Talk about a pet you have or want.',30,['My pet is…','It is…','It likes…']),
+ T('Topic 2: Rainy day','Talk about a rainy day.',30,['When it rains…','I like…','I wear…'])),
+D('What’s in the Picture?','Describe a picture: place, people, action.','A proper copper coffee pot.','Describe a family photo in 6 sentences.',
+ L('Picture talk 🖼️','<p>1️⃣ <b>Where?<\/b> This is a park.<\/p><p>2️⃣ <b>Who?<\/b> There are two children.<\/p><p>3️⃣ <b>Doing?<\/b> They are flying a kite.<\/p><p>4️⃣ <b>Feeling?<\/b> They look happy.<\/p>',['There is a big tree.','There are two children.']),
+ Q('Picture: 🏖️👧⚽☀️',[['Where is it?',['a beach','a school'],0],['Who is there?',['a girl','a lion'],0],['What is she doing?',['playing with a ball','sleeping'],0]]),
+ Q('There is / there are',[['There ___ a cat.',['is','are'],0],['There ___ three birds.',['is','are'],1]]),
+ T('Describe this: 🌳🏠🐕👨‍👩‍👧🌞','Say where, who, what they are doing and how they feel.',40,['This is…','There is…','They are…','They look…'])),
+D('Listen & Tell','Listen to a little story and tell it back.','The thirty-three thieves thought that they thrilled the throne.','Watch a short English cartoon and tell it to your family.',
+ L('Listen to Ollie’s story','<p>Tap each line to listen 👂. Then answer the questions.<\/p>',['Once there was a thirsty crow.','He found a pot with little water.','He put stones in the pot.','The water came up.','The crow drank the water and flew away happily.']),
+ Q('Story questions',[['Who was thirsty?',['a crow','a cat'],0],['What did he put in the pot?',['stones','leaves'],0],['How did he feel at the end?',['happy','angry'],0]]),
+ B('Tell it back',['The crow was thirsty.','He put stones in the pot.','He drank the water.']),
+ T('Retell the story','Tell the thirsty crow story in your own words.',40,['Once…','He found…','He put…','Finally…'])),
+D('Halfway Star Check','See how much you have grown since Day 1.','Freshly fried flying fish.','Set 3 goals for the second half of the course.',
+ Q('Star check quiz',[['I ___ eight years old.',['am','is'],0],['Yesterday we ___ to the park.',['go','went'],1],['___ is your name?',['What','Where'],0],['The giraffe is the ___.',['taller','tallest'],1],['Ordering politely:',['Can I have water, please?','Water!'],0],['There ___ two dogs.',['is','are'],1]]),
+ S('Speaking check',['Good morning, everyone.','I like reading because it is fun.','Tomorrow I will help my mother.']),
+ T('Star talk','Talk about your school for 45 seconds.',45,['My school is…','My teacher…','I like…','My friends…'])),
+D('Friend Talk, Teacher Talk','Choose polite words for teachers and friendly words for friends.','Polly politely picked pretty pink posies.','Change 10 friendly lines into polite lines.',
+ L('Two ways to talk','<table><tr><th>To a friend 🧒<\/th><th>To a teacher 👩‍🏫<\/th><\/tr><tr><td>Hi!<\/td><td>Good morning, teacher.<\/td><\/tr><tr><td>Give me that.<\/td><td>May I have that, please?<\/td><\/tr><tr><td>What?<\/td><td>Pardon, please?<\/td><\/tr><tr><td>Bye!<\/td><td>Thank you. Goodbye.<\/td><\/tr><\/table>',['Pardon, please?','May I have that, please?']),
+ O('Friend or teacher?',['Friend 🧒','Teacher 👩‍🏫'],[['Hey, wanna play?',0],['Good morning, Ma’am.',1],['Pardon, please?',1],['Cool!',0],['May I go out, please?',1]]),
+ S('Make it polite',['May I come in, please?','Pardon, please?','Thank you, Ma’am.'])),
+D('Little Notes & Messages','Say and write a short birthday, thank-you or sorry note.','Mix a box of mixed biscuits.','Write a thank-you note for someone at home.',
+ L('A little note 💌','<p><b>Dear Paati,<\/b><\/p><p>Thank you for the yummy laddoos. I love you!<\/p><p><b>Love,<\/b><br>Anu<\/p><p class="tip">Start with <b>Dear<\/b>, end with <b>Love<\/b> or <b>From<\/b>.<\/p>',['Dear Paati, thank you for the laddoos.','Happy birthday, Kavi!']),
+ B('Build the note',['Dear Kavi,','Happy birthday to you!','Love, Anu']),
+ Q('Which note?',[['Your friend gave you a gift. Write…',['Thank you!','Sorry!'],0],['You broke your friend’s pencil. Write…',['Sorry!','Happy birthday!'],0]]),
+ S('Read your notes',['Dear Kavi, happy birthday!','Dear Amma, sorry I was late.','Dear Teacher, thank you for helping me.'])),
+D('Show & Tell: Plan It','Plan a show-and-tell talk.','Rubber baby buggy bumpers.','Choose your toy or object and practise your talk.',
+ L('How to show and tell','<ol><li><b>Hello!<\/b> Today I brought my…<\/li><li>It is <b>big / small / red<\/b>…<\/li><li>I got it from…<\/li><li>I like it because…<\/li><li><b>Thank you!<\/b> Any questions?<\/li><\/ol>',['Today I brought my teddy bear.','I like it because it is soft.']),
+ B('Order the talk',['Hello, today I brought my car.','It is red and fast.','I got it from my uncle.','Thank you for listening!']),
+ T('Practise show and tell','Pick something near you and show and tell!',45,['Today I brought…','It is…','I got it from…','I like it because…'])),
+D('Show & Tell Day','Speak confidently in front of the class.','Gobbling gargoyles gobbled gobbling goblins.','Show and tell another object at home.',
+ L('Star speaker tips 🌟','<ul><li>🧍 Stand still and tall<\/li><li>👀 Look at your friends<\/li><li>📢 Speak loudly and slowly<\/li><li>😊 Smile!<\/li><\/ul>',[]),
+ T('Show & Tell time!','Give your show and tell talk. Speak loudly!',60,['Today I brought…','It is…','I like it because…','Any questions?']),
+ R('Answer questions','Friends ask about your object.',[['Where did you get it?','I got it from my birthday party.'],['What colour is it?','It is blue.'],['Can I see it?','Yes, you can.']],'Friend 🧒')),
+D('Circle Time Rules','Learn how to talk in a group.','Three free throws.','Teach your family the circle time rules.',
+ L('Circle time ⭕','<ul><li>✋ Raise your hand<\/li><li>👂 Listen when others talk<\/li><li>🗣️ One person talks at a time<\/li><li>👍 Say: <b>I agree<\/b> / <b>I want to add<\/b><\/li><\/ul>',['Can I say something?','I want to add one thing.','Good idea!']),
+ O('Good or not?',['Good 👍','Not good 👎'],[['Wait for your turn.',0],['Shout over a friend.',1],['Say good idea!',0],['Laugh at a friend.',1],['Listen carefully.',0]]),
+ S('Circle phrases',['Can I say something?','I agree with Kavi.','Good idea!'])),
+D('Circle Talk Practice','Share ideas in a group discussion.','Greek grapes, Greek grapes.','Talk about “Our best school trip” at dinner.',
+ R('Circle: Best pet?','Talk in the circle with Ollie and Bunny.',[['Ollie: I think owls are the best pets!','Can I say something? I think dogs are the best.'],['Bunny: Why dogs?','Because they are friendly and they play.'],['Ollie: Good idea! Anything else?','I want to add, fish are easy to keep.']],'Circle 🦉🐰'),
+ T('Circle topic: Best place to play','Share your idea for the group.',40,['I think…','because…','I agree with…','I want to add…'])),
+D('Meet a New Friend','Introduce yourself clearly to a guest.','Unique New York.','Introduce yourself to a relative in English.',
+ L('Tell me about yourself','<p>Answer in 3 parts:<\/p><ul><li><b>Now<\/b>: I am Anu. I study in Class 3.<\/li><li><b>Before<\/b>: I was born in Theni.<\/li><li><b>Dream<\/b>: I want to be a doctor.<\/li><\/ul>',['I want to be a doctor.','I was born in Theni.']),
+ B('My intro',['My name is Anu.','I study in Class 3.','I want to be a pilot.']),
+ R('Guest at school','A guest visits your class. 👨‍💼',[['Hello! Tell me about yourself.','Hello sir! My name is Anu. I study in Class 3.'],['What do you like?','I like drawing and dancing.'],['What do you want to be?','I want to be a doctor.']],'Guest 👨‍💼')),
+D('Answer Teacher’s Questions','Answer common questions with full sentences.','Toy boat, toy boat, toy boat.','Answer 10 questions about yourself in full sentences.',
+ L('Full sentence answers','<p>Q: What is your favourite fruit?<\/p><p>❌ Mango.<\/p><p>✅ <b>My favourite fruit is mango.<\/b><\/p>',['My favourite fruit is mango.','My favourite colour is blue.']),
+ M('Question and answer',[['What is your favourite game?','My favourite game is cricket.'],['Who is your best friend?','My best friend is Kavi.'],['What do you do on Sunday?','I play with my brother.']]),
+ R('Teacher asks','Answer in full sentences.',[['What is your favourite subject?','My favourite subject is English.'],['Why?','Because I like stories.'],['What is your strength?','I am good at drawing.']],'Teacher 👩‍🏫')),
+D('Star Interview','Answer interview questions like a little reporter’s guest.','Shy Shelly says she shall sew sheets.','Interview a family member with 5 questions.',
+ L('Be a star guest 🎤','<ul><li>😊 Smile and say hello<\/li><li>👀 Look at the person<\/li><li>🗣️ Answer in full sentences<\/li><li>🙏 Say thank you at the end<\/li><\/ul>',['Thank you for asking me.']),
+ R('TV interview','Reporter Rabbit interviews you on TV! 📺',[['Hello! Welcome to Kids TV. What is your name?','Hello! My name is Kavi.'],['What is your hobby?','My hobby is painting.'],['Who is your hero?','My hero is my mother.'],['Thank you!','Thank you for having me!']],'Reporter Rabbit 🐰')),
+D('Fun Debate','Give your side with a reason.','Round the rugged rock the ragged rascal ran.','Debate “Summer or rainy season?” with family.',
+ L('Fun debate 🥊','<p>Pick a side. Say <b>I think…<\/b> and give a <b>because<\/b>.<\/p><p>Topic: <b>Cats or dogs?<\/b><\/p>',['I think dogs are better because they guard the house.']),
+ O('Reason or no reason?',['Has a reason ✅','No reason ❌'],[['Cats are good because they are clean.',0],['Cats are good.',1],['Rain is fun because I can play in water.',0],['Summer is best.',1]]),
+ T('Debate: School day or holiday?','Choose a side and give 2 reasons.',45,['I think…','because…','Also…'])),
+D('Surprise Topic!','Speak on a surprise topic.','Eleven elves licked eleven little licorice lollipops.','Talk on 2 surprise topics from family.',
+ L('Surprise talk tips','<p>1 minute to think. Say: <b>What is it? Why do I like it? One story about it.<\/b><\/p>',[]),
+ T('Surprise 1: The moon 🌙','Talk about the moon.',40,['The moon is…','At night…','I like…']),
+ T('Surprise 2: If I were a bird 🐦','What would you do if you could fly?',40,['If I were a bird…','I would fly to…','I would see…'])),
+D('Voice & Body','Use a loud, clear voice and kind face.','Moses supposes his toeses are roses.','Read a story aloud with happy and sad voices.',
+ L('Voice magic 🎵','<ul><li>📢 Loud for big news!<\/li><li>🤫 Soft for secrets.<\/li><li>😊 Happy voice, 😢 sad voice<\/li><li>🐢 Slow down, don’t rush<\/li><\/ul>',['Hooray! We won!','Shh, the baby is sleeping.','Oh no, my ice cream fell.']),
+ M('Feeling faces',[['😊','I am so happy!'],['😢','I feel sad.'],['😮','Wow, really?'],['😠','That is not fair!']]),
+ S('Say it with feeling',['Hooray! It is my birthday!','Oh no, it is raining.','Wow, look at that rainbow!'])),
+D('Oops! Fix It','Fix common mistakes in English.','Peggy Babcock.','Find and fix 5 mistakes you used to make.',
+ L('Oops corner 🔧','<table><tr><th>❌ Oops<\/th><th>✅ Fixed<\/th><\/tr><tr><td>I am having a pen.<\/td><td>I have a pen.<\/td><\/tr><tr><td>She don’t like it.<\/td><td>She doesn’t like it.<\/td><\/tr><tr><td>Me and Kavi went.<\/td><td>Kavi and I went.<\/td><\/tr><tr><td>He goed home.<\/td><td>He went home.<\/td><\/tr><\/table>',['I have a pen.','Kavi and I went to school.']),
+ Q('Fix it',[['Which is right?',['I have two brothers.','I am having two brothers.'],0],['Which is right?',['She doesn’t like milk.','She don’t like milk.'],0],['Which is right?',['He went home.','He goed home.'],0],['Which is right?',['Kavi and I played.','Me and Kavi played.'],0]]),
+ S('Say the right ones',['I have a pen.','She doesn’t like milk.','Kavi and I played.'])),
+D('My English Star Show','Show everything you learnt in a 1-minute talk.','A big black bug bit a big black bear.','Practise your final talk for graduation day.',
+ Q('Big review',[['an ___',['egg','ball'],0],['They ___ friends.',['is','are'],1],['I ___ a rainbow yesterday.',['see','saw'],1],['Polite:',['May I go?','Go!'],0],['___ do you live?',['Where','Who'],0]]),
+ T('What I learnt','Tell everyone what you learnt in Little Speakers!',60,['I learnt…','My favourite day was…','Now I can…','Thank you!'])),
+D('Graduation Day 🎓','Show how much you have grown and celebrate!','She sells sea shells by the sea shore.','Keep speaking English every day! 🎉',
+ Q('Final star test',[['Good ___! (bedtime)',['night','morning'],0],['He ___ to school every day.',['go','goes'],1],['I am ___ a book now.',['read','reading'],1],['Tomorrow I ___ play.',['will','did'],0],['The elephant is the ___.',['biggest','bigger'],0],['To say sorry nicely:',['Sorry, my mistake.','Whatever!'],0]]),
+ S('Final speaking test',['Hello, my name is Anu and I love English.','Yesterday I went to the park with my family.','Thank you, Ollie! Goodbye!']),
+ T('Graduation speech 🎓','Say thank you and tell your English dream.',60,['Thank you…','I can now…','My dream is…']))
+]};
+
+APP.pro=false;document.getElementById('apn').textContent=APP.title;document.getElementById('aps').textContent=APP.sub;
+</script>
+<script>{
+'use strict';
+const A=window.APP;
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const KEY='omegaLab_'+A.id;
+let P;try{P=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){P={}}
+P=Object.assign({days:{},xp:0,streak:0,last:'',name:'',acc:[],wpm:[],quiz:[],hw:{},sound:true},P);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+const dstr=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+const N=A.days.length;
+const weekOf=n=>Math.min(8,Math.ceil(n*8/N));
+const modOf=n=>A.modules.findIndex(m=>n>=m.d[0]&&n<=m.d[1]);
+const doneCount=()=>Object.values(P.days).filter(d=>d.done).length;
+const nextDay=()=>{for(let i=1;i<=N;i++)if(!(P.days[i]&&P.days[i].done))return i;return N};
+const level=()=>{let L=A.levels[0];A.levels.forEach(l=>{if(P.xp>=l[0])L=l});const i=A.levels.indexOf(L),nx=A.levels[i+1];return{name:L[1],i,next:nx?nx[0]:null,base:L[0]}};
+const avg=a=>a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):0;
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),3400)}
+/* ---------- sound fx ---------- */
+let AC=null;
+function beep(seq,type){if(!P.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime;seq.forEach((n,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=type||'triangle';o.frequency.value=n[0];g.gain.setValueAtTime(.07,t+i*.1);g.gain.exponentialRampToValueAtTime(.001,t+i*.1+n[1]);o.connect(g);g.connect(AC.destination);o.start(t+i*.1);o.stop(t+i*.1+n[1]+.02)})}catch(e){}}
+const FX={ok:()=>beep([[660,.1],[880,.16]]),bad:()=>beep([[220,.16],[160,.22]],'sawtooth'),win:()=>beep([[523,.12],[659,.12],[784,.12],[1047,.3]]),tap:()=>beep([[520,.05]])};
+function confetti(){const e=A.confetti||['🎉','⭐','✨','🎊'];for(let i=0;i<30;i++){const s=document.createElement('span');s.className='conf';s.textContent=e[i%e.length];s.style.left=Math.random()*100+'vw';s.style.animationDelay=Math.random()*.7+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),3400)}}
+/* ---------- voice ---------- */
+const V={d:null,t:null,on:false,buf:'',part:'',done:null,live:null,single:true};
+function browserDict(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;let rec=null,cb={},err='',want=false;
+ return{onPartial:f=>cb.p=f,onFinal:f=>cb.f=f,onState:f=>cb.s=f,
+  start(){return new Promise((res,rej)=>{err='';try{rec=new SR()}catch(x){rej({code:'unavailable'});return}rec.lang='en-IN';rec.interimResults=true;rec.continuous=!V.single;let st=false;want=true;
+   rec.onstart=()=>{st=true;cb.s&&cb.s({state:'listening'});res()};
+   rec.onresult=e=>{let f='',it='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)f+=r[0].transcript;else it+=r[0].transcript}if(it&&cb.p)cb.p({text:it});if(f&&cb.f)cb.f({text:f})};
+   rec.onerror=e=>{err=e.error||'';if(!st)rej({code:/not-allowed|service-not-allowed/.test(err)?'not_granted':'unavailable'})};
+   rec.onend=()=>{cb.s&&cb.s({state:'idle',reason:/not-allowed/.test(err)?'not_granted':'stopped'})};
+   try{rec.start()}catch(x){rej({code:'unavailable'})}})},
+  stop(){try{rec&&rec.stop()}catch(e){}return Promise.resolve()}}}
+function browserTts(){const S=window.speechSynthesis;if(!S||!window.SpeechSynthesisUtterance)return null;let cb={},tok=0;
+ const pick=()=>{const v=(S.getVoices()||[]).filter(v=>/^en/i.test(v.lang));return v.find(x=>/en-IN/i.test(x.lang))||v.find(x=>/en-GB|en-US/i.test(x.lang))||v[0]||null};
+ return{onState:f=>cb.s=f,stop(){tok++;S.cancel();cb.s&&cb.s({state:'idle'});return Promise.resolve()},
+  speak(text,o={}){S.cancel();const my=++tok;return new Promise(res=>{const u=new SpeechSynthesisUtterance(String(text));const v=pick();if(v)u.voice=v;u.lang=v?v.lang:'en-IN';u.rate=o.rate||1;u.pitch=o.pitch||1;
+   u.onstart=()=>cb.s&&cb.s({state:'speaking'});u.onend=u.onerror=()=>{if(my===tok)cb.s&&cb.s({state:'idle'});res()};S.speak(u)})}}}
+function badge(){const b=$('#vb');if(!b)return;b.className='vb '+(V.d?'ok':'off');b.textContent=V.d?(A.pro?'MIC READY':'🎤 Mic ready'):(A.pro?'TYPE / SELF-CHECK MODE':'⌨️ Self-check mode');b.title=V.d?'Speech recognition is on':'Microphone is not available in this browser. Use Chrome or the Claude desktop app for voice scoring.'}
+function wire(){
+ if(V.d){V.d.onPartial(e=>{V.part=e.text||'';V.live&&V.live((V.buf+' '+V.part).trim())});
+  V.d.onFinal(e=>{V.buf=(V.buf+' '+(e.text||'')).trim();V.part='';V.live&&V.live(V.buf);if(V.single)V.d.stop().catch(()=>{})});
+  V.d.onState(e=>{V.on=e.state!=='idle';$$('.mic').forEach(m=>m.classList.toggle('rec',V.on));
+   if(e.state==='idle'){const t=(V.buf+' '+V.part).trim();V.buf='';V.part='';const f=V.done;V.done=null;
+    if(e.reason==='not_granted'){toast('Microphone blocked. You can still use the self-check buttons.');}
+    f&&f(t)}})}
+ if(V.t)V.t.onState(e=>{$$('.spk').forEach(b=>b.classList.toggle('speaking',e.state==='speaking'))});
+ badge()}
+async function initVoice(){let d=null,t=null;try{if(window.claude&&window.claude.use){[d,t]=await Promise.all([window.claude.use('dictation').catch(()=>null),window.claude.use('tts').catch(()=>null)])}}catch(e){}
+ V.d=d||browserDict();V.t=t||browserTts();wire()}
+function speak(text,o={}){if(!V.t||!P.sound)return Promise.resolve();const op={voice:o.voice||A.voice||undefined,rate:o.rate||1,language:'en'};return Promise.resolve(V.t.speak(String(text).replace(/_+/g,'blank'),op)).catch(e=>{if(e&&e.code==='busy')toast('Stop the mic first, then tap listen.')})}
+function stopSpeak(){try{V.t&&V.t.stop().catch(()=>{})}catch(e){}}
+function listen(onDone,onLive,single=true){
+ if(!V.d){toast('Voice scoring needs Chrome or the Claude desktop app. Use the self-check button.');return false}
+ if(V.on){V.d.stop().catch(()=>{});return true}
+ stopSpeak();V.buf='';V.part='';V.done=onDone;V.live=onLive;V.single=single;
+ V.d.start().catch(err=>{const c=err&&err.code;V.done=null;if(c==='not_granted')toast('Microphone permission declined. Use the self-check buttons.');else if(c==='dismissed')toast('Tap the mic again and choose Allow.');else toast('Could not start the microphone.')});
+ return true}
+/* ---------- text compare ---------- */
+const words=s=>String(s).toLowerCase().replace(/[’']/g,"'").replace(/[^a-z0-9' ]+/g,' ').trim().split(/\s+/).filter(Boolean);
+function compare(target,said){const a=words(target),b=words(said),m=a.map(()=>Array(b.length+1).fill(0));
+ const L=[];for(let i=0;i<=a.length;i++){L[i]=[];for(let j=0;j<=b.length;j++)L[i][j]=0}
+ for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)L[i][j]=a[i-1]===b[j-1]?L[i-1][j-1]+1:Math.max(L[i-1][j],L[i][j-1]);
+ const hit=Array(a.length).fill(false);let i=a.length,j=b.length;while(i>0&&j>0){if(a[i-1]===b[j-1]){hit[i-1]=true;i--;j--}else if(L[i-1][j]>=L[i][j-1])i--;else j--}
+ const tw=String(target).split(/\s+/);let k=0;const html=tw.map(w=>{const ok=words(w).length?hit[k++]:true;return '<span class="'+(ok?'wok':'wno')+'">'+esc(w)+'</span>'}).join(' ');
+ return{pct:a.length?Math.round(L[a.length][b.length]/Math.max(a.length,b.length*0.85)*100):0,html}}
+const FILL=/\b(um+|uh+|er+|erm|hmm+|like|basically|actually|you know)\b/g;
+/* ---------- nav / views ---------- */
+let VIEW='home',RUN=null;
+function go(v,arg){stopSpeak();if(V.on&&V.d)V.d.stop().catch(()=>{});VIEW=v;$$('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v||(v==='day'&&b.dataset.v==='journey')));
+ const m=$('#main');m.innerHTML='';window.scrollTo(0,0);
+ if(v==='home')home(m);else if(v==='journey')journey(m);else if(v==='gym')gym(m);else if(v==='stats')stats(m);else if(v==='day')startDay(arg);else if(v==='cert')cert(m);
+ hud()}
+function hud(){const L=level();$('#hxp').textContent=P.xp;$('#hst').textContent=P.streak;$('#hlv').textContent=L.name}
+function ring(p,size,label){const r=size/2-8,c=2*Math.PI*r;return '<svg class="ring" viewBox="0 0 '+size+' '+size+'" width="'+size+'" height="'+size+'" aria-hidden="true"><circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" class="rb"/><circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" class="rf" stroke-dasharray="'+c+'" stroke-dashoffset="'+c*(1-p)+'" transform="rotate(-90 '+size/2+' '+size/2+')"/><text x="50%" y="48%" text-anchor="middle" dominant-baseline="central" class="rt">'+label+'</text><text x="50%" y="66%" text-anchor="middle" class="rs">'+(A.pro?'SESSIONS':'lab days')+'</text></svg>'}
+const stars=n=>'<span class="stars">'+'★'.repeat(n)+'<i>'+'★'.repeat(3-n)+'</i></span>';
+function dayTile(n){const d=A.days[n-1],p=P.days[n]||{},cur=n===nextDay()&&!p.done;return '<button class="tile'+(p.done?' done':'')+(cur?' cur':'')+'" data-day="'+n+'" title="Day '+n+': '+esc(d.t)+'"><b>'+n+'</b><small>'+esc(d.t)+'</small>'+(p.done?stars(p.stars):(cur?'<em>'+(A.pro?'NEXT':'Next ▶')+'</em>':'<em>&nbsp;</em>'))+'</button>'}
+function home(m){const n=nextDay(),d=A.days[n-1],dc=doneCount(),L=level(),mi=modOf(n),mod=A.modules[mi];
+ const lp=L.next?Math.round((P.xp-L.base)/(L.next-L.base)*100):100;
+ m.innerHTML='<section class="hero"><div class="hcopy">'+(A.mascot?'<div class="masc" aria-hidden="true">'+A.mascot+'</div>':'')+
+ '<p class="kick">'+esc(A.greet(P.name))+'</p><h1>'+esc(A.title)+'</h1><p class="lead">'+esc(A.tagline)+'</p>'+
+ (P.name?'':'<form class="namef" id="namef"><label for="nm">'+esc(A.nameAsk)+'</label><div><input id="nm" maxlength="40" autocomplete="off" placeholder="'+esc(A.namePh||'Your name')+'"><button class="btn sm">Save</button></div></form>')+
+ '<div class="cont"><span class="pill">'+(A.pro?'WEEK '+weekOf(n)+' / 8 · MODULE '+(mi+1):'Week '+weekOf(n)+' of 8 · '+esc(mod.n))+'</span><h2>Day '+n+' · '+esc(d.t)+'</h2><p>'+esc(d.o)+'</p><button class="btn big" data-day="'+n+'">'+(dc?(A.pro?'Resume session':'Continue ▶'):(A.pro?'Start Day 1':'Start Day 1 ▶'))+'</button></div></div>'+
+ '<div class="hside">'+ring(dc/N,170,dc+'/'+N)+'<div class="lvbox"><span>'+(A.pro?'Rank':'Level')+'</span><b>'+esc(L.name)+'</b><div class="bar"><i style="width:'+lp+'%"></i></div><small>'+(L.next?(L.next-P.xp)+' XP to next':'Top level reached')+'</small></div></div></section>'+
+ '<section class="sec"><div class="sh"><h2>'+(A.pro?'Today’s session format':'How each lab day works')+'</h2></div><div class="flow">'+A.flow.map((f,i)=>'<div><span>'+f[0]+'</span><b>'+esc(f[1])+'</b><small>'+esc(f[2])+'</small></div>').join('')+'</div></section>'+
+ '<section class="sec"><div class="sh"><h2>'+(A.pro?'Programme modules':'Your 2-month journey')+'</h2><button class="lnk" data-v="journey">See all 45 days →</button></div><div class="mods">'+A.modules.map((md,i)=>{let c=0;for(let k=md.d[0];k<=md.d[1];k++)if(P.days[k]&&P.days[k].done)c++;const t=md.d[1]-md.d[0]+1;return '<button class="mod'+(i===mi?' on':'')+'" data-day="'+(()=>{for(let k=md.d[0];k<=md.d[1];k++)if(!(P.days[k]&&P.days[k].done))return k;return md.d[0]})()+'"><span class="me">'+md.e+'</span><b>'+esc(md.n)+'</b><small>Days '+md.d[0]+'–'+md.d[1]+' · '+c+'/'+t+' done</small><div class="bar"><i style="width:'+Math.round(c/t*100)+'%"></i></div>'+(c===t?'<span class="bdg">'+(A.pro?'CERTIFIED':'🏅 Badge')+'</span>':'')+'</button>'}).join('')+'</div></section>'+
+ '<section class="sec"><div class="sh"><h2>'+(A.pro?'Quick drills':'Practice gym')+'</h2><button class="lnk" data-v="gym">Open gym →</button></div><div class="gymrow">'+GYM.map((g,i)=>'<button class="gcard" data-gym="'+i+'"><span>'+g[0]+'</span><b>'+esc(g[1])+'</b><small>'+esc(g[2])+'</small></button>').join('')+'</div></section>';
+ const f=$('#namef');if(f)f.onsubmit=e=>{e.preventDefault();const v=$('#nm').value.trim();if(v){P.name=v;save();go('home')}}}
+function journey(m){m.innerHTML='<section class="sec"><div class="sh"><h1 class="pt">'+(A.pro?'Curriculum':'45-day journey')+'</h1><p class="mut">'+(A.pro?'8 weeks · 6 modules · 45 lab sessions of 60 minutes':'8 weeks · 6 modules · 45 lab days · basic to advanced')+'</p></div>'+
+ A.modules.map((md,i)=>'<div class="jm"><div class="jh"><span class="me">'+md.e+'</span><div><b>'+(A.pro?'Module '+(i+1)+' · ':'')+esc(md.n)+'</b><small>'+esc(md.f)+'</small></div></div><div class="tiles">'+Array.from({length:md.d[1]-md.d[0]+1},(_,k)=>dayTile(md.d[0]+k)).join('')+'</div></div>').join('')+
+ (doneCount()===N?'<p><button class="btn" data-v="cert">'+(A.pro?'View certificate':'🎓 See my certificate')+'</button></p>':'')+'</section>'}
+/* gym */
+const allSteps=t=>A.days.flatMap((d,i)=>d.s.filter(s=>s[0]===t).map(s=>({s,day:i+1})));
+const GYM=A.gym||[['👅','Tongue twister sprint','5 random twisters, speak fast and clear'],['⏱️','Speak timer','Random topic, talk for 60 seconds'],['👂','Sound pairs','Hear a word, pick the right one'],['🧠','Mixed quiz','10 quick questions from all days']];
+function gymSteps(i){
+ if(i===0)return [['say','Tongue twister sprint',shuf(A.days.map(d=>d.w)).slice(0,5)]];
+ if(i===1){const t=shuf(allSteps('talk'))[0];return t?[t.s]:[['talk','Speak timer','Talk about your day.',60,[]]]}
+ if(i===2){const p=shuf(allSteps('pairs').flatMap(x=>x.s[2])).slice(0,8);return [['pairs','Sound pairs',p.length?p:[['ship','sheep'],['full','fool']]]]}
+ const q=shuf(allSteps('mcq').flatMap(x=>x.s[2])).slice(0,10);return [['mcq','Mixed quiz',q]]}
+function gym(m){m.innerHTML='<section class="sec"><div class="sh"><h1 class="pt">'+(A.pro?'Drill centre':'Practice gym')+'</h1><p class="mut">Free practice. Every drill earns XP.</p></div><div class="gymrow big">'+GYM.map((g,i)=>'<button class="gcard" data-gym="'+i+'"><span>'+g[0]+'</span><b>'+esc(g[1])+'</b><small>'+esc(g[2])+'</small></button>').join('')+'</div></section>'}
+function stats(m){const dc=doneCount(),tot=Object.values(P.days).reduce((s,d)=>s+(d.stars||0),0);
+ const tiles=[['Lab days done',dc+' / '+N],['Stars earned',tot+' / '+N*3],['Pronunciation accuracy',P.acc.length?avg(P.acc)+'%':'—'],['Speaking speed',P.wpm.length?avg(P.wpm)+' wpm':'—'],['Quiz accuracy',P.quiz.length?avg(P.quiz)+'%':'—'],['Day streak',P.streak+(P.streak===1?' day':' days')]];
+ const last=P.acc.slice(-20);
+ m.innerHTML='<section class="sec"><div class="sh"><h1 class="pt">'+(A.pro?'Performance analytics':'My progress')+'</h1><p class="mut">Saved on this device only.</p></div><div class="kpis">'+tiles.map(t=>'<div><small>'+t[0]+'</small><b>'+t[1]+'</b></div>').join('')+'</div>'+
+ '<div class="card"><h3>'+(A.pro?'Pronunciation accuracy · last 20 attempts':'My last 20 speaking tries')+'</h3>'+(last.length?'<div class="spark">'+last.map(v=>'<i style="height:'+Math.max(4,v)+'%" title="'+v+'%"></i>').join('')+'</div>':'<p class="mut">Speak in any lab to see your chart.</p>')+'</div>'+
+ '<div class="card"><h3>'+(A.pro?'Module completion':'Badges')+'</h3><div class="bdgs">'+A.modules.map(md=>{let c=0;for(let k=md.d[0];k<=md.d[1];k++)if(P.days[k]&&P.days[k].done)c++;const t=md.d[1]-md.d[0]+1;return '<div class="'+(c===t?'got':'')+'"><span>'+md.e+'</span><b>'+esc(md.n)+'</b><small>'+c+'/'+t+'</small></div>'}).join('')+'</div></div>'+
+ '<div class="card"><h3>Trainer / parent tools</h3><p class="mut">Reset clears all progress on this device.</p><button class="btn ghost" id="rst">Reset progress</button> <button class="btn ghost" id="ren">Change name</button></div></section>';
+ $('#rst').onclick=e=>{const b=e.target;if(b.dataset.c){localStorage.removeItem(KEY);location.reload()}else{b.dataset.c=1;b.textContent='Tap again to confirm reset'}};
+ $('#ren').onclick=()=>{P.name='';save();go('home')}}
+function cert(m){const nm=P.name||'Learner';m.innerHTML='<section class="sec"><div class="cert"><div class="ck">OMEGA TECH</div><p>Certificate of Completion</p><h1>'+esc(nm)+'</h1><p>has completed the <b>'+esc(A.title)+'</b> 45-day Spoken English Lab<br>'+esc(A.sub)+'</p><div class="cs">'+stars(3)+'</div><p class="mut">Knowledge · Skills · Excellence</p></div><p class="mut" style="text-align:center">Take a screenshot to save this certificate.</p></section>'}
+/* ---------- day player ---------- */
+function startDay(n,custom){const d=custom?null:A.days[n-1];
+ const steps=custom||[['say',A.pro?'Warm-up · articulation':'Warm-up: tongue twister',[d.w]],...d.s];
+ RUN={n,d,steps,i:0,scores:[],gym:!!custom};renderStep()}
+function renderStep(){const R=RUN,m=$('#main'),s=R.steps[R.i],tot=R.steps.length;
+ m.innerHTML='<section class="player"><div class="ptop"><button class="lnk" id="quit">← '+(R.gym?'Gym':'Back')+'</button><div class="pt2">'+(R.gym?'<b>Practice gym</b>':'<small>Day '+R.n+' · Week '+weekOf(R.n)+'</small><b>'+esc(R.d.t)+'</b>')+'</div><span class="pc">'+(R.i+1)+'/'+(tot+(R.gym?0:1))+'</span></div>'+
+ '<div class="steps">'+R.steps.map((x,i)=>'<i class="'+(i<R.i?'d':i===R.i?'c':'')+' k-'+x[0]+'" title="'+esc(x[1])+'"></i>').join('')+(R.gym?'':'<i class="k-end"></i>')+'</div>'+
+ (R.i===0&&!R.gym?'<p class="obj"><b>'+(A.pro?'Outcome':'Today you will')+':</b> '+esc(R.d.o)+'</p>':'')+
+ '<div class="stage card" id="stage"><span class="kind">'+KIND[s[0]]+'</span><h2>'+esc(s[1])+'</h2><div id="act"></div></div><div class="pnav"><button class="btn ghost" id="skip">Skip</button><button class="btn" id="nxt" disabled>Next →</button></div></section>';
+ $('#quit').onclick=()=>go(R.gym?'gym':'journey');
+ const fin=sc=>{if(sc!=null)R.scores[R.i]=sc;const b=$('#nxt');b.disabled=false;b.focus({preventScroll:true});if(sc!=null){P.xp+=Math.round(sc/10);save();hud()}};
+ $('#nxt').onclick=()=>{R.i++;R.i<R.steps.length?renderStep():wrap()};
+ $('#skip').onclick=()=>{R.i++;R.i<R.steps.length?renderStep():wrap()};
+ ACT[s[0]](s,$('#act'),fin)}
+const KIND=A.kinds||{learn:'📘 Learn',say:'🎤 Speak lab',mcq:'✅ Quick check',build:'🧩 Sentence builder',match:'🔗 Match it',sort:'🗂️ Sort it',pairs:'👂 Listening lab',role:'🎭 Role-play lab',talk:'⏱️ Speaking challenge'};
+function wrap(){const R=RUN,m=$('#main'),sc=R.scores.filter(x=>x!=null),a=avg(sc),st=a>=85?3:a>=60?2:1;
+ if(R.gym){m.innerHTML='<section class="player"><div class="card done"><h2>'+(A.pro?'Drill complete':'Great practice!')+'</h2><p class="big2">'+a+'%</p><div class="row"><button class="btn" data-v="gym">More drills</button><button class="btn ghost" data-v="home">Home</button></div></div></section>';FX.win();return}
+ const n=R.n,old=P.days[n]||{},first=!old.done;
+ P.days[n]={done:true,stars:Math.max(st,old.stars||0),score:Math.max(a,old.score||0)};
+ if(first){const t=new Date(),y=new Date();y.setDate(y.getDate()-1);P.streak=P.last===dstr(t)?P.streak:(P.last===dstr(y)?P.streak+1:1);P.last=dstr(t);P.xp+=50}
+ save();hud();FX.win();confetti();
+ const md=A.modules[modOf(n)];let mc=0;for(let k=md.d[0];k<=md.d[1];k++)if(P.days[k]&&P.days[k].done)mc++;const modDone=mc===md.d[1]-md.d[0]+1;
+ m.innerHTML='<section class="player"><div class="card done">'+(A.mascot?'<div class="masc sm">'+A.mascot+'</div>':'')+'<h2>'+esc(A.cheer[st-1])+'</h2>'+stars(st)+'<p class="big2">'+a+'%</p><p class="mut">Day '+n+' complete'+(first?' · +50 bonus XP':'')+'</p>'+
+ (modDone?'<p class="mb">'+md.e+' '+(A.pro?'Module complete: ':'New badge: ')+esc(md.n)+'</p>':'')+
+ '<div class="hw"><h3>'+(A.pro?'Practice assignment':'📝 Practice task for home')+'</h3><p>'+esc(R.d.hw)+'</p><label><input type="checkbox" id="hwc"'+(P.hw[n]?' checked':'')+'> '+(A.pro?'Mark as completed':'I did my practice task')+'</label></div>'+
+ '<div class="row">'+(n<N?'<button class="btn" data-day="'+(n+1)+'">Day '+(n+1)+' →</button>':'<button class="btn" data-v="cert">'+(A.pro?'Certificate':'🎓 Certificate')+'</button>')+'<button class="btn ghost" data-day="'+n+'">Replay</button><button class="btn ghost" data-v="home">Home</button></div></div></section>';
+ $('#hwc').onchange=e=>{P.hw[n]=e.target.checked;if(e.target.checked)P.xp+=10;save();hud()}}
+/* ---------- activities ---------- */
+const spkBtn=(t,lab)=>'<button class="spk" data-say="'+esc(t)+'" aria-label="Listen: '+esc(t)+'">'+(lab||'🔊')+'</button>';
+const micBtn=lab=>'<button class="mic"><span class="mi">🎤</span><span class="ml">'+(lab||'Tap & speak')+'</span></button>';
+const ACT={};
+ACT.learn=(s,el,fin)=>{el.innerHTML='<div class="lbody">'+s[2]+'</div>'+(s[3]&&s[3].length?'<div class="ex"><small>'+(A.pro?'EXAMPLES — TAP TO HEAR':'Tap to listen 👇')+'</small>'+s[3].map(x=>'<button class="exb spk" data-say="'+esc(x)+'"><span>🔊</span>'+esc(x)+'</button>').join('')+'</div>':'');fin(null)};
+ACT.say=(s,el,fin)=>{const items=s[2];let k=0;const best=[];
+ const draw=()=>{const t=items[k];el.innerHTML='<p class="cnt">'+(k+1)+' / '+items.length+'</p><p class="target" id="tg">'+esc(t)+'</p><div class="row c">'+spkBtn(t,'🔊 Listen')+'<button class="spk slow" data-say="'+esc(t)+'" data-rate=".75">🐢 Slow</button>'+micBtn()+'</div><p class="heard" id="hd" aria-live="polite"></p><div class="row c" id="sc"></div>';
+  $('.mic',el).onclick=()=>listen(txt=>res(txt),live=>{$('#hd').textContent='🎧 '+live});
+  if(!V.d)selfBtns()};
+ const selfBtns=()=>{$('#sc').innerHTML='<button class="btn ghost" id="selfok">'+(A.pro?'Said it clearly ✓':'I said it! ✓')+'</button>';$('#selfok').onclick=()=>{best[k]=75;nx()}};
+ const res=txt=>{if(!txt){$('#hd').textContent='I heard nothing. Tap the mic and try again.';return}const c=compare(items[k],txt);best[k]=Math.max(best[k]||0,c.pct);P.acc.push(c.pct);P.acc=P.acc.slice(-60);save();
+  $('#tg').innerHTML=c.html;$('#hd').innerHTML='You said: “'+esc(txt)+'” · <b class="'+(c.pct>=70?'g':'r')+'">'+c.pct+'%</b>';
+  c.pct>=70?FX.ok():FX.bad();
+  $('#sc').innerHTML=(c.pct>=70?'<span class="fb g">'+esc(A.praise[Math.floor(Math.random()*A.praise.length)])+'</span>':'<span class="fb r">Red words need practice. Try again!</span>')+'<button class="btn" id="sn">'+(k<items.length-1?'Next sentence →':'Done ✓')+'</button>';$('#sn').onclick=nx};
+ const nx=()=>{k++;if(k<items.length)draw();else{el.innerHTML='<p class="fb g big2">'+avg(best.map(x=>x||0))+'%</p><p class="mut c">Speaking score for this lab</p>';fin(avg(best.map(x=>x||0)))}};
+ draw()};
+ACT.mcq=(s,el,fin)=>{const qs=s[2];let k=0,ok=0;
+ const draw=()=>{const q=qs[k],ops=q[1].map((o,i)=>[o,i]),sh=q[1].length>1&&!/both|all|none/i.test(q[1].join(' '))?shuf(ops):ops;
+  el.innerHTML='<p class="cnt">'+(k+1)+' / '+qs.length+'</p><p class="q">'+esc(q[0]).replace(/_{2,}/g,'<span class="blank">____</span>')+' '+spkBtn(q[0].replace(/_{2,}/g,'blank'))+'</p><div class="ops">'+sh.map(o=>'<button class="op" data-i="'+o[1]+'">'+esc(o[0])+'</button>').join('')+'</div><p class="why" id="why"></p>';
+  $$('.op',el).forEach(b=>b.onclick=()=>{const i=+b.dataset.i,right=i===q[2];$$('.op',el).forEach(x=>{x.disabled=true;if(+x.dataset.i===q[2])x.classList.add('g')});if(!right)b.classList.add('r');right?(ok++,FX.ok()):FX.bad();
+   const full=q[0].replace(/_{2,}/g,q[1][q[2]]);$('#why').innerHTML=(right?'✅ ':'❌ ')+esc(q[3]||(q[0].includes('__')?full:'Answer: '+q[1][q[2]]))+' <button class="btn sm" id="qn">'+(k<qs.length-1?'Next →':'Finish ✓')+'</button>';
+   if(q[0].includes('__'))speak(full);$('#qn').onclick=()=>{k++;k<qs.length?draw():end()}})};
+ const end=()=>{const p=Math.round(ok/qs.length*100);P.quiz.push(p);P.quiz=P.quiz.slice(-60);save();el.innerHTML='<p class="fb g big2">'+ok+' / '+qs.length+'</p><p class="mut c">'+(p>=80?'Excellent!':'Review the red ones and try again later.')+'</p>';fin(p)};draw()};
+ACT.build=(s,el,fin)=>{const items=s[2];let k=0,score=0;
+ const draw=()=>{const t=items[k],tw=t.split(/\s+/);let pool=shuf(tw.map((w,i)=>({w,i})));if(pool.map(x=>x.w).join(' ')===t&&tw.length>1)pool=pool.reverse();let ans=[],tries=0;
+  const paint=()=>{el.innerHTML='<p class="cnt">'+(k+1)+' / '+items.length+'</p><p class="mut">Tap the words in the right order.</p><div class="ansl">'+(ans.length?ans.map((x,i)=>'<button class="wt a" data-a="'+i+'">'+esc(x.w)+'</button>').join(''):'<span class="ph">Your sentence appears here…</span>')+'</div><div class="pool">'+pool.map((x,i)=>'<button class="wt" data-p="'+i+'">'+esc(x.w)+'</button>').join('')+'</div><div class="row c" id="bc"><button class="btn ghost" id="clr">Clear</button><button class="btn" id="chk"'+(pool.length?' disabled':'')+'>Check</button></div><p class="why" id="why"></p>';
+   $$('[data-p]',el).forEach(b=>b.onclick=()=>{FX.tap();ans.push(pool.splice(+b.dataset.p,1)[0]);paint()});
+   $$('[data-a]',el).forEach(b=>b.onclick=()=>{pool.push(ans.splice(+b.dataset.a,1)[0]);paint()});
+   $('#clr').onclick=()=>{pool=pool.concat(ans);ans=[];paint()};
+   $('#chk').onclick=()=>{const got=ans.map(x=>x.w).join(' ');tries++;
+    if(got===t){FX.ok();score+=tries===1?100:60;speak(t);$('#bc').innerHTML='<span class="fb g">✅ '+esc(t)+'</span><button class="btn" id="bn">Next →</button>';$('#bn').onclick=nx}
+    else if(tries<2){FX.bad();$('#why').textContent='Not quite. Tap a word in your sentence to move it back, then try again.'}
+    else{FX.bad();speak(t);$('#bc').innerHTML='<span class="fb r">Correct order: '+esc(t)+'</span><button class="btn" id="bn">Next →</button>';$('#bn').onclick=nx}}};paint()};
+ const nx=()=>{k++;k<items.length?draw():(el.innerHTML='<p class="fb g big2">'+Math.round(score/items.length)+'%</p>',fin(Math.round(score/items.length)))};draw()};
+ACT.match=(s,el,fin)=>{const pr=s[2],L=shuf(pr.map((p,i)=>[p[0],i])),R=shuf(pr.map((p,i)=>[p[1],i]));let sel=null,done=0,miss=0;
+ el.innerHTML='<p class="mut">Tap one on the left, then its partner on the right.</p><div class="mt"><div>'+L.map(x=>'<button class="mb2" data-l="'+x[1]+'">'+esc(x[0])+'</button>').join('')+'</div><div>'+R.map(x=>'<button class="mb2" data-r="'+x[1]+'">'+esc(x[0])+'</button>').join('')+'</div></div><p class="why" id="why"></p>';
+ $$('[data-l]',el).forEach(b=>b.onclick=()=>{$$('[data-l]',el).forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=b;speak(b.textContent)});
+ $$('[data-r]',el).forEach(b=>b.onclick=()=>{if(!sel){$('#why').textContent='Pick from the left column first.';return}
+  if(sel.dataset.l===b.dataset.r){FX.ok();sel.classList.add('g');b.classList.add('g');sel.disabled=b.disabled=true;sel.classList.remove('sel');sel=null;done++;
+   if(done===pr.length){const p=Math.max(30,100-miss*12);$('#why').innerHTML='<span class="fb g">All matched! '+p+'%</span>';fin(p)}}
+  else{FX.bad();miss++;b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),450)}})};
+ACT.sort=(s,el,fin)=>{const bins=s[2],it=shuf(s[3]);let k=0,ok=0;
+ const draw=()=>{const x=it[k];el.innerHTML='<p class="cnt">'+(k+1)+' / '+it.length+'</p><p class="target sm">'+esc(x[0])+' '+spkBtn(x[0])+'</p><div class="bins">'+bins.map((b,i)=>'<button class="bin" data-b="'+i+'">'+esc(b)+'</button>').join('')+'</div><p class="why" id="why"></p>';
+  $$('.bin',el).forEach(b=>b.onclick=()=>{const r=+b.dataset.b===x[1];r?(ok++,FX.ok()):FX.bad();$$('.bin',el).forEach(q=>{q.disabled=true;if(+q.dataset.b===x[1])q.classList.add('g')});if(!r)b.classList.add('r');
+   $('#why').innerHTML=(r?'✅ ':'❌ ')+esc(x[2]||bins[x[1]])+' <button class="btn sm" id="sn2">Next →</button>';$('#sn2').onclick=()=>{k++;k<it.length?draw():(el.innerHTML='<p class="fb g big2">'+ok+' / '+it.length+'</p>',fin(Math.round(ok/it.length*100)))}})};draw()};
+ACT.pairs=(s,el,fin)=>{const ps=s[2];let k=0,ok=0;
+ const draw=()=>{const p=ps[k],w=p[Math.random()<.5?0:1];el.innerHTML='<p class="cnt">'+(k+1)+' / '+ps.length+'</p><p class="mut">Listen. Which word did you hear?</p><div class="row c"><button class="spk big" data-say="'+esc(w)+'" data-rate=".85">🔊 Play word</button></div><div class="bins">'+shuf(p).map(x=>'<button class="bin" data-w="'+esc(x)+'">'+esc(x)+'</button>').join('')+'</div><p class="why" id="why"></p>';
+  setTimeout(()=>speak(w,{rate:.85}),250);
+  $$('.bin',el).forEach(b=>b.onclick=()=>{const r=b.dataset.w===w;r?(ok++,FX.ok()):FX.bad();$$('.bin',el).forEach(q=>{q.disabled=true;if(q.dataset.w===w)q.classList.add('g')});if(!r)b.classList.add('r');
+   $('#why').innerHTML='Now say both: '+p.map(x=>'<button class="exb spk" data-say="'+esc(x)+'">🔊 '+esc(x)+'</button>').join(' ')+' <button class="btn sm" id="pn">Next →</button>';$('#pn').onclick=()=>{k++;k<ps.length?draw():(el.innerHTML='<p class="fb g big2">'+ok+' / '+ps.length+'</p>',fin(Math.round(ok/ps.length*100)))}})};draw()};
+ACT.role=(s,el,fin)=>{const scene=s[2],turns=s[3];let k=0,hide=false;const sc=[];
+ el.innerHTML='<p class="scene">'+esc(scene)+'</p><div class="chat" id="chat"></div><div id="me"></div>';
+ const chat=$('#chat',el);
+ const add=(who,t,cls)=>{const d=document.createElement('div');d.className='bub '+cls;d.innerHTML='<small>'+esc(who)+'</small>'+esc(t);chat.appendChild(d);d.scrollIntoView({block:'nearest',behavior:'smooth'})};
+ const turn=()=>{const t=turns[k];if(t[0]){add(s[4]||'Partner',t[0],'them');speak(t[0],{voice:A.voice2||'airy'})}
+  if(!t[1]){k++;return k<turns.length?turn():end()}
+  $('#me').innerHTML='<div class="mine"><small>'+(A.pro?'YOUR LINE':'Your turn — say:')+'</small><p class="target sm '+(hide?'hid':'')+'" id="ml">'+esc(t[1])+'</p><div class="row c">'+spkBtn(t[1],'🔊 Hear it')+micBtn('Speak my line')+'<button class="btn ghost sm" id="hh">'+(hide?'Show line':'Hide line (challenge)')+'</button></div><p class="heard" id="hd"></p><div class="row c" id="rc">'+(V.d?'':'<button class="btn" id="said">I said it ✓</button>')+'</div></div>';
+  $('#hh').onclick=()=>{hide=!hide;$('#ml').classList.toggle('hid',hide);$('#hh').textContent=hide?'Show line':'Hide line (challenge)'};
+  $('.mic',$('#me')).onclick=()=>listen(txt=>{if(!txt){$('#hd').textContent='I heard nothing. Try again.';return}const c=compare(t[1],txt);const p=Math.min(100,c.pct+(hide?15:0));P.acc.push(c.pct);save();
+   $('#hd').innerHTML='You: “'+esc(txt)+'” · <b class="'+(p>=50?'g':'r')+'">'+p+'%</b>';
+   if(p>=45){FX.ok();sc.push(p);next(txt)}else{FX.bad();$('#rc').innerHTML='<span class="fb r">Try once more, or</span><button class="btn ghost sm" id="mv">move on</button>';$('#mv').onclick=()=>{sc.push(p);next(txt)}}},l=>{$('#hd').textContent='🎧 '+l});
+  const sb=$('#said');if(sb)sb.onclick=()=>{sc.push(75);next(t[1])}};
+ const next=said=>{add(A.pro?'You':'Me',said,'me');$('#me').innerHTML='';k++;k<turns.length?setTimeout(turn,500):end()};
+ const end=()=>{const p=avg(sc);$('#me').innerHTML='<p class="fb g big2">'+p+'%</p><p class="mut c">Role-play complete. Swap roles with a partner and do it again!</p>';fin(p)};
+ turn()};
+ACT.talk=(s,el,fin)=>{const secs=s[3]||60,hints=s[4]||[];let t0=0,iv=null,txt='',running=false;
+ el.innerHTML='<p class="target sm">'+esc(s[2])+'</p>'+(hints.length?'<div class="chips">'+hints.map(h=>'<span>'+esc(h)+'</span>').join('')+'</div>':'')+'<div class="timer"><b id="tm">'+secs+'</b><small>seconds</small></div><div class="row c"><button class="btn big" id="go">'+(V.d?'🎤 Start speaking':'▶ Start timer')+'</button></div><p class="live" id="lv" aria-live="polite"></p><div id="tr"></div>';
+ const stopAll=()=>{clearInterval(iv);running=false;if(V.on&&V.d)V.d.stop().catch(()=>{})};
+ const report=said=>{const w=words(said),f=(said.toLowerCase().match(FILL)||[]).length,used=Math.max(5,(Date.now()-t0)/1000),wpm=Math.round(w.length/(used/60));
+  const tgt=(A.wpm||80)*secs/60,p=Math.max(10,Math.min(100,Math.round(w.length/tgt*100)-f*3));P.wpm.push(wpm);P.wpm=P.wpm.slice(-60);save();
+  $('#tr').innerHTML='<div class="kpis sm"><div><small>Words</small><b>'+w.length+'</b></div><div><small>Speed</small><b>'+wpm+' wpm</b></div><div><small>Fillers</small><b>'+f+'</b></div><div><small>Score</small><b>'+p+'%</b></div></div><p class="mut">'+(f>2?'Tip: replace “um / like” with a short pause.':w.length<tgt*.6?'Tip: add reasons and examples to speak longer.':'Fluent! Keep it up.')+'</p>';FX.win();fin(p)};
+ const self=()=>{$('#tr').innerHTML='<p class="mut c">How did it go?</p><div class="row c">'+[['😐 Stopped a lot',50],['🙂 A few pauses',75],['🤩 Spoke all the time',100]].map(x=>'<button class="btn ghost" data-sr="'+x[1]+'">'+x[0]+'</button>').join('')+'</div>';$$('[data-sr]',el).forEach(b=>b.onclick=()=>{$('#tr').innerHTML='<p class="fb g c">Saved ✓</p>';fin(+b.dataset.sr)})};
+ $('#go').onclick=()=>{if(running){stopAll();return}
+  running=true;txt='';t0=Date.now();$('#go').textContent='■ Stop';
+  if(V.d){const ok=listen(said=>{if(!running&&!said&&!txt){report('');return}txt=said||txt;stopAll();$('#go').remove();report(txt)},l=>{txt=l;$('#lv').textContent=l},false);if(!ok){running=false;return}}
+  iv=setInterval(()=>{if(!document.body.contains(el)){clearInterval(iv);if(V.on&&V.d)V.d.stop().catch(()=>{});return}const left=secs-Math.floor((Date.now()-t0)/1000);$('#tm').textContent=Math.max(0,left);if(left<=0){clearInterval(iv);if(V.d){if(V.on)V.d.stop().catch(()=>{})}else{running=false;$('#go').remove();self()}}},250)};
+};
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.say!=null){speak(b.dataset.say,{rate:+(b.dataset.rate||1)});return}
+ if(b.dataset.day){go('day',+b.dataset.day);return}
+ if(b.dataset.v){go(b.dataset.v);return}
+ if(b.dataset.gym!=null){startDay(0,gymSteps(+b.dataset.gym));$$('.nav button').forEach(x=>x.classList.toggle('on',x.dataset.v==='gym'));return}
+ if(b.id==='snd'){P.sound=!P.sound;save();b.textContent=P.sound?(A.pro?'SOUND ON':'🔊'):(A.pro?'SOUND OFF':'🔇');b.setAttribute('aria-pressed',P.sound);if(!P.sound)stopSpeak()}});
+$('#snd').textContent=P.sound?(A.pro?'SOUND ON':'🔊'):(A.pro?'SOUND OFF':'🔇');
+window.LAB={go,P,startDay,ACT,compare};
+go('home');initVoice();
+}
+</script>
+</body></html>

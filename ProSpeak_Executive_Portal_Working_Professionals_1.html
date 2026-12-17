@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ProSpeak – Executive Spoken English Portal</title>
+<meta name="claude:search" content="A high-tech spoken English training portal for working professionals. A dark analytics dashboard tracks pronunciation accuracy, speaking speed and filler words across 45 sessions in eight weeks, from business grammar to meetings, presentations, negotiation and interviews. Each session mixes concise briefings with voice-scored drills, workplace role-plays and timed pitches. Also called a business English simulator or corporate communication trainer.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs,16px)/1.55 var(--fb);overflow-x:clip;min-height:100vh}
+h1,h2,h3{font-family:var(--fh);font-weight:var(--hw,700);line-height:1.1;margin:0 0 .3em}
+button{font:inherit;color:inherit;cursor:pointer}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.mut{color:var(--mut)}.c{text-align:center;justify-content:center}
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:var(--top);border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
+.topin{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:10px 16px}
+.brand{display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;text-align:left}
+.brand svg{flex:none}
+.brand b{display:block;font:var(--hw,700) 19px/1.1 var(--fh)}
+.brand small{display:block;font-size:12px;color:var(--mut)}
+.nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.nav button{background:none;border:0;border-radius:var(--r2);padding:8px 14px;font-weight:700;color:var(--mut);min-height:40px}
+.nav button.on{background:var(--pri);color:var(--onpri)}
+.hud{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:14px;font-weight:700;white-space:nowrap}
+.chip b{color:var(--acc2,var(--acc))}
+.vb{font-size:12px;font-weight:800;border-radius:999px;padding:4px 10px;border:1px solid var(--line);white-space:nowrap}
+.vb.ok{color:var(--okc);border-color:var(--okc)}.vb.off{color:var(--mut)}
+#snd{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:800;min-height:32px}
+main{max-width:1240px;margin:0 auto;padding:18px 16px 50px}
+/* buttons */
+.btn{background:var(--pri);color:var(--onpri);border:0;border-radius:var(--r2);padding:11px 20px;font-weight:800;min-height:44px;box-shadow:var(--bsh,none);transition:transform .08s}
+.btn:active{transform:translateY(2px)}
+.btn:disabled{opacity:.45}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.btn.big{font-size:1.15em;padding:14px 26px}
+.btn.sm{padding:6px 12px;min-height:36px;font-size:14px}
+.lnk{background:none;border:0;color:var(--pri2,var(--pri));font-weight:800;padding:6px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:center;background:var(--hero);color:var(--heroink,var(--ink));border-radius:var(--r1);padding:28px;position:relative;overflow:hidden;box-shadow:var(--sh)}
+@media(max-width:820px){.hero{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.05}
+.kick{font-weight:800;margin:0 0 4px;opacity:.85}
+.lead{font-size:1.1em;margin:0 0 14px;opacity:.9;max-width:60ch}
+.masc{font-size:64px;line-height:1;margin-bottom:6px;animation:bob 3s ease-in-out infinite;display:inline-block}
+.masc.sm{font-size:54px}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-4deg)}}
+.cont{background:var(--card);color:var(--ink);border-radius:var(--r1);padding:16px 18px;margin-top:12px;border:1px solid var(--line)}
+.cont h2{font-size:1.45em;margin:6px 0 2px}.cont p{margin:0 0 12px;color:var(--mut)}
+.pill{display:inline-block;background:var(--soft);color:var(--pri2,var(--pri));border-radius:999px;padding:3px 10px;font-size:13px;font-weight:800}
+.hside{display:flex;flex-direction:column;align-items:center;gap:14px}
+.ring .rb{fill:none;stroke:var(--ringbg,rgba(255,255,255,.25));stroke-width:14}
+.ring .rf{fill:none;stroke:var(--ringc,var(--acc));stroke-width:14;stroke-linecap:round;transition:stroke-dashoffset 1s}
+.ring .rt{font:800 30px var(--fh);fill:currentColor}.ring .rs{font:700 12px var(--fb);fill:currentColor;opacity:.75}
+.lvbox{background:var(--card);color:var(--ink);border-radius:var(--r2);padding:10px 14px;width:min(260px,100%);border:1px solid var(--line)}
+.lvbox span{font-size:12px;color:var(--mut);font-weight:800}.lvbox b{display:block;font:var(--hw,700) 1.2em var(--fh)}
+.bar{height:9px;background:var(--soft);border-radius:9px;overflow:hidden;margin:6px 0 2px}.bar i{display:block;height:100%;background:var(--acc);border-radius:9px}
+.lvbox small{color:var(--mut);font-size:13px}
+.namef{margin:0 0 6px}.namef label{display:block;font-weight:800;margin-bottom:4px}
+.namef div{display:flex;gap:8px;max-width:420px}
+input{font:inherit;font-size:16px;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:var(--r2);padding:9px 12px;flex:1}
+/* sections */
+.sec{margin-top:28px}
+.sh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 14px;margin-bottom:12px}
+.sh h2{font-size:clamp(22px,3vw,30px);margin:0}.pt{font-size:clamp(30px,4.5vw,44px);margin:0;width:100%}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.flow div{background:var(--card);border:1px solid var(--line);border-radius:var(--r2);padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.flow span{font-size:26px;line-height:1}.flow b{font-family:var(--fh);font-size:1.08em}.flow small{color:var(--mut);font-size:14px}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.mod{position:relative;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:var(--r1);padding:14px;display:flex;flex-direction:column;gap:3px;transition:transform .12s,border-color .12s}
+.mod:hover{transform:translateY(-3px);border-color:var(--pri)}.mod.on{border-color:var(--acc)}
+.mod b{font-family:var(--fh);font-size:1.12em}.mod small{color:var(--mut);font-size:14px}
+.me{font-size:30px;line-height:1}
+.bdg{position:absolute;top:10px;right:10px;font-size:12px;font-weight:800;background:var(--acc);color:var(--onacc,#fff);border-radius:999px;padding:2px 8px}
+.gymrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.gcard{text-align:left;background:var(--card2,var(--card));border:2px solid var(--line);border-radius:var(--r1);padding:14px;display:flex;flex-direction:column;gap:3px}
+.gcard:hover{border-color:var(--acc)}.gcard span{font-size:30px;line-height:1}.gcard b{font-family:var(--fh);font-size:1.1em}.gcard small{color:var(--mut);font-size:14px}
+.gymrow.big .gcard{padding:22px}
+/* journey */
+.jm{background:var(--card);border:1px solid var(--line);border-radius:var(--r1);padding:16px;margin-bottom:14px}
+.jh{display:flex;gap:12px;align-items:center;margin-bottom:12px}.jh b{font-family:var(--fh);font-size:1.2em;display:block}.jh small{color:var(--mut)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.tile{text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:var(--r2);padding:9px 10px;display:flex;flex-direction:column;gap:2px;min-height:96px}
+.tile b{font:800 1.25em var(--fh);color:var(--pri2,var(--pri))}.tile small{font-size:13px;line-height:1.25;flex:1}
+.tile em{font-style:normal;font-size:12px;font-weight:800;color:var(--acc)}
+.tile.done{border-color:var(--okc);background:var(--oks)}.tile.cur{border-color:var(--acc);box-shadow:0 0 0 3px var(--soft)}
+.tile:hover{border-color:var(--pri)}
+.stars{color:#f5b301;letter-spacing:1px;font-size:15px}.stars i{color:var(--line);font-style:normal}
+/* stats */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.kpis div{background:var(--card);border:1px solid var(--line);border-radius:var(--r2);padding:12px 14px}
+.kpis small{display:block;color:var(--mut);font-size:13px;font-weight:700}.kpis b{font:var(--hw,700) 1.7em var(--fh2,var(--fh))}
+.kpis.sm b{font-size:1.3em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r1);padding:18px;margin-bottom:14px;box-shadow:var(--sh2,none)}
+.spark{display:flex;align-items:flex-end;gap:4px;height:120px;border-bottom:1px solid var(--line)}
+.spark i{flex:1;background:var(--pri);border-radius:4px 4px 0 0;min-height:4px}
+.bdgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.bdgs div{border:2px dashed var(--line);border-radius:var(--r2);padding:10px;text-align:center;opacity:.55}
+.bdgs div.got{opacity:1;border-style:solid;border-color:var(--acc)}
+.bdgs span{font-size:34px;display:block}.bdgs b{display:block;font-size:14px}.bdgs small{color:var(--mut)}
+/* player */
+.player{max-width:820px;margin:0 auto}
+.ptop{display:flex;align-items:center;gap:12px}
+.pt2{flex:1}.pt2 small{display:block;color:var(--mut);font-weight:700;font-size:13px}.pt2 b{font:var(--hw,700) 1.25em var(--fh)}
+.pc{font-weight:800;color:var(--mut)}
+.steps{display:flex;gap:5px;margin:10px 0 12px}.steps i{flex:1;height:8px;border-radius:8px;background:var(--line)}
+.steps i.d{background:var(--okc)}.steps i.c{background:var(--acc)}
+.steps i.k-learn.c,.steps i.k-learn.d{background:var(--pri)}
+.obj{background:var(--soft);border-radius:var(--r2);padding:10px 14px;margin:0 0 12px}
+.stage{min-height:300px}
+.kind{display:inline-block;font-size:13px;font-weight:800;color:var(--pri2,var(--pri));background:var(--soft);border-radius:999px;padding:3px 10px;margin-bottom:8px}
+.stage h2{font-size:clamp(22px,3vw,30px)}
+.pnav{display:flex;justify-content:space-between;margin-top:12px}
+.lbody{font-size:1.06em}.lbody p{margin:.4em 0}.lbody ul{margin:.4em 0;padding-left:1.2em}.lbody li{margin:.25em 0}
+.lbody table{border-collapse:collapse;width:100%;margin:.5em 0;font-size:.95em}.lbody td,.lbody th{border:1px solid var(--line);padding:6px 8px;text-align:left}.lbody th{background:var(--soft)}
+.lbody .tip{background:var(--soft);border-radius:var(--r2);padding:8px 12px}
+.lbody b{color:var(--pri2,var(--pri))}
+.ex{display:flex;flex-direction:column;gap:6px;margin-top:12px}.ex small{color:var(--mut);font-weight:800}
+.exb{display:flex;gap:8px;align-items:center;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:var(--r2);padding:8px 12px;font-weight:700}
+.exb:hover{border-color:var(--pri)}
+.spk,.mic{border:0;border-radius:var(--r2);padding:10px 16px;font-weight:800;min-height:44px}
+.spk{background:var(--soft);color:var(--pri2,var(--pri))}
+.spk.speaking{outline:3px solid var(--acc)}
+.spk.big{font-size:1.2em;padding:14px 26px}
+.q .spk{padding:2px 8px;min-height:30px;font-size:14px;vertical-align:middle}
+.target .spk{padding:2px 8px;min-height:30px;font-size:15px}
+.mic{background:var(--mic,var(--acc));color:#fff;display:inline-flex;gap:8px;align-items:center}
+.mic.rec{background:var(--okc);animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px transparent,0 0 0 4px var(--soft)}}
+.cnt{color:var(--mut);font-weight:800;margin:0;font-size:14px}
+.target{font:var(--hw,700) clamp(22px,3.4vw,32px)/1.3 var(--fh);margin:10px 0;text-align:center}
+.target.sm{font-size:clamp(18px,2.6vw,24px);text-align:left}
+.target.hid{filter:blur(7px);user-select:none}
+.wok{color:var(--okc)}.wno{color:var(--badc);text-decoration:underline wavy}
+.heard{min-height:24px;text-align:center;color:var(--mut)}
+.g{color:var(--okc)}.r{color:var(--badc)}
+.fb{font-weight:800}.big2{font:800 44px var(--fh);margin:8px 0;text-align:center}
+.q{font-size:1.25em;font-weight:700;margin:8px 0 12px}
+.blank{display:inline-block;min-width:60px;border-bottom:3px solid var(--acc);color:transparent}
+.ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.op,.bin,.mb2{background:var(--bg);border:2px solid var(--line);border-radius:var(--r2);padding:12px;font-weight:700;min-height:48px;text-align:left}
+.op:hover:not(:disabled),.bin:hover:not(:disabled),.mb2:hover:not(:disabled){border-color:var(--pri)}
+.op.g,.bin.g,.mb2.g{border-color:var(--okc);background:var(--oks);color:var(--ink)}
+.op.r,.bin.r{border-color:var(--badc);background:var(--bads);color:var(--ink)}
+.why{min-height:24px;margin-top:10px}
+.ansl{min-height:62px;border:2px dashed var(--line);border-radius:var(--r2);padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.ph{color:var(--mut)}
+.pool{display:flex;flex-wrap:wrap;gap:6px}
+.wt{background:var(--card2,var(--soft));border:2px solid var(--line);border-radius:10px;padding:8px 12px;font-weight:800;min-height:44px}
+.wt.a{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mt>div{display:flex;flex-direction:column;gap:8px}
+.mb2.sel{border-color:var(--acc);box-shadow:0 0 0 3px var(--soft)}
+.shake{animation:shk .4s}@keyframes shk{25%{translate:-6px 0}75%{translate:6px 0}}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:10px}.bin{text-align:center;font-size:1.1em}
+.scene{background:var(--soft);border-radius:var(--r2);padding:10px 14px;margin:0 0 10px;font-weight:700}
+.chat{display:flex;flex-direction:column;gap:8px;max-height:340px;overflow:auto;padding:4px}
+.bub{max-width:82%;border-radius:16px;padding:8px 12px}.bub small{display:block;font-size:12px;font-weight:800;opacity:.7}
+.bub.them{background:var(--bg);border:1px solid var(--line);align-self:flex-start}
+.bub.me{background:var(--pri);color:var(--onpri);align-self:flex-end}
+.mine{border-top:1px solid var(--line);margin-top:10px;padding-top:10px}.mine small{font-weight:800;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.chips span{background:var(--soft);border-radius:999px;padding:4px 10px;font-size:14px;font-weight:700}
+.timer{text-align:center;margin:12px 0}.timer b{display:block;font:800 64px/1 var(--fh2,var(--fh));color:var(--pri2,var(--pri))}.timer small{color:var(--mut)}
+.live{min-height:48px;background:var(--bg);border-radius:var(--r2);padding:8px 12px;color:var(--mut)}
+.done{text-align:center}.done .stars{font-size:38px}
+.mb{background:var(--soft);border-radius:var(--r2);padding:8px;font-weight:800}
+.hw{text-align:left;background:var(--bg);border:2px dashed var(--acc);border-radius:var(--r2);padding:12px 16px;margin:14px 0}
+.hw h3{margin:0 0 4px;font-size:1.1em}.hw p{margin:0 0 8px}.hw label{font-weight:800;display:flex;gap:8px;align-items:center}
+.hw input{flex:none;width:22px;height:22px}
+.done .row{justify-content:center}
+.cert{max-width:720px;margin:20px auto;text-align:center;background:var(--card);border:8px double var(--pri);border-radius:var(--r1);padding:36px 24px}
+.cert .ck{font:800 22px var(--fh);color:var(--pri);letter-spacing:.05em}.cert h1{font-size:clamp(32px,6vw,52px);color:var(--pri2,var(--pri));margin:10px 0}.cs .stars{font-size:34px}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 16px;z-index:70;max-width:90vw;font-weight:700}
+.conf{position:fixed;top:-30px;font-size:26px;z-index:60;pointer-events:none;animation:fall 2.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.foot{max-width:1240px;margin:0 auto;padding:18px 16px 30px;color:var(--mut);font-size:13px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
+@media(max-width:600px){.hud .chip.lv{display:none}.nav{margin-left:0;width:100%;flex-wrap:nowrap}.nav button{flex:1;padding:8px 4px;white-space:nowrap;font-size:13.5px}.hero{padding:20px}.mt{grid-template-columns:1fr 1fr}.target{font-size:22px}}
+.namef .btn{background:var(--acc);color:var(--onacc,#fff);box-shadow:none}
+
+:root{color-scheme:dark;--bg:#0a0c11;--top:rgba(10,12,17,.88);--card:#12161f;--card2:#161b26;--line:#232a38;--ink:#e8ecf4;--mut:#8b94a8;--pri:#8b5cf6;--pri2:#a78bfa;--onpri:#fff;--acc:#22d3ee;--onacc:#04232a;--acc2:#22d3ee;--soft:#1c1f33;--okc:#34d399;--oks:#0f2a22;--badc:#f87171;--bads:#2e1416;--mic:#8b5cf6;--fh:'Inter Tight',Inter,sans-serif;--fh2:'JetBrains Mono',monospace;--fb:Inter,system-ui,sans-serif;--fs:15.5px;--r1:14px;--r2:10px;--hw:600;--hero:linear-gradient(120deg,#151a2a 0,#12161f 55%,#1d1640 100%);--heroink:#e8ecf4;--ringbg:#232a38;--ringc:#22d3ee;--sh:0 0 0 1px #232a38}
+.hero{background-image:linear-gradient(rgba(139,92,246,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(139,92,246,.07) 1px,transparent 1px),var(--hero);background-size:28px 28px,28px 28px,auto}
+.ring .rt{font-family:'JetBrains Mono',monospace}.chip,.pill,.vb,.kind{font-family:'JetBrains Mono',monospace;letter-spacing:.02em}
+.tile{background:#0e1118}.tile b{font-family:'JetBrains Mono',monospace}
+@media(min-width:1000px){body{display:grid;grid-template-columns:230px minmax(0,1fr)}.top{grid-row:1/span 3;height:100vh;border-bottom:0;border-right:1px solid var(--line)}.topin{flex-direction:column;align-items:stretch;padding:18px 14px;gap:18px;height:100%}.nav{flex-direction:column;margin:0}.nav button{text-align:left;width:100%}.hud{flex-direction:column;align-items:stretch;margin-top:auto}.chip,#snd,.vb{border-radius:8px;text-align:left}main,.foot{width:100%}}</style></head><body>
+<header class="top"><div class="topin">
+<button class="brand" data-v="home" aria-label="Home"><svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="20" fill="#5b21b6"/><text x="21" y="22" text-anchor="middle" dominant-baseline="central" font-family="Georgia,serif" font-size="24" font-weight="700" fill="#fff">Ω</text></svg><span><b id="apn"></b><small id="aps"></small></span></button>
+<nav class="nav" aria-label="Main"><button data-v="home">Dashboard</button><button data-v="journey">Curriculum</button><button data-v="gym">Drill centre</button><button data-v="stats">Analytics</button></nav>
+<div class="hud"><span class="chip">XP <b id="hxp">0</b></span><span class="chip">STREAK <b id="hst">0</b></span><span class="chip lv">RANK <b id="hlv"></b></span><span class="vb" id="vb">…</span><button id="snd" aria-pressed="true">🔊</button></div>
+</div></header>
+<main id="main"><p style="padding:40px;text-align:center">Loading your lab…</p></main>
+<footer class="foot"><span>OMEGA TECH · Knowledge · Skills · Excellence</span><span>+91 87542 63141 · omegatechpvt@gmail.com · www.omegatechs.in</span><span>Voice scoring works in Chrome and the Claude desktop app.</span></footer>
+<script>const L=(t,h,e)=>['learn',t,h,e||[]],S=(t,a)=>['say',t,a],Q=(t,a)=>['mcq',t,a],B=(t,a)=>['build',t,a],M=(t,a)=>['match',t,a],O=(t,b,a)=>['sort',t,b,a],PR=(t,a)=>['pairs',t,a],R=(t,sc,tu,who)=>['role',t,sc,tu,who],T=(t,p,s,h)=>['talk',t,p,s,h],D=(t,o,w,hw,...s)=>({t,o,w,hw,s});
+
+window.APP={id:'pro',title:'ProSpeak',sub:'Executive Spoken English Portal',tagline:'Business-grade spoken English in 8 weeks. Every session: a short briefing, then live drills scored on accuracy, pace and fillers.',
+mascot:'',voice:'glassy',voice2:'rounded',wpm:130,nameAsk:'Display name for your profile and certificate',namePh:'e.g. Priya Raman',
+greet:n=>n?'Good to see you, '+n.split(' ')[0]+'.':'Welcome to your training portal.',
+cheer:['Session logged. Re-run drills to raise your score.','Strong session. Above benchmark.','Executive-level performance.'],praise:['Accurate.','Crisp delivery.','On target.','Clear and confident.','Benchmark met.'],
+confetti:['✦','◆','●','▲'],
+kinds:{learn:'BRIEFING',say:'ARTICULATION DRILL',mcq:'KNOWLEDGE CHECK',build:'SENTENCE CONSTRUCTION',match:'MATCHING',sort:'CLASSIFICATION',pairs:'LISTENING DRILL',role:'WORKPLACE SIMULATION',talk:'TIMED DELIVERY'},
+levels:[[0,'Associate'],[300,'Senior Associate'],[750,'Team Lead'],[1300,'Manager'],[2000,'Senior Manager'],[2900,'Director'],[3900,'Executive']],
+flow:[['◷','Warm-up · 10 min','Articulation drill'],['▤','Briefing · 15 min','Concept in short cards'],['◉','Practice · 25 min','Simulations and drills'],['✓','Feedback · 10 min','Scores and assignment']],
+gym:[['◆','Articulation drill','5 tongue twisters at pace'],['◷','Elevator pitch timer','Random business topic, timed'],['◉','Minimal pairs','Listening precision'],['▤','Business grammar check','10 mixed items']],
+modules:[{n:'Foundations & Presence',d:[1,7],e:'◆',f:'Professional introductions, accuracy basics, pronunciation'},{n:'Grammar for Business Speaking',d:[8,15],e:'◇',f:'Tenses for updates, reports, forecasts and questions'},{n:'Workplace Conversations',d:[16,22],e:'○',f:'Business vocabulary, requests, vendors, calls, client dining'},{n:'Fluency & Persuasion',d:[23,30],e:'△',f:'Describing, opinions, diplomacy, storytelling, pitches'},{n:'Professional Communication',d:[31,38],e:'□',f:'Email, presentations, meetings, interviews, appraisals'},{n:'Leadership Mastery',d:[39,45],e:'★',f:'Panel interviews, negotiation, impromptu, executive voice'}],
+days:[
+D('Orientation & Baseline Assessment','Understand the programme and record your baseline.','The sixth sick sheik’s sixth sheep’s sick.','List 5 workplace situations where better English would help you.',
+ L('Programme design','<p>45 sessions · 6 modules · 60 minutes each: <b>warm-up 10<\/b>, <b>briefing 15<\/b>, <b>practice 25<\/b>, <b>feedback 10<\/b>.<\/p><p>The portal tracks three KPIs: <b>pronunciation accuracy<\/b>, <b>speaking pace (wpm)<\/b> and <b>filler words<\/b>.<\/p><p class="tip">Target by week 8: 85%+ accuracy, 130–150 wpm, under 2 fillers per minute.<\/p>',['I want to communicate with more clarity and impact.']),
+ Q('Baseline assessment',[['The data ___ that sales are rising.',['suggest','suggests'],1],['I look forward to ___ with you.',['work','working'],1],['We ___ the client last Monday.',['have met','met'],1],['Most professional:',['Kindly do the needful.','Could you please action this by Friday?'],1],['If we had launched earlier, we ___ the market.',['would have captured','will capture'],0],['“Leverage” means…',['make use of','ignore'],0],['She is responsible ___ onboarding.',['for','of'],0],['Neither option ___ ideal.',['is','are'],0]]),
+ T('Baseline pitch','Introduce yourself and your role for 60 seconds. This is your baseline.',60,['I’m…','I work as…','I’m responsible for…','My goal…'])),
+D('Professional Greetings & Introductions','Greet and introduce yourself with impact in 6–8 sentences.','Red leather, yellow leather.','Record a 60-second professional introduction.',
+ L('Greetings by context','<table><tr><th>Context<\/th><th>Phrase<\/th><\/tr><tr><td>Client<\/td><td>Good morning, Mr. Shah. Thank you for making the time.<\/td><\/tr><tr><td>New colleague<\/td><td>Hi, I’m Priya from Operations. Welcome aboard.<\/td><\/tr><tr><td>Senior leader<\/td><td>It’s a pleasure to finally meet you.<\/td><\/tr><tr><td>Networking<\/td><td>Hi, I don’t think we’ve met. I’m…<\/td><\/tr><\/table>',['Thank you for making the time.','It’s a pleasure to finally meet you.']),
+ L('The 30-second professional intro','<p><b>Name + role<\/b> → <b>what you do (impact)<\/b> → <b>proof point<\/b> → <b>connection<\/b>.<\/p><p>“I’m Priya Raman, Operations Lead at Omega Tech. I help our training centres run smoothly across three cities. Last quarter we cut admission time by 40%. I’d love to hear how you handle scale.”<\/p>',['I help our centres run smoothly across three cities.','Last quarter we cut admission time by forty percent.']),
+ B('Construct the intro',['I am the operations lead at Omega Tech.','I help our teams deliver training on time.','Last quarter we cut admission time by forty percent.']),
+ R('Networking event','A business event, first contact.',[['Hi, I don’t think we’ve met. I’m Arvind from FinServe.','Nice to meet you, Arvind. I’m Priya, Operations Lead at Omega Tech.'],['What does your role involve?','I manage training delivery across three branches.'],['Interesting! Any recent wins?','We cut admission time by forty percent last quarter.']],'Arvind'),
+ T('Your professional intro','Deliver your 6–8 sentence introduction.',60,['I’m…','I lead / manage…','Recently…','I’m looking to…'])),
+D('Sentence Accuracy: Nouns & Pronouns','Build accurate, concise business sentences.','Truly rural, truly rural.','Write 10 sentences about your team and role.',
+ L('Precision rules','<p>Uncountables: <b>information, feedback, equipment, advice, research, staff<\/b> → no -s.<\/p><p>Pronouns: between you and <b>me<\/b>; the team and <b>I<\/b> will present.<\/p><p>Collective nouns: The management <b>has<\/b> decided (BrE also “have”).<\/p>',['Thank you for the feedback.','The team and I will present on Friday.']),
+ Q('Accuracy',[['Please share your ___.',['feedbacks','feedback'],1],['Let this stay between you and ___.',['I','me'],1],['We need more ___.',['informations','information'],1],['Each manager ___ a target.',['has','have'],0]]),
+ S('Concise statements',['The team and I reviewed the proposal.','Thank you for the valuable feedback.','We need more information before we decide.'])),
+D('Verb “to be” & Agreement','Use am / is / are and subject–verb agreement accurately.','Is this the zither?','Describe 5 colleagues’ roles using am / is / are.',
+ L('Agreement in business talk','<p>The cost of the licences <b>is<\/b> high. · A number of clients <b>are<\/b> waiting. · The number of clients <b>is<\/b> rising. · Neither the CFO nor the directors <b>are<\/b> available.<\/p>',['The cost of the licences is high.','The number of clients is rising.']),
+ Q('Agreement drill',[['The list of deliverables ___ attached.',['is','are'],0],['A number of vendors ___ applied.',['has','have'],1],['The number of complaints ___ dropped.',['has','have'],0],['Either the manager or the leads ___ present.',['is','are'],1]]),
+ T('Team snapshot','Describe your team: who is who and what each is responsible for.',60,['Our team is…','Ravi is responsible for…','We are currently…'])),
+D('Articles in Business English','Use a / an / the correctly in professional speech.','A proper copper coffee pot.','List 15 workplace items or terms with correct articles.',
+ L('Article logic','<p><b>an<\/b> MoU, <b>an<\/b> NDA, <b>an<\/b> hour, <b>an<\/b> MBA · <b>a<\/b> one-time fee, <b>a<\/b> unique ID, <b>a<\/b> European client.<\/p><p><b>the<\/b> for shared knowledge: the board, the Q3 report, the deadline we agreed.<\/p><p>No article: at work, in office, by email.<\/p>',['We signed an MoU last week.','Please send it by email.']),
+ Q('Article test',[['We need ___ NDA before the call.',['a','an'],1],['There is ___ one-time setup fee.',['a','an'],0],['Please review ___ Q3 report I sent.',['a','the'],1],['I’ll reply by ___ email.',['the','—'],1]]),
+ S('Speak it',['We signed an MoU with a European partner.','The board approved the budget.','There is a one-time onboarding fee.'])),
+D('Pronunciation & Word Stress','Pronounce common business words clearly.','She sells sea shells.','Practise 20 business words aloud daily.',
+ L('Business word stress','<p>Nouns vs verbs: <b>PRO<\/b>ject (n) / pro<b>JECT<\/b> (v), <b>RE<\/b>cord / re<b>CORD<\/b>, <b>PRE<\/b>sent / pre<b>SENT<\/b>.<\/p><p>Often misstressed: de<b>VE<\/b>lopment, <b>CA<\/b>tegory, a<b>NA<\/b>lysis, ana<b>LY<\/b>tical, <b>COM<\/b>parable.<\/p><p>v/w: <b>v<\/b>endor, <b>w<\/b>orkflow, <b>v<\/b>alue.<\/p>',['We need to project the costs for this project.','analysis, analytical','vendor workflow value']),
+ PR('Minimal pairs',[['vest','west'],['ship','sheep'],['sell','shell'],['bed','bad'],['law','low'],['thin','tin'],['vine','wine']]),
+ S('Stress drill',['Let me present the present figures.','Our analysis requires an analytical mindset.','The vendor’s workflow adds value.'])),
+D('Review & 60-second Profile','Speak for 60 seconds about yourself with confidence.','Peggy Babcock.','Note 3 improvement areas from today’s feedback.',
+ Q('Module 1 review',[['Some useful ___',['advices','advice'],1],['___ NDA',['a','an'],1],['The number of leads ___ grown.',['has','have'],0],['Verb stress: “to record”',['re-CORD','RE-cord'],0]]),
+ L('Feedback rubric','<p>Structure · Clarity · Pace (130–150 wpm) · Fillers (&lt;2/min) · Eye contact · Close<\/p>',[]),
+ T('60-second profile','Deliver your polished 60-second profile.',60,['I’m…','I specialise in…','A recent result…','Going forward…'])),
+D('Simple Present — Processes & Routines','Describe processes, responsibilities and routines.','I wish to wish the wish you wish.','Describe your weekly work routine.',
+ L('Present for process','<p>Responsibility: I <b>oversee<\/b> vendor payments. She <b>handles<\/b> escalations.<\/p><p>Process: First, the customer <b>submits<\/b> a ticket. Then the system <b>assigns<\/b> it.<\/p><p>Frequency: We <b>usually<\/b> hold stand-ups at 10.<\/p>',['I oversee vendor payments.','The system assigns each ticket automatically.']),
+ B('Process steps',['First the customer submits a request.','Then the team reviews it within a day.','Finally the manager approves the payment.']),
+ R('Explain your role','A new joiner asks about your work.',[['So what exactly do you do here?','I oversee training operations across three branches.'],['What does a typical week look like?','I usually review schedules on Monday and meet branch heads on Thursday.'],['Who handles payroll?','Our HR team handles payroll, and I approve it monthly.']],'New joiner')),
+D('Present Continuous — Status Updates','Give current status updates clearly.','Tie twine to three tree twigs.','Write a 5-line status update for your current project.',
+ L('Status updates','<p>We’re <b>currently finalising<\/b> the vendor contract. Ravi <b>is working on<\/b> the dashboard. We’re <b>seeing<\/b> an increase in enquiries.<\/p><p>State verbs stay simple: I <b>understand<\/b>, we <b>need<\/b>, it <b>costs<\/b>.<\/p>',['We’re currently finalising the vendor contract.','We’re seeing an increase in enquiries.']),
+ Q('Status grammar',[['We ___ more budget.',['need','are needing'],0],['Right now the team ___ the release.',['tests','is testing'],1],['This month we ___ two new trainers.',['onboard','are onboarding'],1]]),
+ T('Stand-up update','Give a 45-second stand-up: what you’re working on now.',45,['Currently I’m…','We’re seeing…','Blockers…','Next…'])),
+D('Simple Past — Reporting Results','Report completed work with correct -ed pronunciation.','Ted tested ten tents.','Write 10 sentences about last week’s achievements.',
+ L('Reporting the past','<p>Last quarter we <b>launched<\/b> /t/, <b>delivered<\/b> /d/, <b>exceeded<\/b> /ɪd/ our target.<\/p><p>Negatives & questions: did + base — Did we <b>meet<\/b> the deadline? We didn’t <b>exceed<\/b> it.<\/p>',['Last quarter we exceeded our target.','We launched two new batches.']),
+ O('-ed sound',['/t/ or /d/','/ɪd/'],[['exceeded',1],['launched',0],['delivered',0],['completed',1],['negotiated',1],['reduced',0]]),
+ T('Weekly report','Report last week’s results in 60 seconds.',60,['Last week we delivered…','We completed…','We exceeded…'])),
+D('Irregular Past — Telling Business Stories','Use irregular verbs fluently in workplace stories.','I thought a thought.','Learn 25 irregular verbs; narrate a project story.',
+ L('Business irregulars','<table><tr><td>lead–led<\/td><td>win–won<\/td><td>bring–brought<\/td><\/tr><tr><td>seek–sought<\/td><td>undertake–undertook<\/td><td>oversee–oversaw<\/td><\/tr><tr><td>forecast–forecast<\/td><td>spend–spent<\/td><td>rise–rose<\/td><\/tr><\/table>',['Revenue rose by twelve percent.','We won the contract in March.']),
+ M('Irregular match',[['lead','led'],['oversee','oversaw'],['seek','sought'],['rise','rose'],['undertake','undertook']]),
+ T('Project story','Narrate a project you led, using 6 irregular verbs.',90,['Last year I led…','We undertook…','Costs rose…','In the end we won…'])),
+D('Future — Plans, Forecasts & Commitments','Talk about plans, forecasts and commitments.','Will Will’s will?','Write your 12-month professional plan.',
+ L('Future in business','<p>Plan: We’re <b>going to<\/b> expand to Madurai.<\/p><p>Commitment: I’<b>ll<\/b> send the deck by EOD.<\/p><p>Forecast: We <b>expect<\/b> / revenue <b>is likely to<\/b> grow 15%.<\/p><p>Schedule: The audit <b>begins<\/b> on the 5th.<\/p>',['I’ll send the deck by end of day.','Revenue is likely to grow fifteen percent.']),
+ Q('Future forms',[['I ___ get back to you by Friday. (promise)',['’ll','am going to'],0],['The board meeting ___ on the 12th. (calendar)',['takes place','will taking place'],0],['Sales ___ to rise next quarter.',['are expected','expect'],0]]),
+ T('Quarterly outlook','Present next quarter’s plan and forecast.',60,['Next quarter we’re going to…','We expect…','I’ll ensure…'])),
+D('Present Perfect — Experience & Achievements','Talk about experience and results using have / has + V3.','Have you heard of the horrid hermit?','Write 8 achievement statements.',
+ L('Achievements','<p>I <b>have managed<\/b> teams of up to 20. We <b>have grown<\/b> revenue by 30% since 2023.<\/p><p>Recent: We’<b>ve just closed<\/b> the deal.<\/p><p>Specific time → past: We closed it <b>on Monday<\/b>.<\/p>',['I have managed teams of up to twenty people.','We’ve just closed the deal.']),
+ Q('Perfect vs past',[['We ___ revenue by 30% since 2023.',['grew','have grown'],1],['I ___ the client yesterday.',['have met','met'],1],['She ___ three product launches so far.',['has led','led'],0]]),
+ R('Client credentials','A prospect asks about your experience.',[['Have you worked with education clients before?','Yes, we have trained over two thousand students across three cities.'],['Have you handled government projects?','We have partnered with TN Skill on several programmes.'],['Impressive.','We’ve just renewed two MoUs this quarter.']],'Prospect')),
+D('Asking Questions — Clarifying & Probing','Ask direct, indirect and probing questions correctly.','Which wristwatches are Swiss?','Prepare 10 clarifying questions for your next meeting.',
+ L('Question craft','<p>Indirect (diplomatic): Could you clarify what the timeline <b>is<\/b>?<\/p><p>Probing: What’s driving that? · How would that work in practice?<\/p><p>Tags: We’re aligned on scope, <b>aren’t we<\/b>?<\/p>',['Could you clarify what the timeline is?','How would that work in practice?']),
+ Q('Question accuracy',[['Indirect:',['Do you know when is the launch?','Do you know when the launch is?'],1],['Correct:',['What does this clause mean?','What this clause means?'],0],['Tag: We haven’t signed yet, ___?',['have we','haven’t we'],0]]),
+ R('Requirements call','Probe the client’s needs.',[['We need a training programme for our staff.','Could you tell me how many employees will attend?'],['About 120.','What’s driving the need right now?'],['Client complaints about communication.','How would you measure success after the programme?']],'Client')),
+D('Tense Review & Business Storytelling','Use all tenses naturally in a project narrative.','Six sleek swans.','Retell a business case study in your own words.',
+ Q('Grammar check',[['By the time we signed, the price ___.',['rose','had risen'],1],['We ___ the system when the outage occurred.',['were upgrading','upgraded'],0],['She ___ with us since 2021.',['works','has worked'],1],['By Q4 we ___ all branches.',['will have digitised','digitise'],0],['Our team ___ every Monday.',['meets','is meeting'],0],['Who ___ the budget?',['approved','did approve'],0]]),
+ T('Case narrative','Tell a business turnaround story: problem → actions → current status → next steps.',90,['Last year we faced…','While we were…','Since then we have…','Next quarter we will…'])),
+D('Business Vocabulary','Use precise, high-frequency business vocabulary.','A synonym for cinnamon.','Learn 10 business terms a day.',
+ L('Core vocabulary','<p><b>stakeholder<\/b>, <b>deliverable<\/b>, <b>bandwidth<\/b>, <b>escalate<\/b>, <b>ROI<\/b>, <b>scope creep<\/b>, <b>bottleneck<\/b>, <b>touch base<\/b>, <b>action item<\/b>, <b>headcount<\/b><\/p>',['Let’s touch base on the action items.','Scope creep is affecting our timeline.']),
+ M('Term match',[['bandwidth','capacity to take on work'],['bottleneck','point that slows the process'],['scope creep','uncontrolled growth in project scope'],['stakeholder','person affected by a decision'],['escalate','raise to higher authority']]),
+ S('Use in context',['I don’t have the bandwidth this week.','Let’s escalate this to the regional head.','The approval step is our main bottleneck.'])),
+D('Requests, Permission & Delegation','Make, accept and decline requests diplomatically.','Please pay promptly.','Write 10 polite requests and 3 polite refusals.',
+ L('Diplomatic requests','<p>Would you be able to…? · I was wondering if you could… · Would it be possible to…? · Could I ask you to…?<\/p><p>Decline: I’d love to help, but I’m at capacity this week. Could we look at Monday?<\/p><p>Delegate: Could you take ownership of…?<\/p>',['Would you be able to share the numbers by noon?','I’d love to help, but I’m at capacity this week.']),
+ O('Tone check',['Diplomatic','Too direct'],[['Send the report now.',1],['Would you be able to send the report by noon?',0],['Not my job.',1],['I’m at capacity, but I can help on Monday.',0]]),
+ R('Delegation','Delegate a task to a team member.',[['Hi, you wanted to see me?','Yes. Could you take ownership of the vendor onboarding?'],['Sure. What’s the deadline?','Would it be possible to finish it by the 20th?'],['That’s tight with my current load.','Understood. I’ll move the audit prep to Ravi to free up your bandwidth.']],'Team member')),
+D('Vendor & Purchase Conversations','Discuss prices, terms and negotiate politely.','Six thick thistle sticks.','Role-play a vendor call with a colleague.',
+ L('Commercial language','<p>What are your payment terms? · Is there a volume discount? · That’s above our budget. · Could you match this quote? · Can we include AMC at no extra cost?<\/p>',['What are your payment terms?','Could you match this quote?']),
+ B('Negotiation lines',['Is there a volume discount for fifty licences?','That is above our approved budget.','Could you include training at no extra cost?']),
+ R('Laptop procurement','Buy 50 laptops for a new branch.',[['We can offer them at 52,000 each.','That’s above our budget. Is there a volume discount for fifty units?'],['We can do 49,500.','Another vendor quoted 48,000. Could you match it?'],['48,500 with a 3-year warranty.','If you include onsite support, we have a deal.']],'Vendor')),
+D('Giving Directions & Instructions','Give clear directions and step-by-step instructions.','Left loop, right loop.','Write instructions for a process you know well.',
+ L('Clear instructions','<p>Sequence: First… Next… Once that’s done… Finally…<\/p><p>Location: Take the lift to level 3 — reception is on your left, opposite the conference room.<\/p><p>Check: Does that make sense? · Let me know if you get stuck.<\/p>',['Once that’s done, click submit.','Reception is opposite the conference room.']),
+ B('Instruction order',['First log in to the portal.','Next upload the invoice.','Once that is done click submit.']),
+ R('Visitor guidance','Guide a client to your office by phone.',[['I’m at the main gate. Where do I go?','Please take the lift to level three.'],['Okay, I’m on three.','Turn left; our office is opposite the conference room.'],['Found it!','Great, I’ll meet you at reception.']],'Client')),
+D('Business Telephone & Video Calls','Open, manage and close calls professionally.','Rubber baby buggy bumpers.','Make one English call or video meeting this week.',
+ L('Call & video etiquette','<p>Open: Hi, this is Priya from Omega Tech — is now a good time?<\/p><p>Manage: Sorry, you broke up — could you repeat the last part? · I think you’re on mute.<\/p><p>Close: Let me recap the next steps… Thanks, speak soon.<\/p>',['I think you’re on mute.','Let me recap the next steps.']),
+ B('Call phrases',['Is now a good time to talk?','Sorry, you broke up there.','Let me recap the next steps.']),
+ R('Client video call','Lead a quick video call.',[['Hi Priya, can you hear me?','Yes, loud and clear. Thanks for joining.'],['Sorry — I had a network issue.','No problem. Could you repeat the last point about dates?'],['We want to start on the 10th.','Let me recap: kickoff on the tenth, proposal by Friday. Does that work?']],'Client')),
+D('Client Dining & Small Talk','Handle business meals and small talk with ease.','Big black bugs.','Prepare 5 safe small-talk topics.',
+ L('Small talk & dining','<p>Safe topics: travel, food, city, weekend plans, industry news. Avoid: salary, politics, religion.<\/p><p>Hosting: Please, go ahead and order. · Shall we get some starters for the table? · This one’s on us.<\/p>',['How was your flight?','Shall we get some starters for the table?']),
+ O('Small talk: safe or risky?',['Safe','Risky'],[['How was your trip?',0],['How much do you earn?',1],['Have you tried the local food?',0],['Who did you vote for?',1]]),
+ R('Hosting a client','Dinner with a visiting client.',[['This place looks lovely.','I’m glad you like it. How was your flight?'],['Smooth, thanks.','Please, go ahead and order. The biryani here is excellent.'],['Let me pay my share.','Not at all, this one’s on us.']],'Client')),
+D('Workplace Simulation Day','Use workplace phrases fluently across situations.','Unique New York.','Revise all phrases from this module.',
+ Q('Module 3 review',[['“Bandwidth” means…',['capacity','internet speed only'],0],['Diplomatic decline:',['I’m at capacity this week.','No.'],0],['Video call:',['I think you’re on mute.','Talk louder!'],0],['Safe small talk:',['travel','salary'],0]]),
+ R('Escalation','A client is unhappy about a delay.',[['This is the second delay. It’s unacceptable.','I completely understand your frustration, and I apologise.'],['What are you doing about it?','I’ve escalated it, and we’ve added two trainers to the batch.'],['When will it be fixed?','You’ll have the revised schedule by tomorrow noon.']],'Client'),
+ T('Free simulation','Pick any workplace scenario and play both roles.',60,['I understand…','Could we…','I’ll make sure…'])),
+D('Describing Trends & Comparisons','Describe data, trends and comparisons precisely.','Which is the tallest tower?','Describe a chart from your work in 8 sentences.',
+ L('Trend language','<p>Up: rose, increased, surged, peaked · Down: fell, declined, dipped · Flat: remained stable, plateaued.<\/p><p>Degree: sharply, steadily, slightly. Comparison: <b>significantly<\/b> higher than, <b>roughly the same as<\/b>, <b>by far the<\/b> largest.<\/p>',['Enrolments rose sharply in March.','Theni is by far our fastest-growing branch.']),
+ M('Trend match',[['surged','rose very quickly'],['plateaued','stopped growing'],['dipped','fell slightly'],['peaked','reached the highest point']]),
+ T('Describe a trend','Describe: “Enrolments: Jan 120 → Mar 210 → Jun 205 → Sep 260.”',60,['Enrolments rose…','In June they…','By September…','Overall…'])),
+D('Expressing Opinions & Recommendations','Give opinions and recommendations with evidence.','I think that that “that”.','Write a recommendation on a current work decision.',
+ L('PREP for business','<p><b>Point<\/b>: I recommend we move to a hybrid batch model.<\/p><p><b>Reason<\/b>: It cuts venue costs by about 25%.<\/p><p><b>Example<\/b>: Our pilot in Theni kept satisfaction at 4.6/5.<\/p><p><b>Point<\/b>: So hybrid gives savings without hurting quality.<\/p>',['I’d recommend that we…','Based on the data…']),
+ O('Evidence-backed?',['Strong','Weak'],[['We should cut costs.',1],['We should cut venue costs since they’re 30% of spend.',0],['The new CRM is better.',1],['The new CRM reduced follow-up time by 20% in the pilot.',0]]),
+ T('Recommendation','Recommend one change for your team using PREP.',60,['I recommend…','because…','For example…','Therefore…'])),
+D('Diplomatic Agreement & Disagreement','Agree or disagree without damaging relationships.','Whether the weather.','Prepare for-and-against points on a decision.',
+ L('Diplomacy toolkit','<p>Partial: I agree with you in principle, but… · Soft no: I’m not sure that would work because… · Reframe: What if we looked at it from the client’s side? · Strong yes: That’s exactly right.<\/p>',['I agree in principle, but the timeline worries me.','What if we looked at it from the client’s side?']),
+ M('Phrase → intent',[['I agree in principle, but…','Partial agreement'],['I’m not sure that would work.','Soft disagreement'],['What if we looked at it differently?','Reframing'],['That’s exactly right.','Strong agreement']]),
+ R('Budget disagreement','Your manager wants to cut the training budget.',[['We need to cut the training budget by 30%.','I agree in principle that we need savings, but training drives our retention.'],['Retention isn’t my priority now.','What if we looked at cutting venue costs instead?'],['How much would that save?','About 20%, without cutting any sessions.']],'Manager')),
+D('Business Storytelling','Tell a compelling professional story with a clear arc.','Six sticky skeletons.','Record a 2-minute career story.',
+ L('Story arc','<p><b>Context<\/b> → <b>Challenge<\/b> → <b>Action<\/b> → <b>Result<\/b> → <b>Lesson<\/b>.<\/p><p>Linkers: At the time… · The turning point came when… · As a result… · What I took away was…<\/p>',['The turning point came when the client called.','What I took away was the value of listening.']),
+ B('Arc builder',['At the time we were losing clients.','The turning point came when we called each one.','As a result retention rose by twenty percent.']),
+ T('Career story','Tell a 2-minute story: “A professional challenge I overcame.”',120,['At the time…','The challenge…','I decided…','As a result…','What I took away…'])),
+D('Elevator Pitch (JAM)','Speak for 60 seconds without hesitation.','Can you can a can?','Practise 3 elevator pitches this week.',
+ L('Pitch formula','<p><b>Problem<\/b> → <b>Solution<\/b> → <b>Proof<\/b> → <b>Ask<\/b>. Pause instead of filler.<\/p>',['Most graduates struggle in interviews.','We fix that in eight weeks.']),
+ T('Pitch your organisation','60 seconds: pitch your organisation to an investor.',60,['Most…struggle with…','We…','So far…','We’re looking for…']),
+ T('Pitch an idea','60 seconds: pitch one process improvement to your CEO.',60,['Right now…','I propose…','This would save…'])),
+D('Describing Visuals & Dashboards','Describe charts, dashboards and visuals clearly.','Pad kid poured curd.','Describe one report from your work aloud.',
+ L('Walking through a visual','<p>Orient: This chart shows… on the x-axis… · Highlight: The key takeaway is… · Explain: This is mainly due to… · Implication: This means we should…<\/p>',['This chart shows monthly enrolments by branch.','The key takeaway is that Theni is growing fastest.']),
+ Q('Chart language',[['Start a chart walkthrough:',['This chart shows…','Look, lines.'],0],['Explain a cause:',['This is mainly due to…','Because why not.'],0]]),
+ T('Dashboard walkthrough','Describe: “Revenue by branch — Chennai ₹42L, Theni ₹28L (+35% YoY), Ramanathapuram ₹18L.”',60,['This dashboard shows…','The key takeaway…','This is mainly due to…','This means…'])),
+D('Active Listening & Summarising','Understand and summarise a short business briefing.','Lesser leather never weathered.','Summarise one meeting in 5 bullet points.',
+ L('Listen to the briefing','<p>Tap each line. Capture: decision, owner, deadline.<\/p>',['The leadership team has approved a new branch in Madurai.','Priya will lead the setup.','The target opening date is the first of April.','The budget is capped at forty lakh rupees.']),
+ Q('Check',[['Decision?',['open a Madurai branch','close a branch'],0],['Owner?',['Priya','the CEO'],0],['Deadline?',['1 April','1 June'],0],['Budget cap?',['₹40 lakh','₹4 crore'],0]]),
+ T('Summarise','Summarise the briefing in 30 seconds: decision, owner, date, budget.',30,['Leadership has approved…','Priya will…','The target date…','Budget…'])),
+D('Mid-programme Assessment','Measure progress against your baseline.','The sixth sick sheik’s sixth sheep’s sick.','Set 3 KPIs for the second half.',
+ Q('Mid-programme test',[['The data ___ clear.',['is','are'],0],['We ___ two MoUs since January.',['signed','have signed'],1],['Could you clarify what the scope ___?',['is','is it'],0],['“Plateaued” means…',['stopped growing','fell sharply'],0],['Diplomatic:',['I agree in principle, but…','Wrong.'],0],['I’ll send it by EOD. This is a…',['commitment','forecast'],0],['___ NDA',['an','a'],0],['Recommendation opener:',['I’d recommend that we…','Just do it.'],0]]),
+ S('Articulation check',['Our analysis shows a significant improvement in retention.','I’d recommend we prioritise the Madurai expansion.']),
+ T('Baseline comparison','Repeat your 60-second profile and compare with Day 1.',60,['I’m…','Since Day 1…','My next KPIs…'])),
+D('Formal vs Informal Register','Choose the right register for email, chat and meetings.','Formal Fred.','Rewrite 10 chat messages as formal emails.',
+ L('Register switch','<table><tr><th>Chat<\/th><th>Formal<\/th><\/tr><tr><td>Pls check & revert<\/td><td>Could you please review and reply?<\/td><\/tr><tr><td>Need this ASAP<\/td><td>I’d appreciate this by 3 pm today.<\/td><\/tr><tr><td>My bad<\/td><td>I apologise for the oversight.<\/td><\/tr><tr><td>FYI<\/td><td>For your information,…<\/td><\/tr><\/table>',['Could you please review and reply?','I apologise for the oversight.']),
+ O('Register',['Informal','Formal'],[['Pls revert',0],['I look forward to your reply.',1],['Gonna be late',0],['I’m running about 10 minutes late.',1],['Thx!',0],['Many thanks for your support.',1]]),
+ B('Formalise',['I apologise for the oversight.','I would appreciate this by three pm today.'])),
+D('Email & Message Writing','Write concise, effective emails and messages.','A noisy noise annoys an oyster.','Write a leave email and a client follow-up email.',
+ L('The 5-part email','<p><b>Subject<\/b>: Action-oriented — “Approval needed: Q1 trainer budget by 15 Jan”<\/p><p><b>Opening<\/b>: Hi Ravi, / Dear Ms. Shah,<\/p><p><b>Purpose (BLUF)<\/b>: I need your approval on…<\/p><p><b>Details<\/b>: 2–3 bullets<\/p><p><b>Close<\/b>: Could you confirm by Friday? Best regards,<\/p>',['I need your approval on the Q1 trainer budget.','Could you confirm by Friday?']),
+ B('Order the email',['Subject: Approval needed for Q1 trainer budget','Dear Ravi,','I need your approval on the attached budget.','Could you confirm by Friday?','Best regards, Priya']),
+ Q('Email judgement',[['Best subject:',['Approval needed: Q1 budget by 15 Jan','Budget'],0],['Opening line:',['I hope this email finds you well. I need your approval on…','Pls see below.'],0]])),
+D('Presentation Skills','Structure and open a business presentation.','The great Greek grape growers.','Prepare a 3-minute presentation.',
+ L('Structure','<p><b>Hook<\/b> (stat/question) → <b>Purpose<\/b> → <b>Roadmap<\/b> → <b>3 points<\/b> → <b>Recap<\/b> → <b>Call to action<\/b>.<\/p><p>Signposts: Let me start with… · That brings me to… · To recap… · What I’m asking for is…<\/p>',['That brings me to my second point.','What I’m asking for today is approval.']),
+ O('Signpost function',['Opening','Closing'],[['Let me start with a number.',0],['To recap…',1],['Today I’ll cover three areas.',0],['What I’m asking for is…',1]]),
+ T('Opening','30-second opening on “Why we should invest in employee upskilling.”',30,['Here’s a number…','Today I’ll…','By the end…'])),
+D('Delivering Presentations & Handling Q&A','Present for 3 minutes and handle questions confidently.','Peggy Babcock.','Refine your presentation using feedback.',
+ L('Q&A handling','<p>Acknowledge → Answer → Check. “That’s a fair question. The payback period is 8 months. Does that answer it?”<\/p><p>Don’t know: “I’ll confirm that and get back to you by tomorrow.”<\/p>',['That’s a fair question.','I’ll confirm that and get back to you by tomorrow.']),
+ T('3-minute presentation','Present: “Our plan to grow by 30% next year.”',180,['Here’s where we are…','First…','That brings me to…','To recap…','What I’m asking for…']),
+ R('Q&A round','Leadership asks questions.',[['What’s the payback period?','That’s a fair question. We expect payback in about eight months.'],['What’s the biggest risk?','Trainer availability. We’re mitigating it with a bench of freelancers.'],['What exact budget do you need?','I’ll confirm the final figure and share it by tomorrow.']],'Leadership')),
+D('Meetings — Leading & Participating','Run and contribute to meetings effectively.','Three grey geese.','Draft an agenda for your next meeting.',
+ L('Meeting language','<p><b>Open<\/b>: Thanks for joining. The aim today is… · <b>Manage<\/b>: Let’s park that for now. · Could we hear from finance? · <b>Interrupt politely<\/b>: Sorry to cut in… · <b>Close<\/b>: To summarise, the action items are…<\/p>',['Let’s park that for now.','Sorry to cut in, but…']),
+ M('Phrase → function',[['The aim today is…','Opening'],['Let’s park that.','Controlling scope'],['Could we hear from finance?','Including'],['The action items are…','Closing']]),
+ O('Meeting behaviour',['Effective','Ineffective'],[['Starting with a clear aim',0],['Ending without owners',1],['Inviting quiet members',0],['Letting one person dominate',1]])),
+D('Meetings — Practice','Take part actively and diplomatically in a meeting.','Seventy-seven benevolent elephants.','Note your contribution strengths and gaps.',
+ R('Meeting: Hybrid batches','You chair a 4-person meeting.',[['Ravi: I think hybrid batches will hurt quality.','Thanks, Ravi. Could we hear from Anita on the pilot data?'],['Anita: Satisfaction stayed at 4.6 in the pilot.','That’s useful. Ravi, does that address your concern?'],['Ravi: Partly. What about trainer load?','Let’s park that and take it offline this week.'],['Anita: So what’s decided?','To summarise: we extend the pilot to two branches; Anita owns it; review in 30 days.']],'Meeting'),
+ T('Your contribution','Topic: “Should we adopt a 4-day work week?” Make your point.',60,['Building on…','My concern is…','What if…','I’d propose…'])),
+D('Interview — “Tell Me About Yourself”','Deliver a sharp, results-led interview introduction.','A big bug bit a bold bald bear.','Write and rehearse your interview introduction.',
+ L('Present – Past – Future','<p><b>Present<\/b>: I’m an Operations Lead with 6 years in education services.<\/p><p><b>Past<\/b>: At Omega Tech I scaled delivery from one to three branches and cut admission time by 40%.<\/p><p><b>Future<\/b>: I’m looking to lead operations at a larger scale, which is why this role appeals to me.<\/p>',['I scaled delivery from one to three branches.','That’s why this role appeals to me.']),
+ B('Polish your answer',['I am an operations lead with six years of experience.','I scaled delivery from one to three branches.','I am looking to lead operations at a larger scale.']),
+ R('Senior role interview','First question.',[['Tell me about yourself.','I’m an operations lead with six years in education services.'],['What’s your biggest achievement?','I scaled delivery from one to three branches and cut admission time by forty percent.'],['Why this role?','I’m looking to lead operations at a larger scale, and your expansion plans fit that.']],'Hiring manager')),
+D('Interviews & Appraisals — Common Questions','Answer behavioural, interview and appraisal questions confidently.','Brisk brave brigadiers.','Prepare STAR answers for 10 questions.',
+ L('STAR & appraisal language','<p>STAR: Situation → Task → Action → Result (with numbers).<\/p><p>Appraisal: I’d like to highlight… · One area I’m developing is… · Going forward, I’d like to take on…<\/p>',['I’d like to highlight the Theni expansion.','One area I’m developing is delegation.']),
+ M('Question → approach',[['Tell me about a conflict.','STAR with a positive result'],['What’s your weakness?','Real area + improvement plan'],['Why are you leaving?','Growth-focused, no complaints'],['Salary expectations?','Range based on market research']]),
+ R('Performance appraisal','Annual review with your manager.',[['How do you think this year went?','I’d like to highlight the Theni expansion, which grew revenue by thirty-five percent.'],['Any areas to improve?','One area I’m developing is delegation; I’ve started weekly handovers.'],['What do you want next year?','Going forward, I’d like to take on the Madurai branch launch.']],'Manager')),
+D('Panel Interviews','Handle a senior panel interview with composure.','Sixty-six sickly chicks.','Act on the feedback from your mock interview.',
+ L('Panel strategy','<ul><li>Address the asker; include others with eye contact<\/li><li>Answer in 60–90 seconds<\/li><li>Buy time: “Let me think about that for a moment.”<\/li><li>Close with a question: “What would success look like in the first 90 days?”<\/li><\/ul>',['Let me think about that for a moment.','What would success look like in the first ninety days?']),
+ R('Panel interview','Director-level panel.',[['Walk us through a failure.','We once launched a batch without enough trainers, and attendance dropped.'],['What did you do?','I set up a freelance bench and a weekly capacity review.'],['And the result?','We haven’t missed a batch since, and satisfaction rose to four point six.'],['Any questions for us?','Yes, what would success look like in the first ninety days?']],'Panel')),
+D('Negotiation & Persuasion','Negotiate and persuade with clear, polite language.','Round the rugged rocks.','Plan your next negotiation with BATNA and asks.',
+ L('Negotiation language','<p>Anchor: Our standard rate is… · Conditional: <b>If<\/b> you can commit to 12 months, <b>we could<\/b> offer… · Probe: What’s most important to you here? · Close: So, to confirm, we’ve agreed on…<\/p>',['If you can commit to twelve months, we could offer ten percent off.','What’s most important to you here?']),
+ O('Persuasion move',['Collaborative','Aggressive'],[['If you commit to 12 months, we could discount.',0],['Take it or leave it.',1],['What matters most to you?',0],['That’s your problem.',1]]),
+ R('Corporate training deal','Negotiate with an HR head.',[['Your quote is too high for us.','I understand. What’s most important to you — price or outcomes?'],['Outcomes, but within budget.','If you can commit to three batches, we could offer twelve percent off.'],['Can you add assessments?','We can include pre and post assessments. So, to confirm: three batches, twelve percent off, assessments included?']],'HR head')),
+D('Impromptu Speaking','Speak on an unexpected topic with structure.','Whistle for the thistle sifter.','Practise 2 impromptu topics this week.',
+ L('PREP under pressure','<p>Take 3 seconds. Pick a stance. <b>Point → Reason → Example → Point<\/b>. Close firmly.<\/p>',[]),
+ T('Impromptu: AI at work','2 minutes: “How AI will change my job in 3 years.”',120,['In my view…','The main reason…','For example…','So…']),
+ T('Impromptu: Leadership','90 seconds: “The best leader I’ve worked with.”',90,['The best leader I’ve worked with…','What stood out…','For example…'])),
+D('Executive Voice & Body Language','Use voice, pace and posture to project authority.','Moses supposes his toeses are roses.','Record and review a 2-minute talk.',
+ L('Executive presence','<ul><li>Pace 130–150 wpm; slow down for numbers<\/li><li>Downward pitch at sentence end<\/li><li>Power pause before the key message<\/li><li>Grounded stance, open gestures, steady gaze<\/li><\/ul>',['We will hit our target. — Here’s how.','Revenue grew — thirty-five percent.']),
+ S('Authority drill',['Here’s what we’re going to do.','The number that matters is thirty-five percent.','I’m confident we can deliver this.']),
+ M('Signal → impression',[['Uptalk on statements','Uncertain'],['Measured pauses','Authoritative'],['Fidgeting with a pen','Nervous'],['Open gestures','Engaging']])),
+D('Common Errors in Indian Business English','Eliminate frequent errors in workplace speech.','Freshly fried flying fish.','List 10 errors you used to make and their corrections.',
+ L('Error clinic','<table><tr><th>❌<\/th><th>✅<\/th><\/tr><tr><td>Do the needful.<\/td><td>Please take the necessary action.<\/td><\/tr><tr><td>Kindly revert back.<\/td><td>Please reply.<\/td><\/tr><tr><td>Prepone the meeting.<\/td><td>Bring the meeting forward.<\/td><\/tr><tr><td>I am having a doubt.<\/td><td>I have a question.<\/td><\/tr><tr><td>Out of station<\/td><td>Out of town / travelling<\/td><\/tr><tr><td>Discuss about<\/td><td>Discuss<\/td><\/tr><\/table>',['Could we bring the meeting forward?','I’m travelling this week.']),
+ Q('Error hunt',[['Correct:',['Please reply by Friday.','Kindly revert back by Friday.'],0],['Correct:',['Let’s bring the call forward.','Let’s prepone the call.'],0],['Correct:',['I’m out of town.','I’m out of station.'],0],['Correct:',['We discussed the budget.','We discussed about the budget.'],0],['Correct:',['I have a query.','I am having a query.'],0]]),
+ S('Say it right',['Please reply by Friday.','Could we bring the meeting forward?','I have a question about the contract.'])),
+D('Leadership Showcase','Demonstrate overall improvement in a leadership talk.','She sells sea shells.','Prepare for the final assessment.',
+ Q('Programme recap',[['BLUF means…',['bottom line up front','big list under footer'],0],['Conditional negotiation:',['If you…, we could…','Pay now.'],0],['Meeting control:',['Let’s park that.','Shut up.'],0],['Present perfect:',['We have grown 30% since 2023.','We have grown 30% in 2023.'],0]]),
+ T('Leadership talk','2 minutes: “What great communication looks like in my organisation.”',120,['Great communication…','In my team…','The change I’ll lead…','Thank you.'])),
+D('Final Assessment & Certification','Measure final performance against baseline and certify.','The sixth sick sheik’s sixth sheep’s sick.','Maintain one daily speaking drill after the programme.',
+ Q('Final assessment',[['If we ___ more trainers, we would expand faster.',['had','have'],0],['By March we ___ the Madurai branch.',['will have opened','open'],0],['The number of enquiries ___ doubled.',['has','have'],0],['Most diplomatic:',['I’m not sure that would work, because…','That won’t work.'],0],['Formal:',['I apologise for the oversight.','My bad.'],0],['Fix: “Do the needful.”',['Please take the necessary action.','Do needful.'],0],['Negotiation close:',['So, to confirm, we’ve agreed on…','Done, bye.'],0],['“Surged” means…',['rose very quickly','fell'],0]]),
+ S('Final articulation',['Our analysis indicates a significant opportunity in tier-two cities.','I’d recommend we approve the expansion this quarter.']),
+ T('Final delivery','Deliver your 90-second professional profile. Compare with your Day 1 baseline.',90,['I’m…','Over the last 8 weeks…','My impact…','Next…']))
+]};
+
+APP.pro=true;document.getElementById('apn').textContent=APP.title;document.getElementById('aps').textContent=APP.sub;
+</script>
+<script>{
+'use strict';
+const A=window.APP;
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const KEY='omegaLab_'+A.id;
+let P;try{P=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){P={}}
+P=Object.assign({days:{},xp:0,streak:0,last:'',name:'',acc:[],wpm:[],quiz:[],hw:{},sound:true},P);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+const dstr=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+const N=A.days.length;
+const weekOf=n=>Math.min(8,Math.ceil(n*8/N));
+const modOf=n=>A.modules.findIndex(m=>n>=m.d[0]&&n<=m.d[1]);
+const doneCount=()=>Object.values(P.days).filter(d=>d.done).length;
+const nextDay=()=>{for(let i=1;i<=N;i++)if(!(P.days[i]&&P.days[i].done))return i;return N};
+const level=()=>{let L=A.levels[0];A.levels.forEach(l=>{if(P.xp>=l[0])L=l});const i=A.levels.indexOf(L),nx=A.levels[i+1];return{name:L[1],i,next:nx?nx[0]:null,base:L[0]}};
+const avg=a=>a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):0;
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),3400)}
+/* ---------- sound fx ---------- */
+let AC=null;
+function beep(seq,type){if(!P.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime;seq.forEach((n,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=type||'triangle';o.frequency.value=n[0];g.gain.setValueAtTime(.07,t+i*.1);g.gain.exponentialRampToValueAtTime(.001,t+i*.1+n[1]);o.connect(g);g.connect(AC.destination);o.start(t+i*.1);o.stop(t+i*.1+n[1]+.02)})}catch(e){}}
+const FX={ok:()=>beep([[660,.1],[880,.16]]),bad:()=>beep([[220,.16],[160,.22]],'sawtooth'),win:()=>beep([[523,.12],[659,.12],[784,.12],[1047,.3]]),tap:()=>beep([[520,.05]])};
+function confetti(){const e=A.confetti||['🎉','⭐','✨','🎊'];for(let i=0;i<30;i++){const s=document.createElement('span');s.className='conf';s.textContent=e[i%e.length];s.style.left=Math.random()*100+'vw';s.style.animationDelay=Math.random()*.7+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),3400)}}
+/* ---------- voice ---------- */
+const V={d:null,t:null,on:false,buf:'',part:'',done:null,live:null,single:true};
+function browserDict(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;let rec=null,cb={},err='',want=false;
+ return{onPartial:f=>cb.p=f,onFinal:f=>cb.f=f,onState:f=>cb.s=f,
+  start(){return new Promise((res,rej)=>{err='';try{rec=new SR()}catch(x){rej({code:'unavailable'});return}rec.lang='en-IN';rec.interimResults=true;rec.continuous=!V.single;let st=false;want=true;
+   rec.onstart=()=>{st=true;cb.s&&cb.s({state:'listening'});res()};
+   rec.onresult=e=>{let f='',it='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)f+=r[0].transcript;else it+=r[0].transcript}if(it&&cb.p)cb.p({text:it});if(f&&cb.f)cb.f({text:f})};
+   rec.onerror=e=>{err=e.error||'';if(!st)rej({code:/not-allowed|service-not-allowed/.test(err)?'not_granted':'unavailable'})};
+   rec.onend=()=>{cb.s&&cb.s({state:'idle',reason:/not-allowed/.test(err)?'not_granted':'stopped'})};
+   try{rec.start()}catch(x){rej({code:'unavailable'})}})},
+  stop(){try{rec&&rec.stop()}catch(e){}return Promise.resolve()}}}
+function browserTts(){const S=window.speechSynthesis;if(!S||!window.SpeechSynthesisUtterance)return null;let cb={},tok=0;
+ const pick=()=>{const v=(S.getVoices()||[]).filter(v=>/^en/i.test(v.lang));return v.find(x=>/en-IN/i.test(x.lang))||v.find(x=>/en-GB|en-US/i.test(x.lang))||v[0]||null};
+ return{onState:f=>cb.s=f,stop(){tok++;S.cancel();cb.s&&cb.s({state:'idle'});return Promise.resolve()},
+  speak(text,o={}){S.cancel();const my=++tok;return new Promise(res=>{const u=new SpeechSynthesisUtterance(String(text));const v=pick();if(v)u.voice=v;u.lang=v?v.lang:'en-IN';u.rate=o.rate||1;u.pitch=o.pitch||1;
+   u.onstart=()=>cb.s&&cb.s({state:'speaking'});u.onend=u.onerror=()=>{if(my===tok)cb.s&&cb.s({state:'idle'});res()};S.speak(u)})}}}
+function badge(){const b=$('#vb');if(!b)return;b.className='vb '+(V.d?'ok':'off');b.textContent=V.d?(A.pro?'MIC READY':'🎤 Mic ready'):(A.pro?'TYPE / SELF-CHECK MODE':'⌨️ Self-check mode');b.title=V.d?'Speech recognition is on':'Microphone is not available in this browser. Use Chrome or the Claude desktop app for voice scoring.'}
+function wire(){
+ if(V.d){V.d.onPartial(e=>{V.part=e.text||'';V.live&&V.live((V.buf+' '+V.part).trim())});
+  V.d.onFinal(e=>{V.buf=(V.buf+' '+(e.text||'')).trim();V.part='';V.live&&V.live(V.buf);if(V.single)V.d.stop().catch(()=>{})});
+  V.d.onState(e=>{V.on=e.state!=='idle';$$('.mic').forEach(m=>m.classList.toggle('rec',V.on));
+   if(e.state==='idle'){const t=(V.buf+' '+V.part).trim();V.buf='';V.part='';const f=V.done;V.done=null;
+    if(e.reason==='not_granted'){toast('Microphone blocked. You can still use the self-check buttons.');}
+    f&&f(t)}})}
+ if(V.t)V.t.onState(e=>{$$('.spk').forEach(b=>b.classList.toggle('speaking',e.state==='speaking'))});
+ badge()}
+async function initVoice(){let d=null,t=null;try{if(window.claude&&window.claude.use){[d,t]=await Promise.all([window.claude.use('dictation').catch(()=>null),window.claude.use('tts').catch(()=>null)])}}catch(e){}
+ V.d=d||browserDict();V.t=t||browserTts();wire()}
+function speak(text,o={}){if(!V.t||!P.sound)return Promise.resolve();const op={voice:o.voice||A.voice||undefined,rate:o.rate||1,language:'en'};return Promise.resolve(V.t.speak(String(text).replace(/_+/g,'blank'),op)).catch(e=>{if(e&&e.code==='busy')toast('Stop the mic first, then tap listen.')})}
+function stopSpeak(){try{V.t&&V.t.stop().catch(()=>{})}catch(e){}}
+function listen(onDone,onLive,single=true){
+ if(!V.d){toast('Voice scoring needs Chrome or the Claude desktop app. Use the self-check button.');return false}
+ if(V.on){V.d.stop().catch(()=>{});return true}
+ stopSpeak();V.buf='';V.part='';V.done=onDone;V.live=onLive;V.single=single;
+ V.d.start().catch(err=>{const c=err&&err.code;V.done=null;if(c==='not_granted')toast('Microphone permission declined. Use the self-check buttons.');else if(c==='dismissed')toast('Tap the mic again and choose Allow.');else toast('Could not start the microphone.')});
+ return true}
+/* ---------- text compare ---------- */
+const words=s=>String(s).toLowerCase().replace(/[’']/g,"'").replace(/[^a-z0-9' ]+/g,' ').trim().split(/\s+/).filter(Boolean);
+function compare(target,said){const a=words(target),b=words(said),m=a.map(()=>Array(b.length+1).fill(0));
+ const L=[];for(let i=0;i<=a.length;i++){L[i]=[];for(let j=0;j<=b.length;j++)L[i][j]=0}
+ for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)L[i][j]=a[i-1]===b[j-1]?L[i-1][j-1]+1:Math.max(L[i-1][j],L[i][j-1]);
+ const hit=Array(a.length).fill(false);let i=a.length,j=b.length;while(i>0&&j>0){if(a[i-1]===b[j-1]){hit[i-1]=true;i--;j--}else if(L[i-1][j]>=L[i][j-1])i--;else j--}
+ const tw=String(target).split(/\s+/);let k=0;const html=tw.map(w=>{const ok=words(w).length?hit[k++]:true;return '<span class="'+(ok?'wok':'wno')+'">'+esc(w)+'</span>'}).join(' ');
+ return{pct:a.length?Math.round(L[a.length][b.length]/Math.max(a.length,b.length*0.85)*100):0,html}}
+const FILL=/\b(um+|uh+|er+|erm|hmm+|like|basically|actually|you know)\b/g;
+/* ---------- nav / views ---------- */
+let VIEW='home',RUN=null;
+function go(v,arg){stopSpeak();if(V.on&&V.d)V.d.stop().catch(()=>{});VIEW=v;$$('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v||(v==='day'&&b.dataset.v==='journey')));
+ const m=$('#main');m.innerHTML='';window.scrollTo(0,0);
+ if(v==='home')home(m);else if(v==='journey')journey(m);else if(v==='gym')gym(m);else if(v==='stats')stats(m);else if(v==='day')startDay(arg);else if(v==='cert')cert(m);
+ hud()}
+function hud(){const L=level();$('#hxp').textContent=P.xp;$('#hst').textContent=P.streak;$('#hlv').textContent=L.name}
+function ring(p,size,label){const r=size/2-8,c=2*Math.PI*r;return '<svg class="ring" viewBox="0 0 '+size+' '+size+'" width="'+size+'" height="'+size+'" aria-hidden="true"><circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" class="rb"/><circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" class="rf" stroke-dasharray="'+c+'" stroke-dashoffset="'+c*(1-p)+'" transform="rotate(-90 '+size/2+' '+size/2+')"/><text x="50%" y="48%" text-anchor="middle" dominant-baseline="central" class="rt">'+label+'</text><text x="50%" y="66%" text-anchor="middle" class="rs">'+(A.pro?'SESSIONS':'lab days')+'</text></svg>'}
+const stars=n=>'<span class="stars">'+'★'.repeat(n)+'<i>'+'★'.repeat(3-n)+'</i></span>';
+function dayTile(n){const d=A.days[n-1],p=P.days[n]||{},cur=n===nextDay()&&!p.done;return '<button class="tile'+(p.done?' done':'')+(cur?' cur':'')+'" data-day="'+n+'" title="Day '+n+': '+esc(d.t)+'"><b>'+n+'</b><small>'+esc(d.t)+'</small>'+(p.done?stars(p.stars):(cur?'<em>'+(A.pro?'NEXT':'Next ▶')+'</em>':'<em>&nbsp;</em>'))+'</button>'}
+function home(m){const n=nextDay(),d=A.days[n-1],dc=doneCount(),L=level(),mi=modOf(n),mod=A.modules[mi];
+ const lp=L.next?Math.round((P.xp-L.base)/(L.next-L.base)*100):100;
+ m.innerHTML='<section class="hero"><div class="hcopy">'+(A.mascot?'<div class="masc" aria-hidden="true">'+A.mascot+'</div>':'')+
+ '<p class="kick">'+esc(A.greet(P.name))+'</p><h1>'+esc(A.title)+'</h1><p class="lead">'+esc(A.tagline)+'</p>'+
+ (P.name?'':'<form class="namef" id="namef"><label for="nm">'+esc(A.nameAsk)+'</label><div><input id="nm" maxlength="40" autocomplete="off" placeholder="'+esc(A.namePh||'Your name')+'"><button class="btn sm">Save</button></div></form>')+
+ '<div class="cont"><span class="pill">'+(A.pro?'WEEK '+weekOf(n)+' / 8 · MODULE '+(mi+1):'Week '+weekOf(n)+' of 8 · '+esc(mod.n))+'</span><h2>Day '+n+' · '+esc(d.t)+'</h2><p>'+esc(d.o)+'</p><button class="btn big" data-day="'+n+'">'+(dc?(A.pro?'Resume session':'Continue ▶'):(A.pro?'Start Day 1':'Start Day 1 ▶'))+'</button></div></div>'+
+ '<div class="hside">'+ring(dc/N,170,dc+'/'+N)+'<div class="lvbox"><span>'+(A.pro?'Rank':'Level')+'</span><b>'+esc(L.name)+'</b><div class="bar"><i style="width:'+lp+'%"></i></div><small>'+(L.next?(L.next-P.xp)+' XP to next':'Top level reached')+'</small></div></div></section>'+
+ '<section class="sec"><div class="sh"><h2>'+(A.pro?'Today’s session format':'How each lab day works')+'</h2></div><div class="flow">'+A.flow.map((f,i)=>'<div><span>'+f[0]+'</span><b>'+esc(f[1])+'</b><small>'+esc(f[2])+'</small></div>').join('')+'</div></section>'+
+ '<section class="sec"><div class="sh"><h2>'+(A.pro?'Programme modules':'Your 2-month journey')+'</h2><button class="lnk" data-v="journey">See all 45 days →</button></div><div class="mods">'+A.modules.map((md,i)=>{let c=0;for(let k=md.d[0];k<=md.d[1];k++)if(P.days[k]&&P.days[k].done)c++;const t=md.d[1]-md.d[0]+1;return '<button class="mod'+(i===mi?' on':'')+'" data-day="'+(()=>{for(let k=md.d[0];k<=md.d[1];k++)if(!(P.days[k]&&P.days[k].done))return k;return md.d[0]})()+'"><span class="me">'+md.e+'</span><b>'+esc(md.n)+'</b><small>Days '+md.d[0]+'–'+md.d[1]+' · '+c+'/'+t+' done</small><div class="bar"><i style="width:'+Math.round(c/t*100)+'%"></i></div>'+(c===t?'<span class="bdg">'+(A.pro?'CERTIFIED':'🏅 Badge')+'</span>':'')+'</button>'}).join('')+'</div></section>'+
+ '<section class="sec"><div class="sh"><h2>'+(A.pro?'Quick drills':'Practice gym')+'</h2><button class="lnk" data-v="gym">Open gym →</button></div><div class="gymrow">'+GYM.map((g,i)=>'<button class="gcard" data-gym="'+i+'"><span>'+g[0]+'</span><b>'+esc(g[1])+'</b><small>'+esc(g[2])+'</small></button>').join('')+'</div></section>';
+ const f=$('#namef');if(f)f.onsubmit=e=>{e.preventDefault();const v=$('#nm').value.trim();if(v){P.name=v;save();go('home')}}}
+function journey(m){m.innerHTML='<section class="sec"><div class="sh"><h1 class="pt">'+(A.pro?'Curriculum':'45-day journey')+'</h1><p class="mut">'+(A.pro?'8 weeks · 6 modules · 45 lab sessions of 60 minutes':'8 weeks · 6 modules · 45 lab days · basic to advanced')+'</p></div>'+
+ A.modules.map((md,i)=>'<div class="jm"><div class="jh"><span class="me">'+md.e+'</span><div><b>'+(A.pro?'Module '+(i+1)+' · ':'')+esc(md.n)+'</b><small>'+esc(md.f)+'</small></div></div><div class="tiles">'+Array.from({length:md.d[1]-md.d[0]+1},(_,k)=>dayTile(md.d[0]+k)).join('')+'</div></div>').join('')+
+ (doneCount()===N?'<p><button class="btn" data-v="cert">'+(A.pro?'View certificate':'🎓 See my certificate')+'</button></p>':'')+'</section>'}
+/* gym */
+const allSteps=t=>A.days.flatMap((d,i)=>d.s.filter(s=>s[0]===t).map(s=>({s,day:i+1})));
+const GYM=A.gym||[['👅','Tongue twister sprint','5 random twisters, speak fast and clear'],['⏱️','Speak timer','Random topic, talk for 60 seconds'],['👂','Sound pairs','Hear a word, pick the right one'],['🧠','Mixed quiz','10 quick questions from all days']];
+function gymSteps(i){
+ if(i===0)return [['say','Tongue twister sprint',shuf(A.days.map(d=>d.w)).slice(0,5)]];
+ if(i===1){const t=shuf(allSteps('talk'))[0];return t?[t.s]:[['talk','Speak timer','Talk about your day.',60,[]]]}
+ if(i===2){const p=shuf(allSteps('pairs').flatMap(x=>x.s[2])).slice(0,8);return [['pairs','Sound pairs',p.length?p:[['ship','sheep'],['full','fool']]]]}
+ const q=shuf(allSteps('mcq').flatMap(x=>x.s[2])).slice(0,10);return [['mcq','Mixed quiz',q]]}
+function gym(m){m.innerHTML='<section class="sec"><div class="sh"><h1 class="pt">'+(A.pro?'Drill centre':'Practice gym')+'</h1><p class="mut">Free practice. Every drill earns XP.</p></div><div class="gymrow big">'+GYM.map((g,i)=>'<button class="gcard" data-gym="'+i+'"><span>'+g[0]+'</span><b>'+esc(g[1])+'</b><small>'+esc(g[2])+'</small></button>').join('')+'</div></section>'}
+function stats(m){const dc=doneCount(),tot=Object.values(P.days).reduce((s,d)=>s+(d.stars||0),0);
+ const tiles=[['Lab days done',dc+' / '+N],['Stars earned',tot+' / '+N*3],['Pronunciation accuracy',P.acc.length?avg(P.acc)+'%':'—'],['Speaking speed',P.wpm.length?avg(P.wpm)+' wpm':'—'],['Quiz accuracy',P.quiz.length?avg(P.quiz)+'%':'—'],['Day streak',P.streak+(P.streak===1?' day':' days')]];
+ const last=P.acc.slice(-20);
+ m.innerHTML='<section class="sec"><div class="sh"><h1 class="pt">'+(A.pro?'Performance analytics':'My progress')+'</h1><p class="mut">Saved on this device only.</p></div><div class="kpis">'+tiles.map(t=>'<div><small>'+t[0]+'</small><b>'+t[1]+'</b></div>').join('')+'</div>'+
+ '<div class="card"><h3>'+(A.pro?'Pronunciation accuracy · last 20 attempts':'My last 20 speaking tries')+'</h3>'+(last.length?'<div class="spark">'+last.map(v=>'<i style="height:'+Math.max(4,v)+'%" title="'+v+'%"></i>').join('')+'</div>':'<p class="mut">Speak in any lab to see your chart.</p>')+'</div>'+
+ '<div class="card"><h3>'+(A.pro?'Module completion':'Badges')+'</h3><div class="bdgs">'+A.modules.map(md=>{let c=0;for(let k=md.d[0];k<=md.d[1];k++)if(P.days[k]&&P.days[k].done)c++;const t=md.d[1]-md.d[0]+1;return '<div class="'+(c===t?'got':'')+'"><span>'+md.e+'</span><b>'+esc(md.n)+'</b><small>'+c+'/'+t+'</small></div>'}).join('')+'</div></div>'+
+ '<div class="card"><h3>Trainer / parent tools</h3><p class="mut">Reset clears all progress on this device.</p><button class="btn ghost" id="rst">Reset progress</button> <button class="btn ghost" id="ren">Change name</button></div></section>';
+ $('#rst').onclick=e=>{const b=e.target;if(b.dataset.c){localStorage.removeItem(KEY);location.reload()}else{b.dataset.c=1;b.textContent='Tap again to confirm reset'}};
+ $('#ren').onclick=()=>{P.name='';save();go('home')}}
+function cert(m){const nm=P.name||'Learner';m.innerHTML='<section class="sec"><div class="cert"><div class="ck">OMEGA TECH</div><p>Certificate of Completion</p><h1>'+esc(nm)+'</h1><p>has completed the <b>'+esc(A.title)+'</b> 45-day Spoken English Lab<br>'+esc(A.sub)+'</p><div class="cs">'+stars(3)+'</div><p class="mut">Knowledge · Skills · Excellence</p></div><p class="mut" style="text-align:center">Take a screenshot to save this certificate.</p></section>'}
+/* ---------- day player ---------- */
+function startDay(n,custom){const d=custom?null:A.days[n-1];
+ const steps=custom||[['say',A.pro?'Warm-up · articulation':'Warm-up: tongue twister',[d.w]],...d.s];
+ RUN={n,d,steps,i:0,scores:[],gym:!!custom};renderStep()}
+function renderStep(){const R=RUN,m=$('#main'),s=R.steps[R.i],tot=R.steps.length;
+ m.innerHTML='<section class="player"><div class="ptop"><button class="lnk" id="quit">← '+(R.gym?'Gym':'Back')+'</button><div class="pt2">'+(R.gym?'<b>Practice gym</b>':'<small>Day '+R.n+' · Week '+weekOf(R.n)+'</small><b>'+esc(R.d.t)+'</b>')+'</div><span class="pc">'+(R.i+1)+'/'+(tot+(R.gym?0:1))+'</span></div>'+
+ '<div class="steps">'+R.steps.map((x,i)=>'<i class="'+(i<R.i?'d':i===R.i?'c':'')+' k-'+x[0]+'" title="'+esc(x[1])+'"></i>').join('')+(R.gym?'':'<i class="k-end"></i>')+'</div>'+
+ (R.i===0&&!R.gym?'<p class="obj"><b>'+(A.pro?'Outcome':'Today you will')+':</b> '+esc(R.d.o)+'</p>':'')+
+ '<div class="stage card" id="stage"><span class="kind">'+KIND[s[0]]+'</span><h2>'+esc(s[1])+'</h2><div id="act"></div></div><div class="pnav"><button class="btn ghost" id="skip">Skip</button><button class="btn" id="nxt" disabled>Next →</button></div></section>';
+ $('#quit').onclick=()=>go(R.gym?'gym':'journey');
+ const fin=sc=>{if(sc!=null)R.scores[R.i]=sc;const b=$('#nxt');b.disabled=false;b.focus({preventScroll:true});if(sc!=null){P.xp+=Math.round(sc/10);save();hud()}};
+ $('#nxt').onclick=()=>{R.i++;R.i<R.steps.length?renderStep():wrap()};
+ $('#skip').onclick=()=>{R.i++;R.i<R.steps.length?renderStep():wrap()};
+ ACT[s[0]](s,$('#act'),fin)}
+const KIND=A.kinds||{learn:'📘 Learn',say:'🎤 Speak lab',mcq:'✅ Quick check',build:'🧩 Sentence builder',match:'🔗 Match it',sort:'🗂️ Sort it',pairs:'👂 Listening lab',role:'🎭 Role-play lab',talk:'⏱️ Speaking challenge'};
+function wrap(){const R=RUN,m=$('#main'),sc=R.scores.filter(x=>x!=null),a=avg(sc),st=a>=85?3:a>=60?2:1;
+ if(R.gym){m.innerHTML='<section class="player"><div class="card done"><h2>'+(A.pro?'Drill complete':'Great practice!')+'</h2><p class="big2">'+a+'%</p><div class="row"><button class="btn" data-v="gym">More drills</button><button class="btn ghost" data-v="home">Home</button></div></div></section>';FX.win();return}
+ const n=R.n,old=P.days[n]||{},first=!old.done;
+ P.days[n]={done:true,stars:Math.max(st,old.stars||0),score:Math.max(a,old.score||0)};
+ if(first){const t=new Date(),y=new Date();y.setDate(y.getDate()-1);P.streak=P.last===dstr(t)?P.streak:(P.last===dstr(y)?P.streak+1:1);P.last=dstr(t);P.xp+=50}
+ save();hud();FX.win();confetti();
+ const md=A.modules[modOf(n)];let mc=0;for(let k=md.d[0];k<=md.d[1];k++)if(P.days[k]&&P.days[k].done)mc++;const modDone=mc===md.d[1]-md.d[0]+1;
+ m.innerHTML='<section class="player"><div class="card done">'+(A.mascot?'<div class="masc sm">'+A.mascot+'</div>':'')+'<h2>'+esc(A.cheer[st-1])+'</h2>'+stars(st)+'<p class="big2">'+a+'%</p><p class="mut">Day '+n+' complete'+(first?' · +50 bonus XP':'')+'</p>'+
+ (modDone?'<p class="mb">'+md.e+' '+(A.pro?'Module complete: ':'New badge: ')+esc(md.n)+'</p>':'')+
+ '<div class="hw"><h3>'+(A.pro?'Practice assignment':'📝 Practice task for home')+'</h3><p>'+esc(R.d.hw)+'</p><label><input type="checkbox" id="hwc"'+(P.hw[n]?' checked':'')+'> '+(A.pro?'Mark as completed':'I did my practice task')+'</label></div>'+
+ '<div class="row">'+(n<N?'<button class="btn" data-day="'+(n+1)+'">Day '+(n+1)+' →</button>':'<button class="btn" data-v="cert">'+(A.pro?'Certificate':'🎓 Certificate')+'</button>')+'<button class="btn ghost" data-day="'+n+'">Replay</button><button class="btn ghost" data-v="home">Home</button></div></div></section>';
+ $('#hwc').onchange=e=>{P.hw[n]=e.target.checked;if(e.target.checked)P.xp+=10;save();hud()}}
+/* ---------- activities ---------- */
+const spkBtn=(t,lab)=>'<button class="spk" data-say="'+esc(t)+'" aria-label="Listen: '+esc(t)+'">'+(lab||'🔊')+'</button>';
+const micBtn=lab=>'<button class="mic"><span class="mi">🎤</span><span class="ml">'+(lab||'Tap & speak')+'</span></button>';
+const ACT={};
+ACT.learn=(s,el,fin)=>{el.innerHTML='<div class="lbody">'+s[2]+'</div>'+(s[3]&&s[3].length?'<div class="ex"><small>'+(A.pro?'EXAMPLES — TAP TO HEAR':'Tap to listen 👇')+'</small>'+s[3].map(x=>'<button class="exb spk" data-say="'+esc(x)+'"><span>🔊</span>'+esc(x)+'</button>').join('')+'</div>':'');fin(null)};
+ACT.say=(s,el,fin)=>{const items=s[2];let k=0;const best=[];
+ const draw=()=>{const t=items[k];el.innerHTML='<p class="cnt">'+(k+1)+' / '+items.length+'</p><p class="target" id="tg">'+esc(t)+'</p><div class="row c">'+spkBtn(t,'🔊 Listen')+'<button class="spk slow" data-say="'+esc(t)+'" data-rate=".75">🐢 Slow</button>'+micBtn()+'</div><p class="heard" id="hd" aria-live="polite"></p><div class="row c" id="sc"></div>';
+  $('.mic',el).onclick=()=>listen(txt=>res(txt),live=>{$('#hd').textContent='🎧 '+live});
+  if(!V.d)selfBtns()};
+ const selfBtns=()=>{$('#sc').innerHTML='<button class="btn ghost" id="selfok">'+(A.pro?'Said it clearly ✓':'I said it! ✓')+'</button>';$('#selfok').onclick=()=>{best[k]=75;nx()}};
+ const res=txt=>{if(!txt){$('#hd').textContent='I heard nothing. Tap the mic and try again.';return}const c=compare(items[k],txt);best[k]=Math.max(best[k]||0,c.pct);P.acc.push(c.pct);P.acc=P.acc.slice(-60);save();
+  $('#tg').innerHTML=c.html;$('#hd').innerHTML='You said: “'+esc(txt)+'” · <b class="'+(c.pct>=70?'g':'r')+'">'+c.pct+'%</b>';
+  c.pct>=70?FX.ok():FX.bad();
+  $('#sc').innerHTML=(c.pct>=70?'<span class="fb g">'+esc(A.praise[Math.floor(Math.random()*A.praise.length)])+'</span>':'<span class="fb r">Red words need practice. Try again!</span>')+'<button class="btn" id="sn">'+(k<items.length-1?'Next sentence →':'Done ✓')+'</button>';$('#sn').onclick=nx};
+ const nx=()=>{k++;if(k<items.length)draw();else{el.innerHTML='<p class="fb g big2">'+avg(best.map(x=>x||0))+'%</p><p class="mut c">Speaking score for this lab</p>';fin(avg(best.map(x=>x||0)))}};
+ draw()};
+ACT.mcq=(s,el,fin)=>{const qs=s[2];let k=0,ok=0;
+ const draw=()=>{const q=qs[k],ops=q[1].map((o,i)=>[o,i]),sh=q[1].length>1&&!/both|all|none/i.test(q[1].join(' '))?shuf(ops):ops;
+  el.innerHTML='<p class="cnt">'+(k+1)+' / '+qs.length+'</p><p class="q">'+esc(q[0]).replace(/_{2,}/g,'<span class="blank">____</span>')+' '+spkBtn(q[0].replace(/_{2,}/g,'blank'))+'</p><div class="ops">'+sh.map(o=>'<button class="op" data-i="'+o[1]+'">'+esc(o[0])+'</button>').join('')+'</div><p class="why" id="why"></p>';
+  $$('.op',el).forEach(b=>b.onclick=()=>{const i=+b.dataset.i,right=i===q[2];$$('.op',el).forEach(x=>{x.disabled=true;if(+x.dataset.i===q[2])x.classList.add('g')});if(!right)b.classList.add('r');right?(ok++,FX.ok()):FX.bad();
+   const full=q[0].replace(/_{2,}/g,q[1][q[2]]);$('#why').innerHTML=(right?'✅ ':'❌ ')+esc(q[3]||(q[0].includes('__')?full:'Answer: '+q[1][q[2]]))+' <button class="btn sm" id="qn">'+(k<qs.length-1?'Next →':'Finish ✓')+'</button>';
+   if(q[0].includes('__'))speak(full);$('#qn').onclick=()=>{k++;k<qs.length?draw():end()}})};
+ const end=()=>{const p=Math.round(ok/qs.length*100);P.quiz.push(p);P.quiz=P.quiz.slice(-60);save();el.innerHTML='<p class="fb g big2">'+ok+' / '+qs.length+'</p><p class="mut c">'+(p>=80?'Excellent!':'Review the red ones and try again later.')+'</p>';fin(p)};draw()};
+ACT.build=(s,el,fin)=>{const items=s[2];let k=0,score=0;
+ const draw=()=>{const t=items[k],tw=t.split(/\s+/);let pool=shuf(tw.map((w,i)=>({w,i})));if(pool.map(x=>x.w).join(' ')===t&&tw.length>1)pool=pool.reverse();let ans=[],tries=0;
+  const paint=()=>{el.innerHTML='<p class="cnt">'+(k+1)+' / '+items.length+'</p><p class="mut">Tap the words in the right order.</p><div class="ansl">'+(ans.length?ans.map((x,i)=>'<button class="wt a" data-a="'+i+'">'+esc(x.w)+'</button>').join(''):'<span class="ph">Your sentence appears here…</span>')+'</div><div class="pool">'+pool.map((x,i)=>'<button class="wt" data-p="'+i+'">'+esc(x.w)+'</button>').join('')+'</div><div class="row c" id="bc"><button class="btn ghost" id="clr">Clear</button><button class="btn" id="chk"'+(pool.length?' disabled':'')+'>Check</button></div><p class="why" id="why"></p>';
+   $$('[data-p]',el).forEach(b=>b.onclick=()=>{FX.tap();ans.push(pool.splice(+b.dataset.p,1)[0]);paint()});
+   $$('[data-a]',el).forEach(b=>b.onclick=()=>{pool.push(ans.splice(+b.dataset.a,1)[0]);paint()});
+   $('#clr').onclick=()=>{pool=pool.concat(ans);ans=[];paint()};
+   $('#chk').onclick=()=>{const got=ans.map(x=>x.w).join(' ');tries++;
+    if(got===t){FX.ok();score+=tries===1?100:60;speak(t);$('#bc').innerHTML='<span class="fb g">✅ '+esc(t)+'</span><button class="btn" id="bn">Next →</button>';$('#bn').onclick=nx}
+    else if(tries<2){FX.bad();$('#why').textContent='Not quite. Tap a word in your sentence to move it back, then try again.'}
+    else{FX.bad();speak(t);$('#bc').innerHTML='<span class="fb r">Correct order: '+esc(t)+'</span><button class="btn" id="bn">Next →</button>';$('#bn').onclick=nx}}};paint()};
+ const nx=()=>{k++;k<items.length?draw():(el.innerHTML='<p class="fb g big2">'+Math.round(score/items.length)+'%</p>',fin(Math.round(score/items.length)))};draw()};
+ACT.match=(s,el,fin)=>{const pr=s[2],L=shuf(pr.map((p,i)=>[p[0],i])),R=shuf(pr.map((p,i)=>[p[1],i]));let sel=null,done=0,miss=0;
+ el.innerHTML='<p class="mut">Tap one on the left, then its partner on the right.</p><div class="mt"><div>'+L.map(x=>'<button class="mb2" data-l="'+x[1]+'">'+esc(x[0])+'</button>').join('')+'</div><div>'+R.map(x=>'<button class="mb2" data-r="'+x[1]+'">'+esc(x[0])+'</button>').join('')+'</div></div><p class="why" id="why"></p>';
+ $$('[data-l]',el).forEach(b=>b.onclick=()=>{$$('[data-l]',el).forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=b;speak(b.textContent)});
+ $$('[data-r]',el).forEach(b=>b.onclick=()=>{if(!sel){$('#why').textContent='Pick from the left column first.';return}
+  if(sel.dataset.l===b.dataset.r){FX.ok();sel.classList.add('g');b.classList.add('g');sel.disabled=b.disabled=true;sel.classList.remove('sel');sel=null;done++;
+   if(done===pr.length){const p=Math.max(30,100-miss*12);$('#why').innerHTML='<span class="fb g">All matched! '+p+'%</span>';fin(p)}}
+  else{FX.bad();miss++;b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),450)}})};
+ACT.sort=(s,el,fin)=>{const bins=s[2],it=shuf(s[3]);let k=0,ok=0;
+ const draw=()=>{const x=it[k];el.innerHTML='<p class="cnt">'+(k+1)+' / '+it.length+'</p><p class="target sm">'+esc(x[0])+' '+spkBtn(x[0])+'</p><div class="bins">'+bins.map((b,i)=>'<button class="bin" data-b="'+i+'">'+esc(b)+'</button>').join('')+'</div><p class="why" id="why"></p>';
+  $$('.bin',el).forEach(b=>b.onclick=()=>{const r=+b.dataset.b===x[1];r?(ok++,FX.ok()):FX.bad();$$('.bin',el).forEach(q=>{q.disabled=true;if(+q.dataset.b===x[1])q.classList.add('g')});if(!r)b.classList.add('r');
+   $('#why').innerHTML=(r?'✅ ':'❌ ')+esc(x[2]||bins[x[1]])+' <button class="btn sm" id="sn2">Next →</button>';$('#sn2').onclick=()=>{k++;k<it.length?draw():(el.innerHTML='<p class="fb g big2">'+ok+' / '+it.length+'</p>',fin(Math.round(ok/it.length*100)))}})};draw()};
+ACT.pairs=(s,el,fin)=>{const ps=s[2];let k=0,ok=0;
+ const draw=()=>{const p=ps[k],w=p[Math.random()<.5?0:1];el.innerHTML='<p class="cnt">'+(k+1)+' / '+ps.length+'</p><p class="mut">Listen. Which word did you hear?</p><div class="row c"><button class="spk big" data-say="'+esc(w)+'" data-rate=".85">🔊 Play word</button></div><div class="bins">'+shuf(p).map(x=>'<button class="bin" data-w="'+esc(x)+'">'+esc(x)+'</button>').join('')+'</div><p class="why" id="why"></p>';
+  setTimeout(()=>speak(w,{rate:.85}),250);
+  $$('.bin',el).forEach(b=>b.onclick=()=>{const r=b.dataset.w===w;r?(ok++,FX.ok()):FX.bad();$$('.bin',el).forEach(q=>{q.disabled=true;if(q.dataset.w===w)q.classList.add('g')});if(!r)b.classList.add('r');
+   $('#why').innerHTML='Now say both: '+p.map(x=>'<button class="exb spk" data-say="'+esc(x)+'">🔊 '+esc(x)+'</button>').join(' ')+' <button class="btn sm" id="pn">Next →</button>';$('#pn').onclick=()=>{k++;k<ps.length?draw():(el.innerHTML='<p class="fb g big2">'+ok+' / '+ps.length+'</p>',fin(Math.round(ok/ps.length*100)))}})};draw()};
+ACT.role=(s,el,fin)=>{const scene=s[2],turns=s[3];let k=0,hide=false;const sc=[];
+ el.innerHTML='<p class="scene">'+esc(scene)+'</p><div class="chat" id="chat"></div><div id="me"></div>';
+ const chat=$('#chat',el);
+ const add=(who,t,cls)=>{const d=document.createElement('div');d.className='bub '+cls;d.innerHTML='<small>'+esc(who)+'</small>'+esc(t);chat.appendChild(d);d.scrollIntoView({block:'nearest',behavior:'smooth'})};
+ const turn=()=>{const t=turns[k];if(t[0]){add(s[4]||'Partner',t[0],'them');speak(t[0],{voice:A.voice2||'airy'})}
+  if(!t[1]){k++;return k<turns.length?turn():end()}
+  $('#me').innerHTML='<div class="mine"><small>'+(A.pro?'YOUR LINE':'Your turn — say:')+'</small><p class="target sm '+(hide?'hid':'')+'" id="ml">'+esc(t[1])+'</p><div class="row c">'+spkBtn(t[1],'🔊 Hear it')+micBtn('Speak my line')+'<button class="btn ghost sm" id="hh">'+(hide?'Show line':'Hide line (challenge)')+'</button></div><p class="heard" id="hd"></p><div class="row c" id="rc">'+(V.d?'':'<button class="btn" id="said">I said it ✓</button>')+'</div></div>';
+  $('#hh').onclick=()=>{hide=!hide;$('#ml').classList.toggle('hid',hide);$('#hh').textContent=hide?'Show line':'Hide line (challenge)'};
+  $('.mic',$('#me')).onclick=()=>listen(txt=>{if(!txt){$('#hd').textContent='I heard nothing. Try again.';return}const c=compare(t[1],txt);const p=Math.min(100,c.pct+(hide?15:0));P.acc.push(c.pct);save();
+   $('#hd').innerHTML='You: “'+esc(txt)+'” · <b class="'+(p>=50?'g':'r')+'">'+p+'%</b>';
+   if(p>=45){FX.ok();sc.push(p);next(txt)}else{FX.bad();$('#rc').innerHTML='<span class="fb r">Try once more, or</span><button class="btn ghost sm" id="mv">move on</button>';$('#mv').onclick=()=>{sc.push(p);next(txt)}}},l=>{$('#hd').textContent='🎧 '+l});
+  const sb=$('#said');if(sb)sb.onclick=()=>{sc.push(75);next(t[1])}};
+ const next=said=>{add(A.pro?'You':'Me',said,'me');$('#me').innerHTML='';k++;k<turns.length?setTimeout(turn,500):end()};
+ const end=()=>{const p=avg(sc);$('#me').innerHTML='<p class="fb g big2">'+p+'%</p><p class="mut c">Role-play complete. Swap roles with a partner and do it again!</p>';fin(p)};
+ turn()};
+ACT.talk=(s,el,fin)=>{const secs=s[3]||60,hints=s[4]||[];let t0=0,iv=null,txt='',running=false;
+ el.innerHTML='<p class="target sm">'+esc(s[2])+'</p>'+(hints.length?'<div class="chips">'+hints.map(h=>'<span>'+esc(h)+'</span>').join('')+'</div>':'')+'<div class="timer"><b id="tm">'+secs+'</b><small>seconds</small></div><div class="row c"><button class="btn big" id="go">'+(V.d?'🎤 Start speaking':'▶ Start timer')+'</button></div><p class="live" id="lv" aria-live="polite"></p><div id="tr"></div>';
+ const stopAll=()=>{clearInterval(iv);running=false;if(V.on&&V.d)V.d.stop().catch(()=>{})};
+ const report=said=>{const w=words(said),f=(said.toLowerCase().match(FILL)||[]).length,used=Math.max(5,(Date.now()-t0)/1000),wpm=Math.round(w.length/(used/60));
+  const tgt=(A.wpm||80)*secs/60,p=Math.max(10,Math.min(100,Math.round(w.length/tgt*100)-f*3));P.wpm.push(wpm);P.wpm=P.wpm.slice(-60);save();
+  $('#tr').innerHTML='<div class="kpis sm"><div><small>Words</small><b>'+w.length+'</b></div><div><small>Speed</small><b>'+wpm+' wpm</b></div><div><small>Fillers</small><b>'+f+'</b></div><div><small>Score</small><b>'+p+'%</b></div></div><p class="mut">'+(f>2?'Tip: replace “um / like” with a short pause.':w.length<tgt*.6?'Tip: add reasons and examples to speak longer.':'Fluent! Keep it up.')+'</p>';FX.win();fin(p)};
+ const self=()=>{$('#tr').innerHTML='<p class="mut c">How did it go?</p><div class="row c">'+[['😐 Stopped a lot',50],['🙂 A few pauses',75],['🤩 Spoke all the time',100]].map(x=>'<button class="btn ghost" data-sr="'+x[1]+'">'+x[0]+'</button>').join('')+'</div>';$$('[data-sr]',el).forEach(b=>b.onclick=()=>{$('#tr').innerHTML='<p class="fb g c">Saved ✓</p>';fin(+b.dataset.sr)})};
+ $('#go').onclick=()=>{if(running){stopAll();return}
+  running=true;txt='';t0=Date.now();$('#go').textContent='■ Stop';
+  if(V.d){const ok=listen(said=>{if(!running&&!said&&!txt){report('');return}txt=said||txt;stopAll();$('#go').remove();report(txt)},l=>{txt=l;$('#lv').textContent=l},false);if(!ok){running=false;return}}
+  iv=setInterval(()=>{if(!document.body.contains(el)){clearInterval(iv);if(V.on&&V.d)V.d.stop().catch(()=>{});return}const left=secs-Math.floor((Date.now()-t0)/1000);$('#tm').textContent=Math.max(0,left);if(left<=0){clearInterval(iv);if(V.d){if(V.on)V.d.stop().catch(()=>{})}else{running=false;$('#go').remove();self()}}},250)};
+};
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.say!=null){speak(b.dataset.say,{rate:+(b.dataset.rate||1)});return}
+ if(b.dataset.day){go('day',+b.dataset.day);return}
+ if(b.dataset.v){go(b.dataset.v);return}
+ if(b.dataset.gym!=null){startDay(0,gymSteps(+b.dataset.gym));$$('.nav button').forEach(x=>x.classList.toggle('on',x.dataset.v==='gym'));return}
+ if(b.id==='snd'){P.sound=!P.sound;save();b.textContent=P.sound?(A.pro?'SOUND ON':'🔊'):(A.pro?'SOUND OFF':'🔇');b.setAttribute('aria-pressed',P.sound);if(!P.sound)stopSpeak()}});
+$('#snd').textContent=P.sound?(A.pro?'SOUND ON':'🔊'):(A.pro?'SOUND OFF':'🔇');
+window.LAB={go,P,startDay,ACT,compare};
+go('home');initVoice();
+}
+</script>
+</body></html>

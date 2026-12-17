@@ -1,0 +1,9 @@
+node_modules/
+.vercel/
+android/keystore.properties
+android/app/*.jks
+android/app/*.keystore
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties

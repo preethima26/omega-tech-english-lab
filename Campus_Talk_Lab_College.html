@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Campus Talk Lab – Spoken English Lab for College Students</title>
+<meta name="claude:search" content="A placement-ready spoken English lab app for college students. Forty-five lab days over two months take learners from grammar for speaking to group discussions, presentations and mock HR interviews, each day mixing short lessons with voice-scored speaking labs, role-plays, JAM timers, quizzes and sentence builders. Clean white campus look in purple and yellow. Also called a communication skills lab or soft skills trainer.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs,16px)/1.55 var(--fb);overflow-x:clip;min-height:100vh}
+h1,h2,h3{font-family:var(--fh);font-weight:var(--hw,700);line-height:1.1;margin:0 0 .3em}
+button{font:inherit;color:inherit;cursor:pointer}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.mut{color:var(--mut)}.c{text-align:center;justify-content:center}
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:var(--top);border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
+.topin{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:10px 16px}
+.brand{display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;text-align:left}
+.brand svg{flex:none}
+.brand b{display:block;font:var(--hw,700) 19px/1.1 var(--fh)}
+.brand small{display:block;font-size:12px;color:var(--mut)}
+.nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.nav button{background:none;border:0;border-radius:var(--r2);padding:8px 14px;font-weight:700;color:var(--mut);min-height:40px}
+.nav button.on{background:var(--pri);color:var(--onpri)}
+.hud{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:14px;font-weight:700;white-space:nowrap}
+.chip b{color:var(--acc2,var(--acc))}
+.vb{font-size:12px;font-weight:800;border-radius:999px;padding:4px 10px;border:1px solid var(--line);white-space:nowrap}
+.vb.ok{color:var(--okc);border-color:var(--okc)}.vb.off{color:var(--mut)}
+#snd{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:800;min-height:32px}
+main{max-width:1240px;margin:0 auto;padding:18px 16px 50px}
+/* buttons */
+.btn{background:var(--pri);color:var(--onpri);border:0;border-radius:var(--r2);padding:11px 20px;font-weight:800;min-height:44px;box-shadow:var(--bsh,none);transition:transform .08s}
+.btn:active{transform:translateY(2px)}
+.btn:disabled{opacity:.45}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.btn.big{font-size:1.15em;padding:14px 26px}
+.btn.sm{padding:6px 12px;min-height:36px;font-size:14px}
+.lnk{background:none;border:0;color:var(--pri2,var(--pri));font-weight:800;padding:6px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:center;background:var(--hero);color:var(--heroink,var(--ink));border-radius:var(--r1);padding:28px;position:relative;overflow:hidden;box-shadow:var(--sh)}
+@media(max-width:820px){.hero{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.05}
+.kick{font-weight:800;margin:0 0 4px;opacity:.85}
+.lead{font-size:1.1em;margin:0 0 14px;opacity:.9;max-width:60ch}
+.masc{font-size:64px;line-height:1;margin-bottom:6px;animation:bob 3s ease-in-out infinite;display:inline-block}
+.masc.sm{font-size:54px}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-4deg)}}
+.cont{background:var(--card);color:var(--ink);border-radius:var(--r1);padding:16px 18px;margin-top:12px;border:1px solid var(--line)}
+.cont h2{font-size:1.45em;margin:6px 0 2px}.cont p{margin:0 0 12px;color:var(--mut)}
+.pill{display:inline-block;background:var(--soft);color:var(--pri2,var(--pri));border-radius:999px;padding:3px 10px;font-size:13px;font-weight:800}
+.hside{display:flex;flex-direction:column;align-items:center;gap:14px}
+.ring .rb{fill:none;stroke:var(--ringbg,rgba(255,255,255,.25));stroke-width:14}
+.ring .rf{fill:none;stroke:var(--ringc,var(--acc));stroke-width:14;stroke-linecap:round;transition:stroke-dashoffset 1s}
+.ring .rt{font:800 30px var(--fh);fill:currentColor}.ring .rs{font:700 12px var(--fb);fill:currentColor;opacity:.75}
+.lvbox{background:var(--card);color:var(--ink);border-radius:var(--r2);padding:10px 14px;width:min(260px,100%);border:1px solid var(--line)}
+.lvbox span{font-size:12px;color:var(--mut);font-weight:800}.lvbox b{display:block;font:var(--hw,700) 1.2em var(--fh)}
+.bar{height:9px;background:var(--soft);border-radius:9px;overflow:hidden;margin:6px 0 2px}.bar i{display:block;height:100%;background:var(--acc);border-radius:9px}
+.lvbox small{color:var(--mut);font-size:13px}
+.namef{margin:0 0 6px}.namef label{display:block;font-weight:800;margin-bottom:4px}
+.namef div{display:flex;gap:8px;max-width:420px}
+input{font:inherit;font-size:16px;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:var(--r2);padding:9px 12px;flex:1}
+/* sections */
+.sec{margin-top:28px}
+.sh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 14px;margin-bottom:12px}
+.sh h2{font-size:clamp(22px,3vw,30px);margin:0}.pt{font-size:clamp(30px,4.5vw,44px);margin:0;width:100%}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.flow div{background:var(--card);border:1px solid var(--line);border-radius:var(--r2);padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.flow span{font-size:26px;line-height:1}.flow b{font-family:var(--fh);font-size:1.08em}.flow small{color:var(--mut);font-size:14px}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.mod{position:relative;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:var(--r1);padding:14px;display:flex;flex-direction:column;gap:3px;transition:transform .12s,border-color .12s}
+.mod:hover{transform:translateY(-3px);border-color:var(--pri)}.mod.on{border-color:var(--acc)}
+.mod b{font-family:var(--fh);font-size:1.12em}.mod small{color:var(--mut);font-size:14px}
+.me{font-size:30px;line-height:1}
+.bdg{position:absolute;top:10px;right:10px;font-size:12px;font-weight:800;background:var(--acc);color:var(--onacc,#fff);border-radius:999px;padding:2px 8px}
+.gymrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.gcard{text-align:left;background:var(--card2,var(--card));border:2px solid var(--line);border-radius:var(--r1);padding:14px;display:flex;flex-direction:column;gap:3px}
+.gcard:hover{border-color:var(--acc)}.gcard span{font-size:30px;line-height:1}.gcard b{font-family:var(--fh);font-size:1.1em}.gcard small{color:var(--mut);font-size:14px}
+.gymrow.big .gcard{padding:22px}
+/* journey */
+.jm{background:var(--card);border:1px solid var(--line);border-radius:var(--r1);padding:16px;margin-bottom:14px}
+.jh{display:flex;gap:12px;align-items:center;margin-bottom:12px}.jh b{font-family:var(--fh);font-size:1.2em;display:block}.jh small{color:var(--mut)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.tile{text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:var(--r2);padding:9px 10px;display:flex;flex-direction:column;gap:2px;min-height:96px}
+.tile b{font:800 1.25em var(--fh);color:var(--pri2,var(--pri))}.tile small{font-size:13px;line-height:1.25;flex:1}
+.tile em{font-style:normal;font-size:12px;font-weight:800;color:var(--acc)}
+.tile.done{border-color:var(--okc);background:var(--oks)}.tile.cur{border-color:var(--acc);box-shadow:0 0 0 3px var(--soft)}
+.tile:hover{border-color:var(--pri)}
+.stars{color:#f5b301;letter-spacing:1px;font-size:15px}.stars i{color:var(--line);font-style:normal}
+/* stats */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.kpis div{background:var(--card);border:1px solid var(--line);border-radius:var(--r2);padding:12px 14px}
+.kpis small{display:block;color:var(--mut);font-size:13px;font-weight:700}.kpis b{font:var(--hw,700) 1.7em var(--fh2,var(--fh))}
+.kpis.sm b{font-size:1.3em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r1);padding:18px;margin-bottom:14px;box-shadow:var(--sh2,none)}
+.spark{display:flex;align-items:flex-end;gap:4px;height:120px;border-bottom:1px solid var(--line)}
+.spark i{flex:1;background:var(--pri);border-radius:4px 4px 0 0;min-height:4px}
+.bdgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.bdgs div{border:2px dashed var(--line);border-radius:var(--r2);padding:10px;text-align:center;opacity:.55}
+.bdgs div.got{opacity:1;border-style:solid;border-color:var(--acc)}
+.bdgs span{font-size:34px;display:block}.bdgs b{display:block;font-size:14px}.bdgs small{color:var(--mut)}
+/* player */
+.player{max-width:820px;margin:0 auto}
+.ptop{display:flex;align-items:center;gap:12px}
+.pt2{flex:1}.pt2 small{display:block;color:var(--mut);font-weight:700;font-size:13px}.pt2 b{font:var(--hw,700) 1.25em var(--fh)}
+.pc{font-weight:800;color:var(--mut)}
+.steps{display:flex;gap:5px;margin:10px 0 12px}.steps i{flex:1;height:8px;border-radius:8px;background:var(--line)}
+.steps i.d{background:var(--okc)}.steps i.c{background:var(--acc)}
+.steps i.k-learn.c,.steps i.k-learn.d{background:var(--pri)}
+.obj{background:var(--soft);border-radius:var(--r2);padding:10px 14px;margin:0 0 12px}
+.stage{min-height:300px}
+.kind{display:inline-block;font-size:13px;font-weight:800;color:var(--pri2,var(--pri));background:var(--soft);border-radius:999px;padding:3px 10px;margin-bottom:8px}
+.stage h2{font-size:clamp(22px,3vw,30px)}
+.pnav{display:flex;justify-content:space-between;margin-top:12px}
+.lbody{font-size:1.06em}.lbody p{margin:.4em 0}.lbody ul{margin:.4em 0;padding-left:1.2em}.lbody li{margin:.25em 0}
+.lbody table{border-collapse:collapse;width:100%;margin:.5em 0;font-size:.95em}.lbody td,.lbody th{border:1px solid var(--line);padding:6px 8px;text-align:left}.lbody th{background:var(--soft)}
+.lbody .tip{background:var(--soft);border-radius:var(--r2);padding:8px 12px}
+.lbody b{color:var(--pri2,var(--pri))}
+.ex{display:flex;flex-direction:column;gap:6px;margin-top:12px}.ex small{color:var(--mut);font-weight:800}
+.exb{display:flex;gap:8px;align-items:center;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:var(--r2);padding:8px 12px;font-weight:700}
+.exb:hover{border-color:var(--pri)}
+.spk,.mic{border:0;border-radius:var(--r2);padding:10px 16px;font-weight:800;min-height:44px}
+.spk{background:var(--soft);color:var(--pri2,var(--pri))}
+.spk.speaking{outline:3px solid var(--acc)}
+.spk.big{font-size:1.2em;padding:14px 26px}
+.q .spk{padding:2px 8px;min-height:30px;font-size:14px;vertical-align:middle}
+.target .spk{padding:2px 8px;min-height:30px;font-size:15px}
+.mic{background:var(--mic,var(--acc));color:#fff;display:inline-flex;gap:8px;align-items:center}
+.mic.rec{background:var(--okc);animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px transparent,0 0 0 4px var(--soft)}}
+.cnt{color:var(--mut);font-weight:800;margin:0;font-size:14px}
+.target{font:var(--hw,700) clamp(22px,3.4vw,32px)/1.3 var(--fh);margin:10px 0;text-align:center}
+.target.sm{font-size:clamp(18px,2.6vw,24px);text-align:left}
+.target.hid{filter:blur(7px);user-select:none}
+.wok{color:var(--okc)}.wno{color:var(--badc);text-decoration:underline wavy}
+.heard{min-height:24px;text-align:center;color:var(--mut)}
+.g{color:var(--okc)}.r{color:var(--badc)}
+.fb{font-weight:800}.big2{font:800 44px var(--fh);margin:8px 0;text-align:center}
+.q{font-size:1.25em;font-weight:700;margin:8px 0 12px}
+.blank{display:inline-block;min-width:60px;border-bottom:3px solid var(--acc);color:transparent}
+.ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.op,.bin,.mb2{background:var(--bg);border:2px solid var(--line);border-radius:var(--r2);padding:12px;font-weight:700;min-height:48px;text-align:left}
+.op:hover:not(:disabled),.bin:hover:not(:disabled),.mb2:hover:not(:disabled){border-color:var(--pri)}
+.op.g,.bin.g,.mb2.g{border-color:var(--okc);background:var(--oks);color:var(--ink)}
+.op.r,.bin.r{border-color:var(--badc);background:var(--bads);color:var(--ink)}
+.why{min-height:24px;margin-top:10px}
+.ansl{min-height:62px;border:2px dashed var(--line);border-radius:var(--r2);padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.ph{color:var(--mut)}
+.pool{display:flex;flex-wrap:wrap;gap:6px}
+.wt{background:var(--card2,var(--soft));border:2px solid var(--line);border-radius:10px;padding:8px 12px;font-weight:800;min-height:44px}
+.wt.a{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mt>div{display:flex;flex-direction:column;gap:8px}
+.mb2.sel{border-color:var(--acc);box-shadow:0 0 0 3px var(--soft)}
+.shake{animation:shk .4s}@keyframes shk{25%{translate:-6px 0}75%{translate:6px 0}}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:10px}.bin{text-align:center;font-size:1.1em}
+.scene{background:var(--soft);border-radius:var(--r2);padding:10px 14px;margin:0 0 10px;font-weight:700}
+.chat{display:flex;flex-direction:column;gap:8px;max-height:340px;overflow:auto;padding:4px}
+.bub{max-width:82%;border-radius:16px;padding:8px 12px}.bub small{display:block;font-size:12px;font-weight:800;opacity:.7}
+.bub.them{background:var(--bg);border:1px solid var(--line);align-self:flex-start}
+.bub.me{background:var(--pri);color:var(--onpri);align-self:flex-end}
+.mine{border-top:1px solid var(--line);margin-top:10px;padding-top:10px}.mine small{font-weight:800;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.chips span{background:var(--soft);border-radius:999px;padding:4px 10px;font-size:14px;font-weight:700}
+.timer{text-align:center;margin:12px 0}.timer b{display:block;font:800 64px/1 var(--fh2,var(--fh));color:var(--pri2,var(--pri))}.timer small{color:var(--mut)}
+.live{min-height:48px;background:var(--bg);border-radius:var(--r2);padding:8px 12px;color:var(--mut)}
+.done{text-align:center}.done .stars{font-size:38px}
+.mb{background:var(--soft);border-radius:var(--r2);padding:8px;font-weight:800}
+.hw{text-align:left;background:var(--bg);border:2px dashed var(--acc);border-radius:var(--r2);padding:12px 16px;margin:14px 0}
+.hw h3{margin:0 0 4px;font-size:1.1em}.hw p{margin:0 0 8px}.hw label{font-weight:800;display:flex;gap:8px;align-items:center}
+.hw input{flex:none;width:22px;height:22px}
+.done .row{justify-content:center}
+.cert{max-width:720px;margin:20px auto;text-align:center;background:var(--card);border:8px double var(--pri);border-radius:var(--r1);padding:36px 24px}
+.cert .ck{font:800 22px var(--fh);color:var(--pri);letter-spacing:.05em}.cert h1{font-size:clamp(32px,6vw,52px);color:var(--pri2,var(--pri));margin:10px 0}.cs .stars{font-size:34px}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 16px;z-index:70;max-width:90vw;font-weight:700}
+.conf{position:fixed;top:-30px;font-size:26px;z-index:60;pointer-events:none;animation:fall 2.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.foot{max-width:1240px;margin:0 auto;padding:18px 16px 30px;color:var(--mut);font-size:13px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
+@media(max-width:600px){.hud .chip.lv{display:none}.nav{margin-left:0;width:100%;flex-wrap:nowrap}.nav button{flex:1;padding:8px 4px;white-space:nowrap;font-size:13.5px}.hero{padding:20px}.mt{grid-template-columns:1fr 1fr}.target{font-size:22px}}
+.namef .btn{background:var(--acc);color:var(--onacc,#fff);box-shadow:none}
+
+:root{color-scheme:light;--bg:#f7f6fb;--top:rgba(255,255,255,.92);--card:#fff;--card2:#faf7ff;--line:#e4e0f0;--ink:#16122b;--mut:#625c7a;--pri:#5b21b6;--pri2:#5b21b6;--onpri:#fff;--acc:#f5a700;--onacc:#16122b;--soft:#efe8fb;--okc:#15803d;--oks:#e5f6eb;--badc:#c81e1e;--bads:#fdeaea;--mic:#5b21b6;--fh:Outfit,Inter,sans-serif;--fb:Inter,system-ui,sans-serif;--fs:16px;--r1:18px;--r2:12px;--hero:#5b21b6;--heroink:#fff;--ringbg:rgba(255,255,255,.2);--ringc:#ffc93c;--sh:0 12px 30px rgba(91,33,182,.18)}
+.hero .kick{color:#ffc93c}</style></head><body>
+<header class="top"><div class="topin">
+<button class="brand" data-v="home" aria-label="Home"><svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="20" fill="#5b21b6"/><text x="21" y="22" text-anchor="middle" dominant-baseline="central" font-family="Georgia,serif" font-size="24" font-weight="700" fill="#fff">Ω</text></svg><span><b id="apn"></b><small id="aps"></small></span></button>
+<nav class="nav" aria-label="Main"><button data-v="home">🏠 Home</button><button data-v="journey">🗺️ Journey</button><button data-v="gym">💪 Gym</button><button data-v="stats">📊 Progress</button></nav>
+<div class="hud"><span class="chip">⭐ XP <b id="hxp">0</b></span><span class="chip">🔥 <b id="hst">0</b></span><span class="chip lv">🏅 <b id="hlv"></b></span><span class="vb" id="vb">…</span><button id="snd" aria-pressed="true">🔊</button></div>
+</div></header>
+<main id="main"><p style="padding:40px;text-align:center">Loading your lab…</p></main>
+<footer class="foot"><span>OMEGA TECH · Knowledge · Skills · Excellence</span><span>+91 87542 63141 · omegatechpvt@gmail.com · www.omegatechs.in</span><span>Voice scoring works in Chrome and the Claude desktop app.</span></footer>
+<script>const L=(t,h,e)=>['learn',t,h,e||[]],S=(t,a)=>['say',t,a],Q=(t,a)=>['mcq',t,a],B=(t,a)=>['build',t,a],M=(t,a)=>['match',t,a],O=(t,b,a)=>['sort',t,b,a],PR=(t,a)=>['pairs',t,a],R=(t,sc,tu,who)=>['role',t,sc,tu,who],T=(t,p,s,h)=>['talk',t,p,s,h],D=(t,o,w,hw,...s)=>({t,o,w,hw,s});
+
+window.APP={id:'col',title:'Campus Talk Lab',sub:'Spoken English Lab · College Students',tagline:'From classroom English to placement-ready communication in 8 weeks. Learn it, practise it, say it out loud.',
+mascot:'',voice:'rounded',voice2:'glassy',wpm:110,nameAsk:'Your name (for your progress and certificate)',namePh:'Full name',
+greet:n=>n?'Welcome back, '+n.split(' ')[0]+'.':'Welcome to the lab.',
+cheer:['Session complete. Review and retry for more stars.','Strong session. You are getting placement-ready.','Outstanding. Interview-ready performance.'],praise:['Clear and accurate.','Well articulated.','Spot on.','Professional delivery.','Excellent.'],
+confetti:['🎓','⭐','✨','🎉'],
+levels:[[0,'Fresher'],[300,'Sophomore Speaker'],[700,'Confident Communicator'],[1200,'GD Ready'],[1900,'Presenter'],[2700,'Interview Ready'],[3600,'Placement Pro']],
+flow:[['⚡','Warm-up','Articulation drill'],['📘','Concept','15-minute lesson in cards'],['🧪','Practice lab','Pair work, drills, builders'],['🎤','Speaking lab','Voice-scored tasks'],['📝','Task','Practice assignment']],
+gym:[['⚡','Articulation drill','5 tongue twisters'],['⏱️','JAM / extempore','Random topic, timed'],['👂','Minimal pairs','Listening accuracy'],['🧠','Aptitude-style quiz','10 mixed grammar items']],
+modules:[{n:'Foundations & Confidence',d:[1,7],e:'🧱',f:'Self-introduction, basic grammar, pronunciation'},{n:'Grammar for Speaking',d:[8,15],e:'⚙️',f:'Tenses and questions used in daily talk'},{n:'Vocabulary & Conversation',d:[16,22],e:'💬',f:'Campus and real-life situations through role plays'},{n:'Fluency Building',d:[23,30],e:'🌊',f:'Opinions, stories, JAM, mid-course assessment'},{n:'Professional Communication',d:[31,38],e:'💼',f:'Emails, presentations, GD, interviews'},{n:'Mastery & Final Assessment',d:[39,45],e:'🏆',f:'Mock interviews, debate, extempore, final test'}],
+days:[
+D('Orientation & Preliminary Test','Know the course plan and find your starting level.','The seething sea ceaseth and thus the seething sea sufficeth us.','Write 5 reasons why you want to speak English fluently.',
+ L('Course at a glance','<p>6 modules · 45 sessions · 60 minutes each: <b>Warm-up 10<\/b> · <b>Concept 15<\/b> · <b>Practice 25<\/b> · <b>Feedback 10<\/b>.<\/p><p>Outcome: confident speaking for class, campus life, <b>GDs, presentations and placement interviews<\/b>.<\/p><p class="tip">Lab rule: 70% of every session is you speaking.<\/p>',['I want to crack my campus placements.']),
+ Q('Preliminary assessment',[['Each of the students ___ a laptop.',['has','have'],0],['I ___ my project yesterday.',['have submitted','submitted'],1],['She is good ___ coding.',['in','at'],1],['I look forward to ___ from you.',['hear','hearing'],1],['If I had studied, I ___ passed.',['would have','will have'],0],['Choose the formal phrase:',['Pls revert asap','Please reply at your earliest convenience'],1],['“Meticulous” means…',['very careful','very fast'],0],['He insisted ___ paying.',['on','for'],0]]),
+ T('Baseline: introduce yourself','Speak for 60 seconds. This is your Day 1 recording.',60,['I am…','I study…','My goal…'])),
+D('Greetings & Self-introduction','Greet people appropriately and introduce yourself in 6–8 sentences.','Red lorry, yellow lorry.','Record a 1-minute self-introduction on your phone.',
+ L('Context-smart greetings','<table><tr><th>Who<\/th><th>Say<\/th><\/tr><tr><td>Professor<\/td><td>Good morning, Professor. May I have a minute?<\/td><\/tr><tr><td>Senior<\/td><td>Hi, I’m Arun from first-year ECE.<\/td><\/tr><tr><td>Recruiter<\/td><td>Good afternoon. Thank you for meeting me.<\/td><\/tr><\/table>',['Good morning, Professor. May I have a minute?','Hi, I’m Arun from first-year ECE.']),
+ L('Campus introduction formula','<p>Name → Course & year → Background → Interest/skill → Achievement → Goal<\/p><p>“I’m Sneha, a second-year B.Com student. I’m from Theni. I enjoy data analysis, I won the inter-college quiz, and I want to become a financial analyst.”<\/p>',['I’m a second-year B.Com student.','I want to become a financial analyst.']),
+ B('Build intro lines',['I am a second-year engineering student.','I enjoy working on IoT projects.','I aim to join a product company.']),
+ R('Freshers’ day','A senior approaches you.',[['Hey, are you a fresher?','Yes, I’m Sneha from first-year B.Com.'],['Welcome! Where are you from?','I’m from Theni. I stay in the hostel.'],['Any clubs you’re interested in?','The finance club and the debate society.']],'Senior 🧑‍🎓'),
+ T('Self-introduction','Give your 6–8 sentence introduction.',60,['I’m…','I’m pursuing…','I’m from…','I enjoy…','My goal…'])),
+D('Nouns, Pronouns & Sentence Basics','Build accurate subject–verb–object sentences.','Truly rural, truly rural.','Write 10 sentences about your family and friends.',
+ L('Sentence patterns','<p>S+V: The lecture began. · S+V+O: She presented the paper. · S+V+O+O: The HOD gave us feedback. · S+V+C: The results were impressive.<\/p><p>Countable vs uncountable: <b>information, advice, equipment, feedback<\/b> — no plural!<\/p>',['The HOD gave us feedback.','She gave me some useful advice.']),
+ Q('Accuracy check',[['Can you give me some ___?',['advices','advice'],1],['The lab has new ___.',['equipments','equipment'],1],['The professor and ___ discussed the project.',['I','me'],0],['Everyone ___ submitted the form.',['has','have'],0]]),
+ B('Build sentences',['The HOD gave us detailed feedback.','Our team presented the paper.','The results were impressive.']),
+ S('Speak accurately',['She gave me some valuable advice.','The information is on the portal.','My roommate and I share the expenses.'])),
+D('Verb “to be” & Subject–Verb Agreement','Use am/is/are accurately in all forms.','Is this your sister’s sixth zither, sir?','Describe 5 people around you using am / is / are.',
+ L('Agreement traps','<p>The quality of the <b>labs is<\/b> good. (subject = quality)<\/p><p>Neither the students nor the <b>teacher is<\/b> present. (nearest subject)<\/p><p>Physics / news / mathematics → <b>is<\/b>. Data → <b>is<\/b> (common usage).<\/p>',['The quality of the labs is good.','The news is encouraging.']),
+ Q('Agreement drill',[['The list of names ___ on the board.',['is','are'],0],['Either my friends or my brother ___ coming.',['is','are'],0],['Economics ___ my major.',['is','are'],0],['A number of students ___ absent.',['is','are'],1]]),
+ T('Describe your classmates','Describe 3 classmates without naming them; let peers guess.',45,['This person is…','He isn’t…','Is this…?'])),
+D('Articles in Spoken English','Use a / an / the correctly.','A proper copper coffee pot.','List 15 objects with the correct article.',
+ L('Article logic','<p>a/an = first mention or any one · the = specific, known, unique.<\/p><p><b>an<\/b> MBA, <b>an<\/b> NGO, <b>an<\/b> honour · <b>a<\/b> European, <b>a<\/b> one-time password, <b>a<\/b> university.<\/p><p>Zero article: in college, at work, by train, go to bed.<\/p>',['an MBA aspirant','a one-time password','She is in college.']),
+ Q('Article test',[['He wants to work for ___ NGO.',['a','an'],1],['It was ___ honour to speak.',['a','an'],1],['She is ___ topper of our batch.',['a','the'],1],['I go to college by ___ train.',['the','—'],1],['There is ___ useful app for notes.',['a','an'],0]]),
+ S('Speak it',['She is an MBA aspirant.','It was an honour to present.','The placement cell sent a one-time password.'])),
+D('Pronunciation Basics','Pronounce common words clearly; fix common sound errors.','She sells sea shells on the sea shore.','Practise 20 words from today’s list daily.',
+ L('Common errors for Indian speakers','<ul><li>v / w: <b>v<\/b>ery <b>w<\/b>ell, <b>w<\/b>orkshop<\/li><li>z: busine<b>ss<\/b> (/z/ in “business” is /ɪz/), ro<b>s<\/b>e<\/li><li>Word stress: de<b>VE<\/b>lop, <b>CA<\/b>tegory, ho<b>TEL<\/b>, e<b>VEN<\/b>t<\/li><li>Schwa /ə/: <b>a<\/b>bout, comf<b>or<\/b>table<\/li><\/ul>',['develop','category','comfortable','I’m very well, thank you.']),
+ PR('Minimal pairs',[['ship','sheep'],['vest','west'],['full','fool'],['pull','pool'],['seat','sit'],['vowel','towel'],['bet','bat']]),
+ S('Stress drill',['We need to develop a comfortable workflow.','The event is at the hotel.','I’m very well, thanks for asking.'])),
+D('Review & “About Me” Talk','Speak for 1 minute about yourself with confidence.','Peggy Babcock, Peggy Babcock.','Note 3 things to improve from today’s feedback.',
+ Q('Module 1 recap',[['Some ___ (feedback)',['feedbacks','feedback'],1],['___ MBA',['a','an'],1],['The list of results ___ out.',['is','are'],0],['Stress in “develop”:',['de-VE-lop','DE-ve-lop'],0]]),
+ L('Feedback checklist','<p>✅ Structure (hook → details → goal) ✅ Pronunciation ✅ Pace ✅ Eye contact ✅ Fillers under 3<\/p>',[]),
+ T('About Me — 1 minute','Deliver your polished 1-minute talk.',60,['I’m…','What drives me…','I’m working on…','Thank you.'])),
+D('Simple Present — Routines & Facts','Talk about habits, routines and facts.','I wish to wish the wish you wish to wish.','Write and speak your full daily routine.',
+ L('Routines & facts','<p>Routine: I <b>attend<\/b> lectures from 9 to 4. She <b>codes<\/b> every night.<\/p><p>Facts: Our college <b>offers<\/b> 12 programmes. The library <b>closes<\/b> at 8.<\/p><p>Frequency: always, usually, often, occasionally, rarely.<\/p>',['I usually attend lectures from nine to four.','The library closes at eight.']),
+ Q('Routine accuracy',[['My roommate ___ at 6 every day.',['jog','jogs'],1],['The bus ___ leave on time.',['doesn’t','don’t'],0],['Correct:',['I am usually late.','I usually am late.'],0]]),
+ R('“A day in my life”','Interview a classmate.',[['Ask me about my day.','What does a normal weekday look like for you?'],['Lectures till 4, then gym.','How often do you study at the library?'],['Three times a week. You?','I usually study in the hostel and rarely go to the library.']],'Classmate 🧑')),
+D('Present Continuous — Right Now','Describe actions happening now; contrast with simple present.','Tie twine to three tree twigs.','Describe what your friends are doing right now.',
+ L('Current projects & trends','<p>Now: I’m <b>preparing<\/b> for my internals.<\/p><p>Around now: I’m <b>doing<\/b> an internship this semester.<\/p><p>Trend: Companies <b>are hiring<\/b> more data analysts.<\/p><p>Not with state verbs: I <b>understand<\/b> (not am understanding).<\/p>',['I’m doing an internship this semester.','Companies are hiring more data analysts.']),
+ Q('Now vs always',[['I ___ what you mean.',['understand','am understanding'],0],['This semester she ___ a minor in AI.',['takes','is taking'],1],['He ___ his parents every Sunday.',['calls','is calling'],0]]),
+ T('Campus right now','Describe what is happening on your campus right now.',45,['Right now, students are…','In the canteen…','Some are…'])),
+D('Simple Past — Regular Verbs','Talk about past events with correct -ed pronunciation.','Ted tested twenty tents.','Write 10 sentences about yesterday.',
+ L('-ed endings','<p>/t/: worked, finished · /d/: planned, organised · /ɪd/: presented, attended, submitted<\/p>',['I attended the seminar and presented my paper.','We organised a workshop.']),
+ O('-ed sound sort',['/t/ or /d/','/ɪd/'],[['attended',1],['finished',0],['submitted',1],['organised',0],['completed',1],['worked',0]]),
+ T('Yesterday on campus','Narrate yesterday using 8 regular verbs.',60,['I attended…','I completed…','We discussed…'])),
+D('Simple Past — Irregular Verbs','Use common irregular verbs in stories.','I thought a thought.','Learn 25 irregular verbs; tell a weekend story.',
+ L('High-frequency irregulars','<table><tr><td>lead–led<\/td><td>teach–taught<\/td><td>seek–sought<\/td><\/tr><tr><td>spend–spent<\/td><td>understand–understood<\/td><td>withdraw–withdrew<\/td><\/tr><tr><td>arise–arose<\/td><td>undertake–undertook<\/td><td>overcome–overcame<\/td><\/tr><\/table>',['I led the cultural committee.','We overcame many challenges.']),
+ M('Irregular match',[['lead','led'],['seek','sought'],['undertake','undertook'],['overcome','overcame'],['withdraw','withdrew']]),
+ T('Weekend story','Tell your weekend using 6 irregular verbs.',60,['I spent…','We went…','I met…','Finally…'])),
+D('Future — will / going to','Talk about plans, promises and predictions.','Will Will’s will will Will?','Write your plans for the next 5 years.',
+ L('Future forms','<p>Plan: I’m <b>going to<\/b> prepare for GATE.<\/p><p>Decision/promise: I’<b>ll<\/b> send the slides tonight.<\/p><p>Prediction: I think remote work <b>will<\/b> grow.<\/p><p>Schedule: The placement drive <b>starts<\/b> on Monday.<\/p>',['I’m going to prepare for GATE.','The placement drive starts on Monday.']),
+ Q('Choose the form',[['I ___ the slides tonight, I promise.',['’ll send','am sending'],0],['The exam ___ at 10 am (timetable).',['starts','will starting'],0],['Look at the queue — we ___ be late.',['are going to','will'],0]]),
+ T('Where in 5 years?','Answer: “Where do you see yourself in five years?”',60,['In five years, I’m going to…','I think I will…','By then…'])),
+D('Present Perfect — Experiences','Share achievements and experiences using have / has + V3.','Have you heard of the horrid hermit?','Write 8 “I have / I have never…” sentences.',
+ L('Experience & achievement','<p>I <b>have completed<\/b> two internships. I <b>have led<\/b> a team of five.<\/p><p>Since/for: I <b>have been<\/b> part of NSS <b>since<\/b> 2023.<\/p><p>Specific time → past: I <b>completed<\/b> it <b>in June<\/b>.<\/p>',['I have completed two internships.','I have been part of NSS since 2023.']),
+ Q('Perfect vs past',[['I ___ an internship last summer.',['have done','did'],1],['She ___ three hackathons so far.',['has won','won'],0],['We ___ friends since first year.',['are','have been'],1]]),
+ R('Find someone who…','Networking at a fest.',[['Hi! Have you ever been to a hackathon?','Yes, I have taken part in two hackathons.'],['Nice! Have you ever led a team?','I have led a team of five in my final project.'],['Have you published anything?','Not yet, but I have submitted a paper.']],'Fest participant 🧑')),
+D('Asking Questions','Form Wh-, yes/no, indirect and tag questions correctly.','Which wristwatches are Swiss wristwatches?','Prepare 10 questions to ask a professor or recruiter.',
+ L('Question types','<p>Direct: Where <b>is<\/b> the placement cell?<\/p><p>Indirect (polite): Could you tell me where the placement cell <b>is<\/b>?<\/p><p>Subject Q: Who <b>organised<\/b> the event?<\/p><p>Tag: You’ve submitted it, <b>haven’t you<\/b>?<\/p>',['Could you tell me where the placement cell is?','You’ve submitted it, haven’t you?']),
+ Q('Question accuracy',[['Indirect:',['Can you tell me what time is it?','Can you tell me what time it is?'],1],['Correct:',['What does this term mean?','What this term means?'],0],['Tag: He hasn’t called, ___?',['has he','hasn’t he'],0]]),
+ R('Office hours','Ask your professor questions.',[['Come in. How can I help?','Could you tell me how the internal marks are calculated?'],['Assignments are 40%.','Would it be possible to resubmit assignment two?'],['Yes, by Friday.','Thank you. Could you suggest a reference book as well?']],'Professor 👨‍🏫')),
+D('Tense Review & Storytelling','Use all tenses naturally in a short story.','Six sleek swans swam swiftly southwards.','Retell a movie story in your own words.',
+ Q('Tense quiz',[['When I reached, the session ___.',['started','had started'],1],['I ___ for an hour when the power went off.',['was studying','studied'],0],['She ___ here since 2022.',['works','has worked'],1],['By next year, I ___ my degree.',['will have completed','complete'],0],['I ___ my laptop every night.',['charge','am charging'],0],['They ___ the results tomorrow (schedule).',['announce','announced'],0]]),
+ T('Picture-sequence story','Story: missed train → met a stranger → job lead → now working.',90,['Last year…','While I was waiting…','Since then…','Now…'])),
+D('Daily-use Vocabulary','Use campus and workplace vocabulary precisely.','A synonym for cinnamon.','Learn 10 new words a day in a vocabulary notebook.',
+ L('Campus & career words','<p><b>Campus<\/b>: syllabus, internals, arrears, elective, attendance shortage<\/p><p><b>Career<\/b>: internship, stipend, CTC, onboarding, deadline, deliverable<\/p>',['I have an elective in data science.','The internship offers a stipend.']),
+ M('Meaning match',[['stipend','payment for an intern'],['elective','optional subject'],['deliverable','output to submit'],['CTC','total yearly salary'],['onboarding','joining process']]),
+ S('Use it',['I need to clear my arrears this semester.','The deliverable is due on Friday.','The CTC includes a joining bonus.'])),
+D('Requests & Permission','Make polite requests using can / could / may / would you mind.','Please pass the pepper, Polly.','Write 10 polite requests for college or office.',
+ L('Politeness scale','<p>Could you…? · Would you mind + -ing? · I was wondering if you could… · Would it be possible to…?<\/p><p>Refusing politely: I’m afraid I can’t, but…<\/p>',['I was wondering if you could extend the deadline.','Would it be possible to reschedule the viva?']),
+ Q('Polite form',[['Would you mind ___ this form?',['sign','signing'],1],['Most polite:',['I was wondering if you could help.','Help me.'],0],['Polite refusal:',['I’m afraid I can’t today.','No.'],0]]),
+ R('Lab access request','Ask the lab in-charge.',[['Yes?','I was wondering if I could use the lab on Saturday.'],['For what?','To finish my final-year project testing.'],['Only till 1 pm.','That works perfectly. Thank you, sir.']],'Lab in-charge 👨‍🔬')),
+D('Shopping Conversation','Ask prices, compare options and negotiate politely.','Six thick thistle sticks.','Practise a shopping dialogue with a friend.',
+ L('Smart buying','<p>What’s the warranty on this? · Is there a student discount? · How does it compare with…? · Can I get it delivered to my hostel?<\/p>',['Is there a student discount?','What’s the warranty on this laptop?']),
+ B('Negotiation lines',['Is there a student discount?','How does it compare with the other model?','Can you include a free mouse?']),
+ R('Laptop purchase','Buy a laptop under ₹55,000.',[['Hi! Looking for a laptop?','Yes, for coding, within 55,000.'],['This one is 58,000.','Is there a student discount on it?'],['Five percent with ID.','Great. What’s the warranty?'],['Two years.','Perfect. Can you include a laptop bag?']],'Sales executive 🧑‍💼')),
+D('Asking & Giving Directions','Ask for and give clear directions.','Left loop, right loop.','Write directions from your hostel to the main block.',
+ L('Directions on campus','<p>Go past the admin block · take the stairs to the second floor · it’s the third door on your right · it’s next to the seminar hall.<\/p>',['It’s the third door on your right.','Go past the admin block.']),
+ Q('Direction sense',[['“Go past” means…',['walk beyond','turn into'],0],['Polite ask:',['Excuse me, could you tell me where the seminar hall is?','Where seminar hall?'],0]]),
+ R('Guide a visitor','A recruiter is lost on campus.',[['Excuse me, where is the placement cell?','Go past the library and take the lift to the second floor.'],['Then?','It’s the third door on your right, next to the seminar hall.'],['Thank you!','You’re welcome. Shall I walk you there?']],'Recruiter 👩‍💼')),
+D('Telephone Conversation','Start, hold and end a phone call politely.','Rubber baby buggy bumpers.','Make one short English call.',
+ L('Professional call flow','<p>Hello, this is Rahul from SRM. Am I speaking to Ms. Iyer? · I’m calling regarding… · Could you hold on a moment? · Let me confirm: Tuesday at 3? · Thank you for your time.<\/p>',['I’m calling regarding the internship opening.','Let me confirm: Tuesday at three?']),
+ B('Call lines',['Am I speaking to Ms. Iyer?','I am calling regarding the internship.','Thank you for your time.']),
+ R('HR call','An HR executive calls you.',[['Hello, is this Rahul?','Yes, speaking. May I know who’s calling?'],['This is Priya from TechNova HR.','Good afternoon, Priya. How can I help?'],['We’d like to schedule your interview on Tuesday at 3.','Sure. Let me confirm: Tuesday at 3 pm, online?'],['Yes, link by email.','Thank you. I look forward to it.']],'HR 📞')),
+D('At a Restaurant','Order food and handle situations politely.','Big black bugs.','Write a 10-line restaurant dialogue.',
+ L('Dining with seniors or clients','<p>Could you recommend something? · I’ll have the… · Could we have separate bills? · I think there’s been a mix-up with my order. · Shall I get this?<\/p>',['Could we have separate bills, please?','I think there’s been a mix-up with my order.']),
+ O('Request or complaint?',['Request','Complaint'],[['Could we see the dessert menu?',0],['My order is quite late.',1],['Could I have it less spicy?',0],['The soup is cold.',1]]),
+ R('Team dinner','Treat your project team.',[['Good evening, ready to order?','Yes. Could you recommend a starter?'],['Paneer tikka is popular.','We’ll have that and four veg meals.'],['Here’s your order.','Excuse me, I think there’s been a mix-up — I ordered no onion.']],'Waiter 🧑‍🍳')),
+D('Role-play Day & Review','Use everyday conversation phrases fluently.','Unique New York.','Revise all phrases from this module.',
+ Q('Module 3 quiz',[['Stipend means…',['intern payment','exam fee'],0],['Polite request:',['Would it be possible to reschedule?','Reschedule it.'],0],['Phone confirm:',['Let me confirm the time.','Confirm I will.'],0],['Complaint:',['I think there’s been a mix-up.','You messed up.'],0]]),
+ R('Situation: ID card lost','Report a lost ID card at the admin office.',[['Next, please.','Good morning. I’ve lost my college ID card.'],['When did you lose it?','Yesterday, somewhere near the canteen.'],['Fill this form; ₹200 fee.','Sure. How long will the new card take?']],'Admin staff 🧑‍💼'),
+ T('Free role play','Act any campus situation with both roles.',60,['Excuse me…','Could you…','I’m afraid…','Thanks a lot.'])),
+D('Describing People & Places','Use adjectives, comparatives and superlatives.','Which is the tallest tower?','Describe your hometown in 8–10 sentences.',
+ L('Precise description','<p>Personality: diligent, approachable, innovative, punctual.<\/p><p>Comparison: <b>considerably<\/b> cheaper, <b>by far the<\/b> best, <b>not as<\/b> crowded <b>as<\/b>.<\/p>',['Our new campus is considerably bigger.','She is by far the most approachable professor.']),
+ Q('Compare',[['This phone is ___ better.',['far','very'],0],['Delhi is not as humid ___ Chennai.',['as','than'],0],['She is ___ most diligent student.',['the','a'],0]]),
+ T('Compare two phones / cities','Compare two smartphones or cities.',60,['Phone A is considerably…','By far the best…','Not as…as…'])),
+D('Expressing Opinions','Give an opinion with reasons (PREP).','I think that that “that” is right.','Write your opinion on a current campus issue.',
+ L('PREP','<p><b>Point<\/b>: I believe attendance shouldn’t be mandatory.<\/p><p><b>Reason<\/b>: Adults should manage their learning.<\/p><p><b>Example<\/b>: Many top universities don’t enforce it.<\/p><p><b>Point<\/b>: So flexibility can improve engagement.<\/p>',['From my perspective…','I strongly feel that…']),
+ O('Has reason?',['Strong opinion','Weak opinion'],[['Online exams are bad.',1],['Online exams risk malpractice because monitoring is hard.',0],['Internships matter.',1],['Internships matter since they give real-world exposure.',0]]),
+ T('Opinion line','Should attendance be mandatory in college? Use PREP.',60,['I believe…','because…','For instance…','Therefore…'])),
+D('Agreeing & Disagreeing Politely','Agree or disagree without sounding rude.','Whether the weather.','Prepare points for and against one topic.',
+ L('Diplomatic language','<p>I agree to some extent, but… · That’s a valid point; however… · I see where you’re coming from, but… · I couldn’t agree more.<\/p>',['I see where you’re coming from, but…','That’s a valid point; however…']),
+ M('Strength match',[['I couldn’t agree more.','Strong agree'],['I agree to some extent.','Partial'],['I see where you’re coming from, but…','Polite disagree'],['I strongly disagree.','Strong disagree']]),
+ R('Pair debate','Is a degree necessary for success?',[['A degree isn’t needed anymore. Skills matter.','I see where you’re coming from, but degrees still open doors.'],['Many founders dropped out.','That’s a valid point; however, they are exceptions.'],['So both matter?','I couldn’t agree more — skills plus a degree is ideal.']],'Partner 🧑')),
+D('Narrating Past Experiences','Tell a personal story with a clear beginning, middle and end.','Six sticky skeletons.','Record a 2-minute story about a memorable day.',
+ L('Story arc','<p>Set the scene (past continuous) → turning point (suddenly) → resolution → lesson.<\/p><p>Linkers: initially, meanwhile, eventually, looking back<\/p>',['Initially, I was nervous.','Looking back, it was the best decision.']),
+ B('Story builder',['Initially I was nervous about the hackathon.','Eventually our prototype worked.','Looking back, it taught me teamwork.']),
+ T('Memorable day','Tell a 2-minute story: “A challenge I overcame”.',120,['It was my…','Initially…','Suddenly…','Eventually…','Looking back…'])),
+D('JAM — Just A Minute','Speak for 1 minute without long pauses.','Can you can a can?','Practise JAM on 3 topics at home.',
+ L('JAM scoring','<p>Judges score <b>fluency<\/b>, <b>hesitation<\/b>, <b>repetition<\/b>, <b>deviation<\/b>. Plan: Define → 2 points → example → wrap.<\/p>',[]),
+ T('JAM: Hostel life','60 seconds.',60,['Hostel life is…','The best part…','The challenge…','Overall…']),
+ T('JAM: Cash vs UPI','60 seconds.',60,['UPI has changed…','However…','In my opinion…']),
+ T('JAM: Random — Coffee','60 seconds on “Coffee”.',60,['Coffee is…','For students…','Personally…'])),
+D('Picture Description','Describe a picture with detail and order.','Pad kid poured curd.','Describe a photo from your gallery in 8 sentences.',
+ L('Describe like a pro','<p>Overview → foreground/background → people & actions → mood → inference (“It appears that…”, “This could be…”).<\/p>',['It appears that this is a college fest.','In the background, there is a stage.']),
+ T('Describe: 🎤🎸🎉👩‍🎓👨‍🎓🌃','Describe this college-fest scene.',60,['This picture shows…','In the foreground…','It appears that…'])),
+D('Listening & Retelling','Understand and retell a short talk.','Lesser leather never weathered.','Watch a short TED-Ed video and summarise it.',
+ L('Listen to the mini-lecture','<p>Tap each line. Note key words.<\/p>',['The Pomodoro technique splits work into twenty-five minute blocks.','After each block, you take a five minute break.','After four blocks, you take a longer break.','It reduces burnout and improves focus.']),
+ Q('Comprehension',[['Length of a block?',['25 minutes','50 minutes'],0],['Break after each block?',['5 minutes','15 minutes'],0],['Main benefit?',['better focus','more sleep'],0]]),
+ T('Summarise','Summarise the technique in 45 seconds.',45,['The talk explains…','It works by…','The benefit…'])),
+D('Mid-course Assessment','Measure progress since Day 1.','The sixth sick sheik’s sixth sheep’s sick.','Set 3 personal goals for the second half.',
+ Q('Mid-course test',[['Could you tell me where the lab ___?',['is','is it'],0],['I ___ two internships so far.',['did','have done'],1],['The equipment ___ new.',['is','are'],0],['Would you mind ___ the door?',['opening','to open'],0],['Polite disagreement:',['I see where you’re coming from, but…','Nonsense.'],0],['___ honour',['an','a'],0],['By 2027, I ___ graduated.',['will have','will'],0],['Stipend is…',['an intern’s pay','a fine'],0]]),
+ S('Speaking check',['I have completed two internships and led a team of five.','From my perspective, communication skills are crucial for placements.']),
+ T('Compare with Day 1','Introduce yourself again for 60 seconds.',60,['I’m…','Since Day 1…','My next goals…'])),
+D('Formal vs Informal English','Choose the right register for each situation.','Formal Fred.','Convert 10 informal sentences to formal ones.',
+ L('Register switch','<table><tr><th>Informal<\/th><th>Formal<\/th><\/tr><tr><td>I wanna apply.<\/td><td>I would like to apply.<\/td><\/tr><tr><td>Send it ASAP.<\/td><td>Please send it at your earliest convenience.<\/td><\/tr><tr><td>Sorry for the delay, got busy.<\/td><td>I apologise for the delay.<\/td><\/tr><tr><td>PFA.<\/td><td>Please find the document attached.<\/td><\/tr><\/table>',['I would like to apply for the position.','Please find the document attached.']),
+ O('Register sort',['Informal','Formal'],[['Hey HR!',0],['Dear Hiring Manager,',1],['Thx in advance',0],['Thank you for your consideration.',1],['Pls check',0],['Kindly review',1]]),
+ B('Rewrite formally',['I would like to apply for the internship.','Please find my resume attached.'])),
+D('Email & Message Writing','Write short, clear professional emails and messages.','A noisy noise annoys an oyster.','Write a leave email and an internship enquiry email.',
+ L('Professional email','<p><b>Subject<\/b>: Application – Summer Data Analyst Intern – Sneha R<\/p><p>Dear Hiring Manager,<\/p><p>I am writing to apply for… I am a third-year B.Com student with skills in Excel and SQL. Please find my resume attached. I look forward to hearing from you.<\/p><p>Regards,<br>Sneha R · +91 …<\/p>',['I am writing to apply for the summer internship.','I look forward to hearing from you.']),
+ B('Order the email',['Subject: Application for Summer Internship','Dear Hiring Manager,','I am writing to apply for the data analyst internship.','Please find my resume attached.','Regards, Sneha']),
+ Q('Email judgement',[['Best subject:',['Application – Data Analyst Intern – Sneha R','Job'],0],['Never write:',['Respected Sir/Madam, pls give job','Dear Hiring Manager,'],0]])),
+D('Presentation Skills','Plan and open a short presentation well.','The great Greek grape growers.','Prepare a 3-minute presentation on any topic.',
+ L('Opening & signposting','<p>Hook → Purpose → Roadmap. “70% of graduates feel unprepared for interviews. Today I’ll show three ways to fix that: first…, then…, finally…”<\/p><p>Slides: 1 idea per slide, 6 words max per line.<\/p>',['Today I’ll show three ways to fix that.','Let’s move on to my second point.']),
+ O('Signpost type',['Opening','Transition'],[['Let me start with a question.',0],['Moving on to…',1],['Today I’ll cover…',0],['That brings me to…',1]]),
+ T('Hook challenge','30-second opening on “Why students should learn to invest.”',30,['Did you know…','Today I’ll…','First…'])),
+D('Mini Presentations','Present for 3 minutes with confidence.','Peggy Babcock.','Improve your presentation using feedback.',
+ L('Feedback rubric','<p>Content · Structure · Voice · Eye contact · Body language · Timing · Handling questions<\/p>',[]),
+ T('3-minute presentation','Present on “A technology that will shape my career.”',180,['Imagine…','First…','Moving on…','Finally…','To conclude…']),
+ R('Q&A handling','The audience asks questions.',[['What are the risks of this technology?','That’s a great question. The main risk is data privacy.'],['How will you prepare for it?','I’m taking an online course and building small projects.']],'Audience 👥')),
+D('Group Discussion — Basics','Know GD rules, roles and useful phrases.','Three grey geese.','Read about 2 current topics for the GD.',
+ L('GD scoring','<p>Evaluators watch: <b>content<\/b>, <b>communication<\/b>, <b>leadership<\/b>, <b>listening<\/b>, <b>team behaviour<\/b>.<\/p><p>Initiate: “Let me start by defining…” · Add: “To add to Priya’s point…” · Redirect: “Let’s get back to the topic.” · Conclude: “To summarise, we agree that…”<\/p>',['Let me start by defining the topic.','Let’s get back to the topic.']),
+ M('GD phrase → function',[['Let me start by…','Initiating'],['To add to that…','Building'],['Let’s get back to the topic.','Redirecting'],['To summarise…','Concluding']]),
+ O('GD behaviour',['Scores high','Scores low'],[['Quoting a relevant statistic',0],['Speaking only once',1],['Inviting a silent member',0],['Shouting over others',1]])),
+D('Group Discussion — Practice','Take part actively and politely in a GD.','Seventy-seven benevolent elephants.','Note your strong and weak points in the GD.',
+ R('GD: Work from home vs office','Join a 4-member GD.',[['Vikram: Work from home is the future.','Let me add a point: hybrid models offer the best of both.'],['Neha: Offices build culture.','That’s valid; however, commuting costs time and money.'],['Vikram: What about freshers?','Freshers learn faster in office, so a hybrid start helps.'],['Neha: Someone summarise?','To summarise, a hybrid model balances productivity and learning.']],'GD panel 👥'),
+ T('GD entry','Topic: “Is AI a threat to jobs?” Make your opening contribution.',60,['Let me start by…','In my view…','For example…','So…'])),
+D('Interview — “Tell Me About Yourself”','Give a clear, confident interview introduction.','A big bug bit a bold bald bear.','Write and practise your interview introduction.',
+ L('Present – Past – Future','<p><b>Present<\/b>: I’m a final-year B.E. ECE student at…, with skills in Python and embedded systems.<\/p><p><b>Past<\/b>: I interned at …, where I built a dashboard that cut reporting time by 30%.<\/p><p><b>Future<\/b>: I’m keen to grow as a software engineer in a product team like yours.<\/p>',['I built a dashboard that cut reporting time by thirty percent.','I’m keen to grow as a software engineer.']),
+ B('Polish your answer',['I am a final-year ECE student skilled in Python.','I built a dashboard during my internship.','I am keen to join a product team like yours.']),
+ R('Campus interview','First question of the interview.',[['Tell me about yourself.','I’m a final-year ECE student skilled in Python and embedded systems.'],['What did you do in your internship?','I built a dashboard that cut reporting time by thirty percent.'],['Why our company?','Your work in IoT matches my skills and interests.']],'Interviewer 👩‍💼')),
+D('Common Interview Questions','Answer common HR questions confidently.','Brisk brave brigadiers.','Prepare answers to 10 common HR questions.',
+ L('STAR & smart answers','<p><b>Strength<\/b>: skill + proof. <b>Weakness<\/b>: real + improvement. <b>Why us<\/b>: research + fit. <b>Salary<\/b>: “I’m open to the standard package for this role.”<\/p><p>Behavioural: STAR — Situation, Task, Action, Result.<\/p>',['My strength is problem-solving; for example…','I’m open to the standard package for this role.']),
+ M('Question → strategy',[['Why should we hire you?','Match skills to the role'],['Your weakness?','Real one + improvement plan'],['Describe a conflict.','STAR story'],['Any questions for us?','Ask about learning and growth']]),
+ R('HR round','Answer HR questions.',[['What is your greatest weakness?','I used to take on too much, but now I prioritise with a task planner.'],['Describe a conflict in your team.','In my project, two members disagreed; I set up a meeting and we split tasks by strengths.'],['Do you have questions for us?','Yes, what does the training for freshers look like?']],'HR manager 👩‍💼')),
+D('Mock Interviews','Face a panel interview with confidence.','Sixty-six sickly chicks.','Work on the feedback from your mock interview.',
+ L('Panel etiquette & dress','<ul><li>Formal attire, neat grooming<\/li><li>Firm greeting, sit when invited<\/li><li>Address the questioner, glance at all<\/li><li>Stuck? “Could I take a moment to think?”<\/li><li>Close: “Thank you for the opportunity.”<\/li><\/ul>',['Could I take a moment to think?','Thank you for the opportunity.']),
+ R('Full mock interview','Technical + HR panel.',[['Good morning. Please introduce yourself.','Good morning. I’m Rahul, a final-year IT student with a passion for web development.'],['Explain your final-year project.','We built a crop-price prediction app using machine learning and a simple web interface.'],['Where do you see yourself in five years?','I see myself leading a small development team and mentoring juniors.'],['Thank you, Rahul.','Thank you for your time and the opportunity.']],'Panel 👥')),
+D('Debate','Argue a point clearly with reasons and rebuttals.','Round the rugged rocks.','Prepare for and against points on a new topic.',
+ L('Argument structure','<p>Claim → Evidence (data, example) → Impact. Rebuttal: “The opposition argues X; however, Y.”<\/p>',['The opposition argues that…; however…','The evidence clearly shows…']),
+ O('Evidence quality',['Strong evidence','Weak evidence'],[['A 2024 survey of 5,000 graduates',0],['My friend said so',1],['Government data',0],['I feel like it',1]]),
+ T('Debate speech','“Startups are better than MNCs for freshers.” Choose a side.',90,['Honourable judges…','Firstly…','The evidence shows…','The opposition argues… however…','In conclusion…'])),
+D('Extempore Speech','Speak on an unknown topic with little preparation.','Whistle for the thistle sifter.','Practise 2 extempore topics at home.',
+ L('Extempore frame','<p><b>Context → Point 1 → Point 2 → Example → Conclusion<\/b>. One minute to plan, two to speak.<\/p>',[]),
+ T('Extempore: Gig economy','Two minutes on “The gig economy and young graduates.”',120,['The gig economy is…','First…','Second…','For example…','To conclude…'])),
+D('Body Language & Voice','Use posture, eye contact, pace and tone well.','Moses supposes his toeses are roses.','Read a passage with expression; record and review.',
+ L('Executive presence','<ul><li>Pace: 130–150 wpm<\/li><li>Pitch down at sentence ends = confidence<\/li><li>Pause before key numbers<\/li><li>Posture: upright, open; hands visible<\/li><li>Eye contact: 3–5 seconds per person<\/li><\/ul>',['Our revenue grew by — forty percent.','This is the key point.']),
+ S('Read with control',['Today, I want to share one simple idea.','The result? A forty percent improvement.','Let me be clear about this.']),
+ M('Signal → impression',[['Uptalk on statements','Sounds unsure'],['Steady pause','Sounds confident'],['Looking at the floor','Low confidence'],['Open palms','Trustworthy']])),
+D('Common Errors in Indian English','Avoid frequent mistakes in daily speech.','Freshly fried flying fish.','List 10 errors you used to make and their corrections.',
+ L('Error clinic','<table><tr><th>❌<\/th><th>✅<\/th><\/tr><tr><td>I am having a doubt.<\/td><td>I have a question.<\/td><\/tr><tr><td>Do the needful.<\/td><td>Please take the necessary action.<\/td><\/tr><tr><td>Revert back.<\/td><td>Reply.<\/td><\/tr><tr><td>Myself Rahul.<\/td><td>I’m Rahul.<\/td><\/tr><tr><td>I passed out in 2025.<\/td><td>I graduated in 2025.<\/td><\/tr><tr><td>Discuss about<\/td><td>Discuss<\/td><\/tr><\/table>',['I have a question.','I graduated in 2025.']),
+ Q('Error hunt',[['Correct:',['Myself Rahul.','I’m Rahul.'],1],['Correct:',['Please reply.','Please revert back.'],0],['Correct:',['I graduated in 2025.','I passed out in 2025.'],0],['Correct:',['We discussed about it.','We discussed it.'],1],['Correct:',['He is senior to me.','He is senior than me.'],0]]),
+ S('Say it right',['I have a question about the role.','I graduated in 2025.','We discussed it yesterday.'])),
+D('Revision & Student Showcase','Show overall improvement in speaking.','She sells sea shells.','Prepare for the final assessment.',
+ Q('Course recap',[['STAR =',['Situation, Task, Action, Result','Start, Tell, Act, Repeat'],0],['GD redirect:',['Let’s get back to the topic.','Stop it.'],0],['Formal:',['Please find attached…','PFA'],0],['Present perfect:',['I have led a team.','I have led a team in 2024.'],0]]),
+ T('What I learned','2-minute showcase talk: “How Campus Talk Lab prepared me for placements.”',120,['When I joined…','The most useful skill…','Now I can…','Thank you.'])),
+D('Final Assessment & Valediction','Measure your final level and celebrate completion.','The sixth sick sheik’s sixth sheep’s sick.','Keep practising: one JAM topic a day.',
+ Q('Final written test',[['If I ___ the offer, I would join.',['get','got'],1],['Neither the HR nor the managers ___ available.',['is','are'],1],['She has worked here ___ three years.',['since','for'],1],['Polite:',['I was wondering if you could help.','Help.'],0],['___ European company',['A','An'],0],['Rebuttal:',['However, the data suggests…','You’re wrong.'],0],['Fix: “Do the needful.”',['Please take the necessary action.','Do needful.'],0],['Interview close:',['Thank you for the opportunity.','Bye.'],0]]),
+ S('Final pronunciation',['I’m keen to contribute to a dynamic, innovative team.','Our analysis shows a considerable improvement.']),
+ T('Final speaking test','Answer “Tell me about yourself” for 90 seconds. Compare with Day 1.',90,['I’m…','In the last two months…','My strengths…','My goal…']))
+]};
+
+APP.pro=false;document.getElementById('apn').textContent=APP.title;document.getElementById('aps').textContent=APP.sub;
+</script>
+<script>{
+'use strict';
+const A=window.APP;
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const KEY='omegaLab_'+A.id;
+let P;try{P=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){P={}}
+P=Object.assign({days:{},xp:0,streak:0,last:'',name:'',acc:[],wpm:[],quiz:[],hw:{},sound:true},P);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+const dstr=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+const N=A.days.length;
+const weekOf=n=>Math.min(8,Math.ceil(n*8/N));
+const modOf=n=>A.modules.findIndex(m=>n>=m.d[0]&&n<=m.d[1]);
+const doneCount=()=>Object.values(P.days).filter(d=>d.done).length;
+const nextDay=()=>{for(let i=1;i<=N;i++)if(!(P.days[i]&&P.days[i].done))return i;return N};
+const level=()=>{let L=A.levels[0];A.levels.forEach(l=>{if(P.xp>=l[0])L=l});const i=A.levels.indexOf(L),nx=A.levels[i+1];return{name:L[1],i,next:nx?nx[0]:null,base:L[0]}};
+const avg=a=>a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):0;
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),3400)}
+/* ---------- sound fx ---------- */
+let AC=null;
+function beep(seq,type){if(!P.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime;seq.forEach((n,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=type||'triangle';o.frequency.value=n[0];g.gain.setValueAtTime(.07,t+i*.1);g.gain.exponentialRampToValueAtTime(.001,t+i*.1+n[1]);o.connect(g);g.connect(AC.destination);o.start(t+i*.1);o.stop(t+i*.1+n[1]+.02)})}catch(e){}}
+const FX={ok:()=>beep([[660,.1],[880,.16]]),bad:()=>beep([[220,.16],[160,.22]],'sawtooth'),win:()=>beep([[523,.12],[659,.12],[784,.12],[1047,.3]]),tap:()=>beep([[520,.05]])};
+function confetti(){const e=A.confetti||['🎉','⭐','✨','🎊'];for(let i=0;i<30;i++){const s=document.createElement('span');s.className='conf';s.textContent=e[i%e.length];s.style.left=Math.random()*100+'vw';s.style.animationDelay=Math.random()*.7+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),3400)}}
+/* ---------- voice ---------- */
+const V={d:null,t:null,on:false,buf:'',part:'',done:null,live:null,single:true};
+function browserDict(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;let rec=null,cb={},err='',want=false;
+ return{onPartial:f=>cb.p=f,onFinal:f=>cb.f=f,onState:f=>cb.s=f,
+  start(){return new Promise((res,rej)=>{err='';try{rec=new SR()}catch(x){rej({code:'unavailable'});return}rec.lang='en-IN';rec.interimResults=true;rec.continuous=!V.single;let st=false;want=true;
+   rec.onstart=()=>{st=true;cb.s&&cb.s({state:'listening'});res()};
+   rec.onresult=e=>{let f='',it='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)f+=r[0].transcript;else it+=r[0].transcript}if(it&&cb.p)cb.p({text:it});if(f&&cb.f)cb.f({text:f})};
+   rec.onerror=e=>{err=e.error||'';if(!st)rej({code:/not-allowed|service-not-allowed/.test(err)?'not_granted':'unavailable'})};
+   rec.onend=()=>{cb.s&&cb.s({state:'idle',reason:/not-allowed/.test(err)?'not_granted':'stopped'})};
+   try{rec.start()}catch(x){rej({code:'unavailable'})}})},
+  stop(){try{rec&&rec.stop()}catch(e){}return Promise.resolve()}}}
+function browserTts(){const S=window.speechSynthesis;if(!S||!window.SpeechSynthesisUtterance)return null;let cb={},tok=0;
+ const pick=()=>{const v=(S.getVoices()||[]).filter(v=>/^en/i.test(v.lang));return v.find(x=>/en-IN/i.test(x.lang))||v.find(x=>/en-GB|en-US/i.test(x.lang))||v[0]||null};
+ return{onState:f=>cb.s=f,stop(){tok++;S.cancel();cb.s&&cb.s({state:'idle'});return Promise.resolve()},
+  speak(text,o={}){S.cancel();const my=++tok;return new Promise(res=>{const u=new SpeechSynthesisUtterance(String(text));const v=pick();if(v)u.voice=v;u.lang=v?v.lang:'en-IN';u.rate=o.rate||1;u.pitch=o.pitch||1;
+   u.onstart=()=>cb.s&&cb.s({state:'speaking'});u.onend=u.onerror=()=>{if(my===tok)cb.s&&cb.s({state:'idle'});res()};S.speak(u)})}}}
+function badge(){const b=$('#vb');if(!b)return;b.className='vb '+(V.d?'ok':'off');b.textContent=V.d?(A.pro?'MIC READY':'🎤 Mic ready'):(A.pro?'TYPE / SELF-CHECK MODE':'⌨️ Self-check mode');b.title=V.d?'Speech recognition is on':'Microphone is not available in this browser. Use Chrome or the Claude desktop app for voice scoring.'}
+function wire(){
+ if(V.d){V.d.onPartial(e=>{V.part=e.text||'';V.live&&V.live((V.buf+' '+V.part).trim())});
+  V.d.onFinal(e=>{V.buf=(V.buf+' '+(e.text||'')).trim();V.part='';V.live&&V.live(V.buf);if(V.single)V.d.stop().catch(()=>{})});
+  V.d.onState(e=>{V.on=e.state!=='idle';$$('.mic').forEach(m=>m.classList.toggle('rec',V.on));
+   if(e.state==='idle'){const t=(V.buf+' '+V.part).trim();V.buf='';V.part='';const f=V.done;V.done=null;
+    if(e.reason==='not_granted'){toast('Microphone blocked. You can still use the self-check buttons.');}
+    f&&f(t)}})}
+ if(V.t)V.t.onState(e=>{$$('.spk').forEach(b=>b.classList.toggle('speaking',e.state==='speaking'))});
+ badge()}
+async function initVoice(){let d=null,t=null;try{if(window.claude&&window.claude.use){[d,t]=await Promise.all([window.claude.use('dictation').catch(()=>null),window.claude.use('tts').catch(()=>null)])}}catch(e){}
+ V.d=d||browserDict();V.t=t||browserTts();wire()}
+function speak(text,o={}){if(!V.t||!P.sound)return Promise.resolve();const op={voice:o.voice||A.voice||undefined,rate:o.rate||1,language:'en'};return Promise.resolve(V.t.speak(String(text).replace(/_+/g,'blank'),op)).catch(e=>{if(e&&e.code==='busy')toast('Stop the mic first, then tap listen.')})}
+function stopSpeak(){try{V.t&&V.t.stop().catch(()=>{})}catch(e){}}
+function listen(onDone,onLive,single=true){
+ if(!V.d){toast('Voice scoring needs Chrome or the Claude desktop app. Use the self-check button.');return false}
+ if(V.on){V.d.stop().catch(()=>{});return true}
+ stopSpeak();V.buf='';V.part='';V.done=onDone;V.live=onLive;V.single=single;
+ V.d.start().catch(err=>{const c=err&&err.code;V.done=null;if(c==='not_granted')toast('Microphone permission declined. Use the self-check buttons.');else if(c==='dismissed')toast('Tap the mic again and choose Allow.');else toast('Could not start the microphone.')});
+ return true}
+/* ---------- text compare ---------- */
+const words=s=>String(s).toLowerCase().replace(/[’']/g,"'").replace(/[^a-z0-9' ]+/g,' ').trim().split(/\s+/).filter(Boolean);
+function compare(target,said){const a=words(target),b=words(said),m=a.map(()=>Array(b.length+1).fill(0));
+ const L=[];for(let i=0;i<=a.length;i++){L[i]=[];for(let j=0;j<=b.length;j++)L[i][j]=0}
+ for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)L[i][j]=a[i-1]===b[j-1]?L[i-1][j-1]+1:Math.max(L[i-1][j],L[i][j-1]);
+ const hit=Array(a.length).fill(false);let i=a.length,j=b.length;while(i>0&&j>0){if(a[i-1]===b[j-1]){hit[i-1]=true;i--;j--}else if(L[i-1][j]>=L[i][j-1])i--;else j--}
+ const tw=String(target).split(/\s+/);let k=0;const html=tw.map(w=>{const ok=words(w).length?hit[k++]:true;return '<span class="'+(ok?'wok':'wno')+'">'+esc(w)+'</span>'}).join(' ');
+ return{pct:a.length?Math.round(L[a.length][b.length]/Math.max(a.length,b.length*0.85)*100):0,html}}
+const FILL=/\b(um+|uh+|er+|erm|hmm+|like|basically|actually|you know)\b/g;
+/* ---------- nav / views ---------- */
+let VIEW='home',RUN=null;
+function go(v,arg){stopSpeak();if(V.on&&V.d)V.d.stop().catch(()=>{});VIEW=v;$$('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v||(v==='day'&&b.dataset.v==='journey')));
+ const m=$('#main');m.innerHTML='';window.scrollTo(0,0);
+ if(v==='home')home(m);else if(v==='journey')journey(m);else if(v==='gym')gym(m);else if(v==='stats')stats(m);else if(v==='day')startDay(arg);else if(v==='cert')cert(m);
+ hud()}
+function hud(){const L=level();$('#hxp').textContent=P.xp;$('#hst').textContent=P.streak;$('#hlv').textContent=L.name}
+function ring(p,size,label){const r=size/2-8,c=2*Math.PI*r;return '<svg class="ring" viewBox="0 0 '+size+' '+size+'" width="'+size+'" height="'+size+'" aria-hidden="true"><circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" class="rb"/><circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" class="rf" stroke-dasharray="'+c+'" stroke-dashoffset="'+c*(1-p)+'" transform="rotate(-90 '+size/2+' '+size/2+')"/><text x="50%" y="48%" text-anchor="middle" dominant-baseline="central" class="rt">'+label+'</text><text x="50%" y="66%" text-anchor="middle" class="rs">'+(A.pro?'SESSIONS':'lab days')+'</text></svg>'}
+const stars=n=>'<span class="stars">'+'★'.repeat(n)+'<i>'+'★'.repeat(3-n)+'</i></span>';
+function dayTile(n){const d=A.days[n-1],p=P.days[n]||{},cur=n===nextDay()&&!p.done;return '<button class="tile'+(p.done?' done':'')+(cur?' cur':'')+'" data-day="'+n+'" title="Day '+n+': '+esc(d.t)+'"><b>'+n+'</b><small>'+esc(d.t)+'</small>'+(p.done?stars(p.stars):(cur?'<em>'+(A.pro?'NEXT':'Next ▶')+'</em>':'<em>&nbsp;</em>'))+'</button>'}
+function home(m){const n=nextDay(),d=A.days[n-1],dc=doneCount(),L=level(),mi=modOf(n),mod=A.modules[mi];
+ const lp=L.next?Math.round((P.xp-L.base)/(L.next-L.base)*100):100;
+ m.innerHTML='<section class="hero"><div class="hcopy">'+(A.mascot?'<div class="masc" aria-hidden="true">'+A.mascot+'</div>':'')+
+ '<p class="kick">'+esc(A.greet(P.name))+'</p><h1>'+esc(A.title)+'</h1><p class="lead">'+esc(A.tagline)+'</p>'+
+ (P.name?'':'<form class="namef" id="namef"><label for="nm">'+esc(A.nameAsk)+'</label><div><input id="nm" maxlength="40" autocomplete="off" placeholder="'+esc(A.namePh||'Your name')+'"><button class="btn sm">Save</button></div></form>')+
+ '<div class="cont"><span class="pill">'+(A.pro?'WEEK '+weekOf(n)+' / 8 · MODULE '+(mi+1):'Week '+weekOf(n)+' of 8 · '+esc(mod.n))+'</span><h2>Day '+n+' · '+esc(d.t)+'</h2><p>'+esc(d.o)+'</p><button class="btn big" data-day="'+n+'">'+(dc?(A.pro?'Resume session':'Continue ▶'):(A.pro?'Start Day 1':'Start Day 1 ▶'))+'</button></div></div>'+
+ '<div class="hside">'+ring(dc/N,170,dc+'/'+N)+'<div class="lvbox"><span>'+(A.pro?'Rank':'Level')+'</span><b>'+esc(L.name)+'</b><div class="bar"><i style="width:'+lp+'%"></i></div><small>'+(L.next?(L.next-P.xp)+' XP to next':'Top level reached')+'</small></div></div></section>'+
+ '<section class="sec"><div class="sh"><h2>'+(A.pro?'Today’s session format':'How each lab day works')+'</h2></div><div class="flow">'+A.flow.map((f,i)=>'<div><span>'+f[0]+'</span><b>'+esc(f[1])+'</b><small>'+esc(f[2])+'</small></div>').join('')+'</div></section>'+
+ '<section class="sec"><div class="sh"><h2>'+(A.pro?'Programme modules':'Your 2-month journey')+'</h2><button class="lnk" data-v="journey">See all 45 days →</button></div><div class="mods">'+A.modules.map((md,i)=>{let c=0;for(let k=md.d[0];k<=md.d[1];k++)if(P.days[k]&&P.days[k].done)c++;const t=md.d[1]-md.d[0]+1;return '<button class="mod'+(i===mi?' on':'')+'" data-day="'+(()=>{for(let k=md.d[0];k<=md.d[1];k++)if(!(P.days[k]&&P.days[k].done))return k;return md.d[0]})()+'"><span class="me">'+md.e+'</span><b>'+esc(md.n)+'</b><small>Days '+md.d[0]+'–'+md.d[1]+' · '+c+'/'+t+' done</small><div class="bar"><i style="width:'+Math.round(c/t*100)+'%"></i></div>'+(c===t?'<span class="bdg">'+(A.pro?'CERTIFIED':'🏅 Badge')+'</span>':'')+'</button>'}).join('')+'</div></section>'+
+ '<section class="sec"><div class="sh"><h2>'+(A.pro?'Quick drills':'Practice gym')+'</h2><button class="lnk" data-v="gym">Open gym →</button></div><div class="gymrow">'+GYM.map((g,i)=>'<button class="gcard" data-gym="'+i+'"><span>'+g[0]+'</span><b>'+esc(g[1])+'</b><small>'+esc(g[2])+'</small></button>').join('')+'</div></section>';
+ const f=$('#namef');if(f)f.onsubmit=e=>{e.preventDefault();const v=$('#nm').value.trim();if(v){P.name=v;save();go('home')}}}
+function journey(m){m.innerHTML='<section class="sec"><div class="sh"><h1 class="pt">'+(A.pro?'Curriculum':'45-day journey')+'</h1><p class="mut">'+(A.pro?'8 weeks · 6 modules · 45 lab sessions of 60 minutes':'8 weeks · 6 modules · 45 lab days · basic to advanced')+'</p></div>'+
+ A.modules.map((md,i)=>'<div class="jm"><div class="jh"><span class="me">'+md.e+'</span><div><b>'+(A.pro?'Module '+(i+1)+' · ':'')+esc(md.n)+'</b><small>'+esc(md.f)+'</small></div></div><div class="tiles">'+Array.from({length:md.d[1]-md.d[0]+1},(_,k)=>dayTile(md.d[0]+k)).join('')+'</div></div>').join('')+
+ (doneCount()===N?'<p><button class="btn" data-v="cert">'+(A.pro?'View certificate':'🎓 See my certificate')+'</button></p>':'')+'</section>'}
+/* gym */
+const allSteps=t=>A.days.flatMap((d,i)=>d.s.filter(s=>s[0]===t).map(s=>({s,day:i+1})));
+const GYM=A.gym||[['👅','Tongue twister sprint','5 random twisters, speak fast and clear'],['⏱️','Speak timer','Random topic, talk for 60 seconds'],['👂','Sound pairs','Hear a word, pick the right one'],['🧠','Mixed quiz','10 quick questions from all days']];
+function gymSteps(i){
+ if(i===0)return [['say','Tongue twister sprint',shuf(A.days.map(d=>d.w)).slice(0,5)]];
+ if(i===1){const t=shuf(allSteps('talk'))[0];return t?[t.s]:[['talk','Speak timer','Talk about your day.',60,[]]]}
+ if(i===2){const p=shuf(allSteps('pairs').flatMap(x=>x.s[2])).slice(0,8);return [['pairs','Sound pairs',p.length?p:[['ship','sheep'],['full','fool']]]]}
+ const q=shuf(allSteps('mcq').flatMap(x=>x.s[2])).slice(0,10);return [['mcq','Mixed quiz',q]]}
+function gym(m){m.innerHTML='<section class="sec"><div class="sh"><h1 class="pt">'+(A.pro?'Drill centre':'Practice gym')+'</h1><p class="mut">Free practice. Every drill earns XP.</p></div><div class="gymrow big">'+GYM.map((g,i)=>'<button class="gcard" data-gym="'+i+'"><span>'+g[0]+'</span><b>'+esc(g[1])+'</b><small>'+esc(g[2])+'</small></button>').join('')+'</div></section>'}
+function stats(m){const dc=doneCount(),tot=Object.values(P.days).reduce((s,d)=>s+(d.stars||0),0);
+ const tiles=[['Lab days done',dc+' / '+N],['Stars earned',tot+' / '+N*3],['Pronunciation accuracy',P.acc.length?avg(P.acc)+'%':'—'],['Speaking speed',P.wpm.length?avg(P.wpm)+' wpm':'—'],['Quiz accuracy',P.quiz.length?avg(P.quiz)+'%':'—'],['Day streak',P.streak+(P.streak===1?' day':' days')]];
+ const last=P.acc.slice(-20);
+ m.innerHTML='<section class="sec"><div class="sh"><h1 class="pt">'+(A.pro?'Performance analytics':'My progress')+'</h1><p class="mut">Saved on this device only.</p></div><div class="kpis">'+tiles.map(t=>'<div><small>'+t[0]+'</small><b>'+t[1]+'</b></div>').join('')+'</div>'+
+ '<div class="card"><h3>'+(A.pro?'Pronunciation accuracy · last 20 attempts':'My last 20 speaking tries')+'</h3>'+(last.length?'<div class="spark">'+last.map(v=>'<i style="height:'+Math.max(4,v)+'%" title="'+v+'%"></i>').join('')+'</div>':'<p class="mut">Speak in any lab to see your chart.</p>')+'</div>'+
+ '<div class="card"><h3>'+(A.pro?'Module completion':'Badges')+'</h3><div class="bdgs">'+A.modules.map(md=>{let c=0;for(let k=md.d[0];k<=md.d[1];k++)if(P.days[k]&&P.days[k].done)c++;const t=md.d[1]-md.d[0]+1;return '<div class="'+(c===t?'got':'')+'"><span>'+md.e+'</span><b>'+esc(md.n)+'</b><small>'+c+'/'+t+'</small></div>'}).join('')+'</div></div>'+
+ '<div class="card"><h3>Trainer / parent tools</h3><p class="mut">Reset clears all progress on this device.</p><button class="btn ghost" id="rst">Reset progress</button> <button class="btn ghost" id="ren">Change name</button></div></section>';
+ $('#rst').onclick=e=>{const b=e.target;if(b.dataset.c){localStorage.removeItem(KEY);location.reload()}else{b.dataset.c=1;b.textContent='Tap again to confirm reset'}};
+ $('#ren').onclick=()=>{P.name='';save();go('home')}}
+function cert(m){const nm=P.name||'Learner';m.innerHTML='<section class="sec"><div class="cert"><div class="ck">OMEGA TECH</div><p>Certificate of Completion</p><h1>'+esc(nm)+'</h1><p>has completed the <b>'+esc(A.title)+'</b> 45-day Spoken English Lab<br>'+esc(A.sub)+'</p><div class="cs">'+stars(3)+'</div><p class="mut">Knowledge · Skills · Excellence</p></div><p class="mut" style="text-align:center">Take a screenshot to save this certificate.</p></section>'}
+/* ---------- day player ---------- */
+function startDay(n,custom){const d=custom?null:A.days[n-1];
+ const steps=custom||[['say',A.pro?'Warm-up · articulation':'Warm-up: tongue twister',[d.w]],...d.s];
+ RUN={n,d,steps,i:0,scores:[],gym:!!custom};renderStep()}
+function renderStep(){const R=RUN,m=$('#main'),s=R.steps[R.i],tot=R.steps.length;
+ m.innerHTML='<section class="player"><div class="ptop"><button class="lnk" id="quit">← '+(R.gym?'Gym':'Back')+'</button><div class="pt2">'+(R.gym?'<b>Practice gym</b>':'<small>Day '+R.n+' · Week '+weekOf(R.n)+'</small><b>'+esc(R.d.t)+'</b>')+'</div><span class="pc">'+(R.i+1)+'/'+(tot+(R.gym?0:1))+'</span></div>'+
+ '<div class="steps">'+R.steps.map((x,i)=>'<i class="'+(i<R.i?'d':i===R.i?'c':'')+' k-'+x[0]+'" title="'+esc(x[1])+'"></i>').join('')+(R.gym?'':'<i class="k-end"></i>')+'</div>'+
+ (R.i===0&&!R.gym?'<p class="obj"><b>'+(A.pro?'Outcome':'Today you will')+':</b> '+esc(R.d.o)+'</p>':'')+
+ '<div class="stage card" id="stage"><span class="kind">'+KIND[s[0]]+'</span><h2>'+esc(s[1])+'</h2><div id="act"></div></div><div class="pnav"><button class="btn ghost" id="skip">Skip</button><button class="btn" id="nxt" disabled>Next →</button></div></section>';
+ $('#quit').onclick=()=>go(R.gym?'gym':'journey');
+ const fin=sc=>{if(sc!=null)R.scores[R.i]=sc;const b=$('#nxt');b.disabled=false;b.focus({preventScroll:true});if(sc!=null){P.xp+=Math.round(sc/10);save();hud()}};
+ $('#nxt').onclick=()=>{R.i++;R.i<R.steps.length?renderStep():wrap()};
+ $('#skip').onclick=()=>{R.i++;R.i<R.steps.length?renderStep():wrap()};
+ ACT[s[0]](s,$('#act'),fin)}
+const KIND=A.kinds||{learn:'📘 Learn',say:'🎤 Speak lab',mcq:'✅ Quick check',build:'🧩 Sentence builder',match:'🔗 Match it',sort:'🗂️ Sort it',pairs:'👂 Listening lab',role:'🎭 Role-play lab',talk:'⏱️ Speaking challenge'};
+function wrap(){const R=RUN,m=$('#main'),sc=R.scores.filter(x=>x!=null),a=avg(sc),st=a>=85?3:a>=60?2:1;
+ if(R.gym){m.innerHTML='<section class="player"><div class="card done"><h2>'+(A.pro?'Drill complete':'Great practice!')+'</h2><p class="big2">'+a+'%</p><div class="row"><button class="btn" data-v="gym">More drills</button><button class="btn ghost" data-v="home">Home</button></div></div></section>';FX.win();return}
+ const n=R.n,old=P.days[n]||{},first=!old.done;
+ P.days[n]={done:true,stars:Math.max(st,old.stars||0),score:Math.max(a,old.score||0)};
+ if(first){const t=new Date(),y=new Date();y.setDate(y.getDate()-1);P.streak=P.last===dstr(t)?P.streak:(P.last===dstr(y)?P.streak+1:1);P.last=dstr(t);P.xp+=50}
+ save();hud();FX.win();confetti();
+ const md=A.modules[modOf(n)];let mc=0;for(let k=md.d[0];k<=md.d[1];k++)if(P.days[k]&&P.days[k].done)mc++;const modDone=mc===md.d[1]-md.d[0]+1;
+ m.innerHTML='<section class="player"><div class="card done">'+(A.mascot?'<div class="masc sm">'+A.mascot+'</div>':'')+'<h2>'+esc(A.cheer[st-1])+'</h2>'+stars(st)+'<p class="big2">'+a+'%</p><p class="mut">Day '+n+' complete'+(first?' · +50 bonus XP':'')+'</p>'+
+ (modDone?'<p class="mb">'+md.e+' '+(A.pro?'Module complete: ':'New badge: ')+esc(md.n)+'</p>':'')+
+ '<div class="hw"><h3>'+(A.pro?'Practice assignment':'📝 Practice task for home')+'</h3><p>'+esc(R.d.hw)+'</p><label><input type="checkbox" id="hwc"'+(P.hw[n]?' checked':'')+'> '+(A.pro?'Mark as completed':'I did my practice task')+'</label></div>'+
+ '<div class="row">'+(n<N?'<button class="btn" data-day="'+(n+1)+'">Day '+(n+1)+' →</button>':'<button class="btn" data-v="cert">'+(A.pro?'Certificate':'🎓 Certificate')+'</button>')+'<button class="btn ghost" data-day="'+n+'">Replay</button><button class="btn ghost" data-v="home">Home</button></div></div></section>';
+ $('#hwc').onchange=e=>{P.hw[n]=e.target.checked;if(e.target.checked)P.xp+=10;save();hud()}}
+/* ---------- activities ---------- */
+const spkBtn=(t,lab)=>'<button class="spk" data-say="'+esc(t)+'" aria-label="Listen: '+esc(t)+'">'+(lab||'🔊')+'</button>';
+const micBtn=lab=>'<button class="mic"><span class="mi">🎤</span><span class="ml">'+(lab||'Tap & speak')+'</span></button>';
+const ACT={};
+ACT.learn=(s,el,fin)=>{el.innerHTML='<div class="lbody">'+s[2]+'</div>'+(s[3]&&s[3].length?'<div class="ex"><small>'+(A.pro?'EXAMPLES — TAP TO HEAR':'Tap to listen 👇')+'</small>'+s[3].map(x=>'<button class="exb spk" data-say="'+esc(x)+'"><span>🔊</span>'+esc(x)+'</button>').join('')+'</div>':'');fin(null)};
+ACT.say=(s,el,fin)=>{const items=s[2];let k=0;const best=[];
+ const draw=()=>{const t=items[k];el.innerHTML='<p class="cnt">'+(k+1)+' / '+items.length+'</p><p class="target" id="tg">'+esc(t)+'</p><div class="row c">'+spkBtn(t,'🔊 Listen')+'<button class="spk slow" data-say="'+esc(t)+'" data-rate=".75">🐢 Slow</button>'+micBtn()+'</div><p class="heard" id="hd" aria-live="polite"></p><div class="row c" id="sc"></div>';
+  $('.mic',el).onclick=()=>listen(txt=>res(txt),live=>{$('#hd').textContent='🎧 '+live});
+  if(!V.d)selfBtns()};
+ const selfBtns=()=>{$('#sc').innerHTML='<button class="btn ghost" id="selfok">'+(A.pro?'Said it clearly ✓':'I said it! ✓')+'</button>';$('#selfok').onclick=()=>{best[k]=75;nx()}};
+ const res=txt=>{if(!txt){$('#hd').textContent='I heard nothing. Tap the mic and try again.';return}const c=compare(items[k],txt);best[k]=Math.max(best[k]||0,c.pct);P.acc.push(c.pct);P.acc=P.acc.slice(-60);save();
+  $('#tg').innerHTML=c.html;$('#hd').innerHTML='You said: “'+esc(txt)+'” · <b class="'+(c.pct>=70?'g':'r')+'">'+c.pct+'%</b>';
+  c.pct>=70?FX.ok():FX.bad();
+  $('#sc').innerHTML=(c.pct>=70?'<span class="fb g">'+esc(A.praise[Math.floor(Math.random()*A.praise.length)])+'</span>':'<span class="fb r">Red words need practice. Try again!</span>')+'<button class="btn" id="sn">'+(k<items.length-1?'Next sentence →':'Done ✓')+'</button>';$('#sn').onclick=nx};
+ const nx=()=>{k++;if(k<items.length)draw();else{el.innerHTML='<p class="fb g big2">'+avg(best.map(x=>x||0))+'%</p><p class="mut c">Speaking score for this lab</p>';fin(avg(best.map(x=>x||0)))}};
+ draw()};
+ACT.mcq=(s,el,fin)=>{const qs=s[2];let k=0,ok=0;
+ const draw=()=>{const q=qs[k],ops=q[1].map((o,i)=>[o,i]),sh=q[1].length>1&&!/both|all|none/i.test(q[1].join(' '))?shuf(ops):ops;
+  el.innerHTML='<p class="cnt">'+(k+1)+' / '+qs.length+'</p><p class="q">'+esc(q[0]).replace(/_{2,}/g,'<span class="blank">____</span>')+' '+spkBtn(q[0].replace(/_{2,}/g,'blank'))+'</p><div class="ops">'+sh.map(o=>'<button class="op" data-i="'+o[1]+'">'+esc(o[0])+'</button>').join('')+'</div><p class="why" id="why"></p>';
+  $$('.op',el).forEach(b=>b.onclick=()=>{const i=+b.dataset.i,right=i===q[2];$$('.op',el).forEach(x=>{x.disabled=true;if(+x.dataset.i===q[2])x.classList.add('g')});if(!right)b.classList.add('r');right?(ok++,FX.ok()):FX.bad();
+   const full=q[0].replace(/_{2,}/g,q[1][q[2]]);$('#why').innerHTML=(right?'✅ ':'❌ ')+esc(q[3]||(q[0].includes('__')?full:'Answer: '+q[1][q[2]]))+' <button class="btn sm" id="qn">'+(k<qs.length-1?'Next →':'Finish ✓')+'</button>';
+   if(q[0].includes('__'))speak(full);$('#qn').onclick=()=>{k++;k<qs.length?draw():end()}})};
+ const end=()=>{const p=Math.round(ok/qs.length*100);P.quiz.push(p);P.quiz=P.quiz.slice(-60);save();el.innerHTML='<p class="fb g big2">'+ok+' / '+qs.length+'</p><p class="mut c">'+(p>=80?'Excellent!':'Review the red ones and try again later.')+'</p>';fin(p)};draw()};
+ACT.build=(s,el,fin)=>{const items=s[2];let k=0,score=0;
+ const draw=()=>{const t=items[k],tw=t.split(/\s+/);let pool=shuf(tw.map((w,i)=>({w,i})));if(pool.map(x=>x.w).join(' ')===t&&tw.length>1)pool=pool.reverse();let ans=[],tries=0;
+  const paint=()=>{el.innerHTML='<p class="cnt">'+(k+1)+' / '+items.length+'</p><p class="mut">Tap the words in the right order.</p><div class="ansl">'+(ans.length?ans.map((x,i)=>'<button class="wt a" data-a="'+i+'">'+esc(x.w)+'</button>').join(''):'<span class="ph">Your sentence appears here…</span>')+'</div><div class="pool">'+pool.map((x,i)=>'<button class="wt" data-p="'+i+'">'+esc(x.w)+'</button>').join('')+'</div><div class="row c" id="bc"><button class="btn ghost" id="clr">Clear</button><button class="btn" id="chk"'+(pool.length?' disabled':'')+'>Check</button></div><p class="why" id="why"></p>';
+   $$('[data-p]',el).forEach(b=>b.onclick=()=>{FX.tap();ans.push(pool.splice(+b.dataset.p,1)[0]);paint()});
+   $$('[data-a]',el).forEach(b=>b.onclick=()=>{pool.push(ans.splice(+b.dataset.a,1)[0]);paint()});
+   $('#clr').onclick=()=>{pool=pool.concat(ans);ans=[];paint()};
+   $('#chk').onclick=()=>{const got=ans.map(x=>x.w).join(' ');tries++;
+    if(got===t){FX.ok();score+=tries===1?100:60;speak(t);$('#bc').innerHTML='<span class="fb g">✅ '+esc(t)+'</span><button class="btn" id="bn">Next →</button>';$('#bn').onclick=nx}
+    else if(tries<2){FX.bad();$('#why').textContent='Not quite. Tap a word in your sentence to move it back, then try again.'}
+    else{FX.bad();speak(t);$('#bc').innerHTML='<span class="fb r">Correct order: '+esc(t)+'</span><button class="btn" id="bn">Next →</button>';$('#bn').onclick=nx}}};paint()};
+ const nx=()=>{k++;k<items.length?draw():(el.innerHTML='<p class="fb g big2">'+Math.round(score/items.length)+'%</p>',fin(Math.round(score/items.length)))};draw()};
+ACT.match=(s,el,fin)=>{const pr=s[2],L=shuf(pr.map((p,i)=>[p[0],i])),R=shuf(pr.map((p,i)=>[p[1],i]));let sel=null,done=0,miss=0;
+ el.innerHTML='<p class="mut">Tap one on the left, then its partner on the right.</p><div class="mt"><div>'+L.map(x=>'<button class="mb2" data-l="'+x[1]+'">'+esc(x[0])+'</button>').join('')+'</div><div>'+R.map(x=>'<button class="mb2" data-r="'+x[1]+'">'+esc(x[0])+'</button>').join('')+'</div></div><p class="why" id="why"></p>';
+ $$('[data-l]',el).forEach(b=>b.onclick=()=>{$$('[data-l]',el).forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=b;speak(b.textContent)});
+ $$('[data-r]',el).forEach(b=>b.onclick=()=>{if(!sel){$('#why').textContent='Pick from the left column first.';return}
+  if(sel.dataset.l===b.dataset.r){FX.ok();sel.classList.add('g');b.classList.add('g');sel.disabled=b.disabled=true;sel.classList.remove('sel');sel=null;done++;
+   if(done===pr.length){const p=Math.max(30,100-miss*12);$('#why').innerHTML='<span class="fb g">All matched! '+p+'%</span>';fin(p)}}
+  else{FX.bad();miss++;b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),450)}})};
+ACT.sort=(s,el,fin)=>{const bins=s[2],it=shuf(s[3]);let k=0,ok=0;
+ const draw=()=>{const x=it[k];el.innerHTML='<p class="cnt">'+(k+1)+' / '+it.length+'</p><p class="target sm">'+esc(x[0])+' '+spkBtn(x[0])+'</p><div class="bins">'+bins.map((b,i)=>'<button class="bin" data-b="'+i+'">'+esc(b)+'</button>').join('')+'</div><p class="why" id="why"></p>';
+  $$('.bin',el).forEach(b=>b.onclick=()=>{const r=+b.dataset.b===x[1];r?(ok++,FX.ok()):FX.bad();$$('.bin',el).forEach(q=>{q.disabled=true;if(+q.dataset.b===x[1])q.classList.add('g')});if(!r)b.classList.add('r');
+   $('#why').innerHTML=(r?'✅ ':'❌ ')+esc(x[2]||bins[x[1]])+' <button class="btn sm" id="sn2">Next →</button>';$('#sn2').onclick=()=>{k++;k<it.length?draw():(el.innerHTML='<p class="fb g big2">'+ok+' / '+it.length+'</p>',fin(Math.round(ok/it.length*100)))}})};draw()};
+ACT.pairs=(s,el,fin)=>{const ps=s[2];let k=0,ok=0;
+ const draw=()=>{const p=ps[k],w=p[Math.random()<.5?0:1];el.innerHTML='<p class="cnt">'+(k+1)+' / '+ps.length+'</p><p class="mut">Listen. Which word did you hear?</p><div class="row c"><button class="spk big" data-say="'+esc(w)+'" data-rate=".85">🔊 Play word</button></div><div class="bins">'+shuf(p).map(x=>'<button class="bin" data-w="'+esc(x)+'">'+esc(x)+'</button>').join('')+'</div><p class="why" id="why"></p>';
+  setTimeout(()=>speak(w,{rate:.85}),250);
+  $$('.bin',el).forEach(b=>b.onclick=()=>{const r=b.dataset.w===w;r?(ok++,FX.ok()):FX.bad();$$('.bin',el).forEach(q=>{q.disabled=true;if(q.dataset.w===w)q.classList.add('g')});if(!r)b.classList.add('r');
+   $('#why').innerHTML='Now say both: '+p.map(x=>'<button class="exb spk" data-say="'+esc(x)+'">🔊 '+esc(x)+'</button>').join(' ')+' <button class="btn sm" id="pn">Next →</button>';$('#pn').onclick=()=>{k++;k<ps.length?draw():(el.innerHTML='<p class="fb g big2">'+ok+' / '+ps.length+'</p>',fin(Math.round(ok/ps.length*100)))}})};draw()};
+ACT.role=(s,el,fin)=>{const scene=s[2],turns=s[3];let k=0,hide=false;const sc=[];
+ el.innerHTML='<p class="scene">'+esc(scene)+'</p><div class="chat" id="chat"></div><div id="me"></div>';
+ const chat=$('#chat',el);
+ const add=(who,t,cls)=>{const d=document.createElement('div');d.className='bub '+cls;d.innerHTML='<small>'+esc(who)+'</small>'+esc(t);chat.appendChild(d);d.scrollIntoView({block:'nearest',behavior:'smooth'})};
+ const turn=()=>{const t=turns[k];if(t[0]){add(s[4]||'Partner',t[0],'them');speak(t[0],{voice:A.voice2||'airy'})}
+  if(!t[1]){k++;return k<turns.length?turn():end()}
+  $('#me').innerHTML='<div class="mine"><small>'+(A.pro?'YOUR LINE':'Your turn — say:')+'</small><p class="target sm '+(hide?'hid':'')+'" id="ml">'+esc(t[1])+'</p><div class="row c">'+spkBtn(t[1],'🔊 Hear it')+micBtn('Speak my line')+'<button class="btn ghost sm" id="hh">'+(hide?'Show line':'Hide line (challenge)')+'</button></div><p class="heard" id="hd"></p><div class="row c" id="rc">'+(V.d?'':'<button class="btn" id="said">I said it ✓</button>')+'</div></div>';
+  $('#hh').onclick=()=>{hide=!hide;$('#ml').classList.toggle('hid',hide);$('#hh').textContent=hide?'Show line':'Hide line (challenge)'};
+  $('.mic',$('#me')).onclick=()=>listen(txt=>{if(!txt){$('#hd').textContent='I heard nothing. Try again.';return}const c=compare(t[1],txt);const p=Math.min(100,c.pct+(hide?15:0));P.acc.push(c.pct);save();
+   $('#hd').innerHTML='You: “'+esc(txt)+'” · <b class="'+(p>=50?'g':'r')+'">'+p+'%</b>';
+   if(p>=45){FX.ok();sc.push(p);next(txt)}else{FX.bad();$('#rc').innerHTML='<span class="fb r">Try once more, or</span><button class="btn ghost sm" id="mv">move on</button>';$('#mv').onclick=()=>{sc.push(p);next(txt)}}},l=>{$('#hd').textContent='🎧 '+l});
+  const sb=$('#said');if(sb)sb.onclick=()=>{sc.push(75);next(t[1])}};
+ const next=said=>{add(A.pro?'You':'Me',said,'me');$('#me').innerHTML='';k++;k<turns.length?setTimeout(turn,500):end()};
+ const end=()=>{const p=avg(sc);$('#me').innerHTML='<p class="fb g big2">'+p+'%</p><p class="mut c">Role-play complete. Swap roles with a partner and do it again!</p>';fin(p)};
+ turn()};
+ACT.talk=(s,el,fin)=>{const secs=s[3]||60,hints=s[4]||[];let t0=0,iv=null,txt='',running=false;
+ el.innerHTML='<p class="target sm">'+esc(s[2])+'</p>'+(hints.length?'<div class="chips">'+hints.map(h=>'<span>'+esc(h)+'</span>').join('')+'</div>':'')+'<div class="timer"><b id="tm">'+secs+'</b><small>seconds</small></div><div class="row c"><button class="btn big" id="go">'+(V.d?'🎤 Start speaking':'▶ Start timer')+'</button></div><p class="live" id="lv" aria-live="polite"></p><div id="tr"></div>';
+ const stopAll=()=>{clearInterval(iv);running=false;if(V.on&&V.d)V.d.stop().catch(()=>{})};
+ const report=said=>{const w=words(said),f=(said.toLowerCase().match(FILL)||[]).length,used=Math.max(5,(Date.now()-t0)/1000),wpm=Math.round(w.length/(used/60));
+  const tgt=(A.wpm||80)*secs/60,p=Math.max(10,Math.min(100,Math.round(w.length/tgt*100)-f*3));P.wpm.push(wpm);P.wpm=P.wpm.slice(-60);save();
+  $('#tr').innerHTML='<div class="kpis sm"><div><small>Words</small><b>'+w.length+'</b></div><div><small>Speed</small><b>'+wpm+' wpm</b></div><div><small>Fillers</small><b>'+f+'</b></div><div><small>Score</small><b>'+p+'%</b></div></div><p class="mut">'+(f>2?'Tip: replace “um / like” with a short pause.':w.length<tgt*.6?'Tip: add reasons and examples to speak longer.':'Fluent! Keep it up.')+'</p>';FX.win();fin(p)};
+ const self=()=>{$('#tr').innerHTML='<p class="mut c">How did it go?</p><div class="row c">'+[['😐 Stopped a lot',50],['🙂 A few pauses',75],['🤩 Spoke all the time',100]].map(x=>'<button class="btn ghost" data-sr="'+x[1]+'">'+x[0]+'</button>').join('')+'</div>';$$('[data-sr]',el).forEach(b=>b.onclick=()=>{$('#tr').innerHTML='<p class="fb g c">Saved ✓</p>';fin(+b.dataset.sr)})};
+ $('#go').onclick=()=>{if(running){stopAll();return}
+  running=true;txt='';t0=Date.now();$('#go').textContent='■ Stop';
+  if(V.d){const ok=listen(said=>{if(!running&&!said&&!txt){report('');return}txt=said||txt;stopAll();$('#go').remove();report(txt)},l=>{txt=l;$('#lv').textContent=l},false);if(!ok){running=false;return}}
+  iv=setInterval(()=>{if(!document.body.contains(el)){clearInterval(iv);if(V.on&&V.d)V.d.stop().catch(()=>{});return}const left=secs-Math.floor((Date.now()-t0)/1000);$('#tm').textContent=Math.max(0,left);if(left<=0){clearInterval(iv);if(V.d){if(V.on)V.d.stop().catch(()=>{})}else{running=false;$('#go').remove();self()}}},250)};
+};
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.say!=null){speak(b.dataset.say,{rate:+(b.dataset.rate||1)});return}
+ if(b.dataset.day){go('day',+b.dataset.day);return}
+ if(b.dataset.v){go(b.dataset.v);return}
+ if(b.dataset.gym!=null){startDay(0,gymSteps(+b.dataset.gym));$$('.nav button').forEach(x=>x.classList.toggle('on',x.dataset.v==='gym'));return}
+ if(b.id==='snd'){P.sound=!P.sound;save();b.textContent=P.sound?(A.pro?'SOUND ON':'🔊'):(A.pro?'SOUND OFF':'🔇');b.setAttribute('aria-pressed',P.sound);if(!P.sound)stopSpeak()}});
+$('#snd').textContent=P.sound?(A.pro?'SOUND ON':'🔊'):(A.pro?'SOUND OFF':'🔇');
+window.LAB={go,P,startDay,ACT,compare};
+go('home');initVoice();
+}
+</script>
+</body></html>

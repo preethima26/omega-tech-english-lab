@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Omega Tech English Lab</string>
+    <string name="title_activity_main">Omega Tech English Lab</string>
+    <string name="package_name">in.omegatech.englishlab</string>
+    <string name="custom_url_scheme">in.omegatech.englishlab</string>
+</resources>

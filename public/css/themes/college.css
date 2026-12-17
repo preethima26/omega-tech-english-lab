@@ -1,0 +1,3 @@
+/* Theme for college (extracted verbatim from Campus_Talk_Lab_College.html) */
+:root{color-scheme:light;--bg:#f7f6fb;--top:rgba(255,255,255,.92);--card:#fff;--card2:#faf7ff;--line:#e4e0f0;--ink:#16122b;--mut:#625c7a;--pri:#5b21b6;--pri2:#5b21b6;--onpri:#fff;--acc:#f5a700;--onacc:#16122b;--soft:#efe8fb;--okc:#15803d;--oks:#e5f6eb;--badc:#c81e1e;--bads:#fdeaea;--mic:#5b21b6;--fh:Outfit,Inter,sans-serif;--fb:Inter,system-ui,sans-serif;--fs:16px;--r1:18px;--r2:12px;--hero:#5b21b6;--heroink:#fff;--ringbg:rgba(255,255,255,.2);--ringc:#ffc93c;--sh:0 12px 30px rgba(91,33,182,.18)}
+.hero .kick{color:#ffc93c}

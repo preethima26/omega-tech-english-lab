@@ -1,0 +1,144 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function staffDoc() {
+      return get(/databases/$(database)/documents/staff/$(request.auth.uid)).data;
+    }
+
+    function isStaff() {
+      return isSignedIn() && exists(/databases/$(database)/documents/staff/$(request.auth.uid));
+    }
+
+    function isSuperAdmin() {
+      return isStaff() && staffDoc().role == 'super_admin';
+    }
+
+    function isBranchAdmin(branchId) {
+      return isStaff() && staffDoc().role == 'branch_admin' && staffDoc().branchId == branchId;
+    }
+
+    function isTeacherOfBatch(batchId) {
+      return isStaff() && staffDoc().role == 'teacher'
+        && get(/databases/$(database)/documents/batches/$(batchId)).data.teacherId == request.auth.uid;
+    }
+
+    function isOwnStudent(studentId) {
+      return isSignedIn() && request.auth.uid == studentId;
+    }
+
+    // Global config (readable for landing page self-signup toggle; writable only by super admin)
+    match /config/{docId} {
+      allow read: if true;
+      allow write: if isSuperAdmin();
+    }
+
+    // Branches
+    match /branches/{branchId} {
+      allow read: if isSuperAdmin() || isBranchAdmin(branchId) || (isStaff() && staffDoc().branchId == branchId);
+      allow write: if isSuperAdmin();
+    }
+
+    // Partner Institutions (MOU)
+    match /institutions/{instId} {
+      allow read: if isSuperAdmin() || (isStaff() && staffDoc().branchId == resource.data.branchId);
+      allow write: if isSuperAdmin() || isBranchAdmin(request.resource.data.branchId);
+    }
+
+    // Staff profiles
+    match /staff/{staffId} {
+      allow read: if isSuperAdmin()
+        || (isSignedIn() && request.auth.uid == staffId)
+        || (isStaff() && staffDoc().role == 'branch_admin' && staffDoc().branchId == resource.data.branchId);
+      allow write: if isSuperAdmin()
+        || (isStaff() && staffDoc().role == 'branch_admin' && staffDoc().branchId == request.resource.data.branchId && request.resource.data.role == 'teacher');
+    }
+
+    // Batches
+    match /batches/{batchId} {
+      allow read: if isSuperAdmin()
+        || isBranchAdmin(resource.data.branchId)
+        || (isStaff() && resource.data.teacherId == request.auth.uid);
+      allow create, update: if isSuperAdmin() || isBranchAdmin(request.resource.data.branchId);
+      allow delete: if isSuperAdmin();
+    }
+
+    // Students: students see ONLY their own profile; teachers ONLY their batches; branch admins ONLY their branch
+    match /students/{studentId} {
+      allow read: if isOwnStudent(studentId)
+        || isSuperAdmin()
+        || isBranchAdmin(resource.data.branchId)
+        || (resource.data.batchId != null && isTeacherOfBatch(resource.data.batchId));
+
+      allow create: if isSuperAdmin()
+        || isBranchAdmin(request.resource.data.branchId)
+        || (request.resource.data.batchId != null && isTeacherOfBatch(request.resource.data.batchId))
+        || (isOwnStudent(studentId) && request.resource.data.status in ['active', 'pending']);
+
+      allow update: if isSuperAdmin()
+        || isBranchAdmin(resource.data.branchId)
+        || (resource.data.batchId != null && isTeacherOfBatch(resource.data.batchId))
+        || (isOwnStudent(studentId)
+            && request.resource.data.branchId == resource.data.branchId
+            && request.resource.data.batchId == resource.data.batchId
+            && request.resource.data.category == resource.data.category);
+
+      allow delete: if isSuperAdmin();
+
+      // Per-day progress subcollection
+      match /days/{dayNum} {
+        allow read: if isOwnStudent(studentId)
+          || isSuperAdmin()
+          || isBranchAdmin(get(/databases/$(database)/documents/students/$(studentId)).data.branchId)
+          || isTeacherOfBatch(get(/databases/$(database)/documents/students/$(studentId)).data.batchId);
+        allow write: if isOwnStudent(studentId) || isSuperAdmin();
+      }
+    }
+
+    // Attempts (transcripts & voice metrics — never raw audio)
+    match /attempts/{attemptId} {
+      allow read: if isOwnStudent(resource.data.userId)
+        || isSuperAdmin()
+        || (isStaff() && staffDoc().role == 'branch_admin'
+            && get(/databases/$(database)/documents/students/$(resource.data.userId)).data.branchId == staffDoc().branchId)
+        || (resource.data.batchId != null && isTeacherOfBatch(resource.data.batchId));
+      allow create: if isOwnStudent(request.resource.data.userId) || isSuperAdmin();
+      allow update, delete: if isSuperAdmin();
+    }
+
+    // Milestone assessments & teacher rubrics
+    match /assessments/{asmId} {
+      allow read: if isOwnStudent(resource.data.studentId)
+        || isSuperAdmin()
+        || isBranchAdmin(get(/databases/$(database)/documents/students/$(resource.data.studentId)).data.branchId)
+        || isTeacherOfBatch(get(/databases/$(database)/documents/students/$(resource.data.studentId)).data.batchId);
+      allow write: if isSuperAdmin()
+        || isBranchAdmin(get(/databases/$(database)/documents/students/$(request.resource.data.studentId)).data.branchId)
+        || isTeacherOfBatch(get(/databases/$(database)/documents/students/$(request.resource.data.studentId)).data.batchId);
+    }
+
+    // Teacher comments & notifications
+    match /comments/{cmtId} {
+      allow read: if isOwnStudent(resource.data.studentId) || isSuperAdmin()
+        || isBranchAdmin(get(/databases/$(database)/documents/students/$(resource.data.studentId)).data.branchId)
+        || isTeacherOfBatch(get(/databases/$(database)/documents/students/$(resource.data.studentId)).data.batchId);
+      allow create: if isSuperAdmin()
+        || isBranchAdmin(get(/databases/$(database)/documents/students/$(request.resource.data.studentId)).data.branchId)
+        || isTeacherOfBatch(get(/databases/$(database)/documents/students/$(request.resource.data.studentId)).data.batchId);
+    }
+
+    match /notifications/{notId} {
+      allow read, update: if isOwnStudent(resource.data.userId) || isSuperAdmin();
+      allow create: if isStaff();
+    }
+
+    match /certificates/{certId} {
+      allow read: if isOwnStudent(resource.data.studentId) || isStaff();
+      allow write: if isSuperAdmin() || isBranchAdmin(get(/databases/$(database)/documents/students/$(request.resource.data.studentId)).data.branchId);
+    }
+  }
+}

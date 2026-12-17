@@ -1,0 +1,4 @@
+/* Theme for grade7-12 (extracted verbatim from Speak_Up_Arena_Grade_7-12.html) */
+:root{color-scheme:dark;--bg:#140f26;--top:rgba(20,15,38,.9);--card:#1f1838;--card2:#271e47;--line:#3a2f63;--ink:#f4f0ff;--mut:#b2a6d9;--pri:#ff5b6e;--pri2:#ff7d8c;--onpri:#fff;--acc:#3ee0d0;--onacc:#062b28;--acc2:#3ee0d0;--soft:#2e2452;--okc:#4ade80;--oks:#123a26;--badc:#ff6b6b;--bads:#3d1620;--mic:#ff5b6e;--fh:Lexend,Inter,sans-serif;--fb:Inter,system-ui,sans-serif;--fs:16px;--r1:18px;--r2:12px;--hero:radial-gradient(800px 400px at 90% 0,#4b2a99 0,transparent 60%),linear-gradient(135deg,#231a45,#1a1333);--heroink:#f4f0ff;--ringbg:rgba(255,255,255,.12);--ringc:#3ee0d0;--sh:0 0 0 1px #3a2f63;--bsh:0 4px 0 #b3283a}
+.hero h1{background:linear-gradient(90deg,#fff,#3ee0d0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tile{background:#191330}.steps i{background:#2e2452}
