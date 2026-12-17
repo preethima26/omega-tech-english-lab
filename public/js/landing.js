@@ -73,7 +73,9 @@
         <div class="phx-hero-3d" style="margin-bottom:0">
           <div class="phx-aria-col">
             <div class="phx-aria-ring">
-              <img src="assets/teacher-phonics.jpg" alt="Ms. Aria — Omega Phonics Teacher Avatar">
+              <div class="phx-aria-stage">
+                <img class="phx-aria-3d-img" src="assets/teacher-phonics.jpg" alt="Ms. Aria — Omega Phonics Teacher Avatar">
+              </div>
             </div>
             <span class="phx-aria-badge">👩‍🏫 Ms. Aria · AI Phonics Coach</span>
           </div>

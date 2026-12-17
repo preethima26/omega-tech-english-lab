@@ -54,10 +54,12 @@
   perspective: 600px;
 }
 
+.phx-aria-ring img,
 .phx-aria-3d-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  border-radius: 50%;
   display: block;
   transform-origin: 50% 62%;
   animation: aria3dIdle 4.6s ease-in-out infinite;
