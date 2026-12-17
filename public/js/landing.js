@@ -123,42 +123,21 @@
   }
 
   function renderStudentLogin(root) {
-    let pinMode = 'num'; // 'num' | 'pic'
-    let picSeq = [];
-    const pics = global.OMEGA_CONFIG.picturePins;
-
     const paint = (errMsg = '') => {
       const html = `
         <div class="om-auth-wrap">
           <h2 style="text-align:center">Student Login</h2>
-          <p style="text-align:center;color:var(--om-mut);margin:0 0 16px">Sign in with your Login ID (or Mobile Number) and Password / PIN.</p>
-          <div class="om-tabs" role="tablist">
-            <button type="button" class="${pinMode === 'num' ? 'on' : ''}" id="tabNum">🔑 Login ID &amp; Password</button>
-            <button type="button" class="${pinMode === 'pic' ? 'on' : ''}" id="tabPic">🦉 Picture PIN (Kids)</button>
-          </div>
+          <p style="text-align:center;color:var(--om-mut);margin:0 0 18px">Sign in with your Login ID, Email ID, or Contact Number and Password / PIN.</p>
           ${errMsg ? `<div class="om-err" role="alert">${esc(errMsg)}</div>` : ''}
           <form id="stuLoginForm">
             <div class="om-field">
               <label for="stuId">Login ID, Email ID, or Contact Number</label>
               <input id="stuId" required autocomplete="username" placeholder="e.g. ananya101, email, or 9876543210">
             </div>
-            ${pinMode === 'num' ? `
-              <div class="om-field">
-                <label for="stuPin">Password / PIN</label>
-                <input id="stuPin" type="password" required placeholder="Enter your password or PIN">
-              </div>
-            ` : `
-              <div class="om-field">
-                <label>Tap your 3 secret pictures</label>
-                <div class="om-pic-slots">
-                  ${[0, 1, 2].map(i => `<div class="om-pic-slot">${picSeq[i] ? pics.find(p => p.id === picSeq[i]).icon : ''}</div>`).join('')}
-                  <button type="button" class="om-btn ghost" style="min-height:38px;padding:6px 12px;font-size:13px" id="clrPic">Clear</button>
-                </div>
-                <div class="om-pic-grid">
-                  ${pics.map(p => `<button type="button" class="om-pic-btn" data-pic="${p.id}">${p.icon}<span>${p.label}</span></button>`).join('')}
-                </div>
-              </div>
-            `}
+            <div class="om-field">
+              <label for="stuPin">Password / PIN</label>
+              <input id="stuPin" type="password" required autocomplete="current-password" placeholder="Enter your password or PIN">
+            </div>
             <button class="om-btn" style="width:100%" type="submit">Start Learning →</button>
           </form>
           <div style="text-align:center;margin-top:14px;font-size:14px">
@@ -168,38 +147,11 @@
       `;
       root.innerHTML = shell(html);
 
-      root.querySelector('#tabNum').onclick = () => { pinMode = 'num'; paint(); };
-      root.querySelector('#tabPic').onclick = () => { pinMode = 'pic'; picSeq = []; paint(); };
-
-      if (pinMode === 'pic') {
-        root.querySelector('#clrPic').onclick = () => { picSeq = []; paint(); };
-        root.querySelectorAll('[data-pic]').forEach(b => {
-          b.onclick = () => {
-            if (picSeq.length < 3) {
-              picSeq.push(b.dataset.pic);
-              const curId = root.querySelector('#stuId').value;
-              paint();
-              root.querySelector('#stuId').value = curId;
-            }
-          };
-        });
-      }
-
-      root.querySelectorAll('[data-quick]').forEach(b => {
-        b.onclick = async () => {
-          const [u, p] = b.dataset.quick.split('|');
-          try {
-            const st = await global.OMEGA_API.loginStudent(u, p);
-            location.hash = `#/student/${st.category}`;
-          } catch (e) { paint(e.message); }
-        };
-      });
-
       root.querySelector('#stuLoginForm').onsubmit = async e => {
         e.preventDefault();
         const idf = root.querySelector('#stuId').value;
-        const pin = pinMode === 'num' ? root.querySelector('#stuPin').value : picSeq.join('-');
-        if (!pin) return paint('Please enter your PIN.');
+        const pin = root.querySelector('#stuPin').value;
+        if (!pin) return paint('Please enter your Password / PIN.');
         try {
           const st = await global.OMEGA_API.loginStudent(idf, pin);
           location.hash = `#/student/${st.category}`;
