@@ -187,6 +187,7 @@
           <button data-v="journey">${A.pro ? 'Curriculum' : '🗺️ Journey'}</button>
           <button data-v="gym">${A.pro ? 'Drills' : '💪 Gym'}</button>
           <button data-v="voicelab">${A.pro ? 'Voice Lab' : '🎙️ Voice Lab'}</button>
+          <button data-v="phonics">${A.pro ? 'Phonics' : '🔤 Phonics'}</button>
           <button data-v="videos">${A.pro ? 'Video Classes' : '🎥 Videos'}</button>
           <button data-v="report">${A.pro ? 'My Report' : '📋 My Report'}</button>
           <button data-v="stats">${A.pro ? 'Analytics' : '📊 Progress'}</button>
@@ -419,6 +420,7 @@
       else if (v === 'journey') journey(m);
       else if (v === 'gym') gym(m);
       else if (v === 'voicelab') voiceLab(m);
+      else if (v === 'phonics') global.OMEGA_PHONICS.renderPhonicsContent(m);
       else if (v === 'videos') videoClassesView(m);
       else if (v === 'report') myReport(m);
       else if (v === 'stats') stats(m);
@@ -727,7 +729,10 @@
           </div>
         </div>
         ${R.i === 0 && !R.gym ? `<p class="obj"><b>${A.pro ? 'Outcome' : 'Today you will'}:</b> ${esc(R.d.o)}</p>` : ''}
-        <div class="stage card" id="stage"><span class="kind">${KIND[s[0]] || s[0]}</span><h2>${esc(s[1])}</h2><div id="act"></div></div>
+        <div class="stage card" id="stage">
+          ${catMeta && catMeta.image ? `<div class="learn-visual-3d"><img src="${esc(s[0] === 'say' || s[0] === 'pairs' ? 'assets/teacher-phonics.jpg' : catMeta.image)}" alt="Learning visual"><div><b>${esc(KIND[s[0]] || s[0])} · ${esc(A.title)}</b><span>${s[0] === 'say' || s[0] === 'pairs' ? 'Ms. Aria says: Listen first, watch your pronunciation, and speak with confidence!' : 'Stay focused, think clearly, and complete this interactive activity.'}</span></div></div>` : ''}
+          <span class="kind">${KIND[s[0]] || s[0]}</span><h2>${esc(s[1])}</h2><div id="act"></div>
+        </div>
         <div class="pnav"><span class="mut" style="font-size:13px;font-weight:700">${R.gym ? 'Practice drill' : 'Complete this activity to unlock the next step'}</span><button class="btn" id="nxt" disabled>Next →</button></div></section>`;
       $('#quit', m).onclick = () => go(R.gym ? 'gym' : 'journey');
       const fin = sc => {

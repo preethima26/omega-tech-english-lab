@@ -1,14 +1,15 @@
 /* Omega Tech English Lab — Landing & Auth Styles */
 :root {
   --om-pri: #5b21b6;
-  --om-pri-dark: #4c1d95;
+  --om-pri-dark: #3b0764;
   --om-pri-soft: #ede9fe;
+  --om-silver: #cbd5e1;
   --om-acc: #f59e0b;
-  --om-bg: #faf9fc;
+  --om-bg: #f4f3f9;
   --om-card: #ffffff;
   --om-ink: #1e1535;
   --om-mut: #645c7a;
-  --om-line: #e4dff0;
+  --om-line: #d6d3e8;
   --om-ok: #15803d;
   --om-bad: #b91c1c;
 }
@@ -108,27 +109,30 @@
   border-radius: 12px;
   font-weight: 700;
   font-size: 15px;
-  border: 0;
+  border: 1px solid rgba(255, 255, 255, .25);
   cursor: pointer;
-  background: var(--om-pri);
+  background: linear-gradient(180deg, #7c3aed 0%, #5b21b6 100%);
   color: #fff;
   text-decoration: none;
-  transition: background .15s, transform .08s;
+  box-shadow: 0 4px 0 #2e1065, 0 8px 18px rgba(91, 33, 182, .22);
+  transition: background .15s, transform .08s, box-shadow .08s;
 }
 
-.om-btn:hover { background: var(--om-pri-dark); }
-.om-btn:active { transform: translateY(1px); }
+.om-btn:hover { background: linear-gradient(180deg, #6d28d9 0%, #4c1d95 100%); transform: translateY(-1px); }
+.om-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #2e1065; }
 
 .om-btn.ghost {
-  background: #fff;
+  background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
   color: var(--om-pri);
-  border: 2px solid var(--om-line);
+  border: 1.5px solid var(--om-silver);
+  box-shadow: 0 4px 0 #94a3b8;
 }
 .om-btn.ghost:hover { border-color: var(--om-pri); background: var(--om-pri-soft); }
 
 .om-btn.acc {
-  background: var(--om-acc);
+  background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
   color: #1e1535;
+  box-shadow: 0 4px 0 #92400e;
 }
 
 .om-main {
@@ -140,11 +144,12 @@
 }
 
 .om-hero {
-  background: linear-gradient(135deg, #5b21b6 0%, #7c3aed 60%, #4c1d95 100%);
+  background: linear-gradient(135deg, #2e1065 0%, #5b21b6 48%, #7c3aed 100%);
   color: #fff;
-  border-radius: 24px;
+  border-radius: 26px;
   padding: 40px 32px;
-  box-shadow: 0 18px 40px rgba(91, 33, 182, .22);
+  border: 2px solid rgba(226, 232, 240, .42);
+  box-shadow: 0 20px 44px rgba(46, 16, 101, .28), 0 6px 0 #2e1065, inset 0 1px 0 rgba(255, 255, 255, .45);
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
   gap: 28px;
@@ -220,22 +225,23 @@
 }
 
 .om-cat-card {
-  background: #fff;
-  border: 2px solid var(--om-line);
-  border-radius: 20px;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  border: 1.5px solid var(--om-silver);
+  border-radius: 22px;
   padding: 0;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   cursor: pointer;
   text-align: left;
+  box-shadow: 0 6px 0 #cbd5e1, 0 12px 24px rgba(59, 7, 100, .08);
   transition: transform .16s, border-color .16s, box-shadow .16s;
 }
 
 .om-cat-card:hover {
-  transform: translateY(-5px);
+  transform: translateY(-6px);
   border-color: var(--om-pri);
-  box-shadow: 0 14px 30px rgba(91, 33, 182, .16);
+  box-shadow: 0 10px 0 #c4b5fd, 0 18px 34px rgba(91, 33, 182, .18);
 }
 
 .om-cat-img-wrap {

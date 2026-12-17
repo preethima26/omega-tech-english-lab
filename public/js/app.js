@@ -84,7 +84,9 @@
     }
 
     document.body.classList.add('om-landing-body');
-    if (parts[0] === 'login' && parts[1] === 'student') {
+    if (parts[0] === 'phonics') {
+      global.OMEGA_PHONICS.renderStandalonePage(root);
+    } else if (parts[0] === 'login' && parts[1] === 'student') {
       global.OMEGA_LANDING.renderStudentLogin(root);
     } else if (parts[0] === 'admin-portal' || (parts[0] === 'login' && parts[1] === 'staff')) {
       global.OMEGA_LANDING.renderStaffLogin(root);

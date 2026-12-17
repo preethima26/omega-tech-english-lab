@@ -27,6 +27,7 @@
           </button>
           ${isPrivateStaff ? '' : `
           <div class="om-nav-actions">
+            <button class="om-btn ghost" onclick="location.hash='#/phonics'">🔤 Free Phonics</button>
             <button class="om-btn ghost" onclick="location.hash='#/register'">Register as a Learner</button>
             <button class="om-btn" onclick="location.hash='#/login/student'">Student Login</button>
           </div>`}
@@ -53,7 +54,8 @@
           <p>One unified spoken English platform by Omega Tech — from Grade 1 young learners to working executives. Built-in voice practice, real-time teacher tracking, and CEFR-aligned skill reports.</p>
           <div style="display:flex;flex-wrap:wrap;gap:10px">
             <button class="om-btn acc" onclick="location.hash='#/register'">✨ Register as a Learner</button>
-            <button class="om-btn ghost" style="background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.35)" onclick="location.hash='#/login/student'">🎤 Student Login</button>
+            <button class="om-btn ghost" style="background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.4);box-shadow:0 4px 0 rgba(0,0,0,.22)" onclick="location.hash='#/login/student'">🎤 Student Login</button>
+            <button class="om-btn ghost" style="background:linear-gradient(180deg,#ffffff,#e2e8f0);color:#3b0764" onclick="location.hash='#/phonics'">🔤 Free Phonics Studio</button>
           </div>
         </div>
         <div class="om-hero-card">
@@ -63,6 +65,23 @@
             <div><b>225</b><span>Days</span></div>
             <div><b>9</b><span>Activities</span></div>
             <div><b>6</b><span>CEFR Skills</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="om-section">
+        <div class="phx-hero-3d" style="margin-bottom:0">
+          <div class="phx-aria-col">
+            <div class="phx-aria-ring">
+              <img src="assets/teacher-phonics.jpg" alt="Ms. Aria — Omega Phonics Teacher Avatar">
+            </div>
+            <span class="phx-aria-badge">👩‍🏫 Ms. Aria · AI Phonics Coach</span>
+          </div>
+          <div class="phx-speech-col">
+            <div class="phx-free-pill">✨ FREE FOR EVERYONE · NO LOGIN NEEDED</div>
+            <h2>Free Alphabet Phonics &amp; Vocal Exercise Studio</h2>
+            <p style="margin:0 0 16px;opacity:.92">Practice all 26 A–Z alphabet sounds, mouth &amp; tongue tips, clarity pairs (V/W, S/SH, TH), and vocal warm-ups guided by Ms. Aria — common for all ages &amp; levels!</p>
+            <button class="om-btn acc" onclick="location.hash='#/phonics'">🔤 Launch Free Phonics Studio →</button>
           </div>
         </div>
       </section>

@@ -6,7 +6,7 @@
  * - NEVER caches Firebase Firestore, Authentication, Google APIs, or any dynamic student data.
  * - Supports automatic updates (skipWaiting + clients.claim) and clean offline fallback.
  */
-const CACHE_NAME = 'omega-lab-static-v13';
+const CACHE_NAME = 'omega-lab-static-v15';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
@@ -15,6 +15,7 @@ const STATIC_ASSETS = [
   '/css/landing.css',
   '/css/student.css',
   '/css/admin.css',
+  '/css/phonics.css',
   '/css/themes/grade1-3.css',
   '/css/themes/grade4-6.css',
   '/css/themes/grade7-12.css',
@@ -28,7 +29,8 @@ const STATIC_ASSETS = [
   '/assets/cat-grade4-6.jpg',
   '/assets/cat-grade7-12.jpg',
   '/assets/cat-college.jpg',
-  '/assets/cat-pro.jpg'
+  '/assets/cat-pro.jpg',
+  '/assets/teacher-phonics.jpg'
 ];
 
 // Hosts that must NEVER be cached (sensitive student data, auth, real-time Firestore)
