@@ -106,17 +106,7 @@
         const raw = localStorage.getItem(DB_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          // Ensure any newly added default staff accounts from OMEGA_SEED are present
-          if (global.OMEGA_SEED && Array.isArray(global.OMEGA_SEED.staff) && Array.isArray(parsed.staff)) {
-            let changed = false;
-            global.OMEGA_SEED.staff.forEach(s => {
-              if (!parsed.staff.some(x => x.email.toLowerCase() === s.email.toLowerCase())) {
-                parsed.staff.push(clone(s));
-                changed = true;
-              }
-            });
-            if (changed) localStorage.setItem(DB_KEY, JSON.stringify(parsed));
-          }
+          // Seeded staff accounts are intentionally disabled for production security.
           // One-time migration: enforce sequential day unlocking by default
           if (!parsed._seqMigrated && Array.isArray(parsed.batches)) {
             parsed.batches.forEach(b => { b.unlockMode = 'sequential'; });
@@ -429,20 +419,40 @@
     },
 
     async logout() {
+      try {
+        if (global.firebase && typeof global.firebase.auth === 'function') {
+          await global.firebase.auth().signOut();
+        }
+      } catch (e) { /* ignore signOut errors */ }
       setSession(null);
     },
 
     async loginStaff(email, password) {
-      await initCloudSync();
       const em = String(email || '').trim().toLowerCase();
       const pw = String(password || '');
-      const db = getDB();
-      const user = db.staff.find(s => s.email.toLowerCase() === em && s.password === pw && s.active !== false);
-      if (!user) throw new Error('Invalid email or password.');
-      const safe = clone(user);
-      delete safe.password;
-      setSession(safe);
-      return safe;
+      if (!em || !pw) throw new Error('Email and password are required.');
+
+      if (global.firebase && typeof global.firebase.auth === 'function') {
+        const cred = await global.firebase.auth().signInWithEmailAndPassword(em, pw);
+        const uid = cred && cred.user ? cred.user.uid : '';
+        await initCloudSync();
+        const db = getDB();
+        let user = db.staff.find(s => (uid && s.id === uid) || (s.email && s.email.toLowerCase() === em));
+        if (!user && uid && typeof global.firebase.firestore === 'function') {
+          const snap = await global.firebase.firestore().collection('staff').doc(uid).get();
+          if (snap.exists) user = Object.assign({ id: snap.id }, snap.data());
+        }
+        if (!user || user.active === false) {
+          await global.firebase.auth().signOut();
+          throw new Error('Staff profile not found or inactive.');
+        }
+        const safe = clone(user);
+        delete safe.password;
+        setSession(safe);
+        return safe;
+      }
+
+      throw new Error('Firebase Authentication is required for staff login.');
     },
 
     async loginStudent(identifier, pin) {
