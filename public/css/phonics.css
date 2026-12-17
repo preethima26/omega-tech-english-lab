@@ -34,30 +34,99 @@
 
 .phx-aria-ring {
   position: relative;
-  width: 164px;
-  height: 164px;
+  width: 184px;
+  height: 184px;
   border-radius: 50%;
   padding: 6px;
   background: linear-gradient(135deg, #f8fafc, #c4b5fd, #94a3b8, #7c3aed);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, .35), 0 0 0 6px rgba(255, 255, 255, .14);
-  transition: transform .25s ease;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .36), 0 0 0 6px rgba(255, 255, 255, .14);
+  transition: transform .25s ease, box-shadow .25s ease;
+  overflow: visible;
 }
 
-.phx-aria-ring img {
+.phx-aria-stage {
   width: 100%;
   height: 100%;
-  object-fit: cover;
   border-radius: 50%;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 30%, #6d28d9 0%, #3b0764 70%, #1e1038 100%);
+  position: relative;
+}
+
+.phx-aria-svg {
+  width: 100%;
+  height: 100%;
   display: block;
 }
 
-.phx-aria-ring.speaking {
-  animation: phxPulse 1.1s ease-in-out infinite;
-  box-shadow: 0 0 0 10px rgba(245, 158, 11, .35), 0 0 36px rgba(196, 181, 253, .85);
-}
+/* Natural alive idle animations */
+.aria-body { transform-origin: 100px 180px; animation: ariaBreathe 3.4s ease-in-out infinite; }
+.aria-head { transform-origin: 100px 105px; animation: ariaIdleHead 4.8s ease-in-out infinite; }
+.aria-eyes { transform-origin: 100px 84px; animation: ariaBlink 4.2s infinite; }
+.aria-hand { transform-origin: 152px 158px; transition: transform .35s ease; }
 
-@keyframes phxPulse {
-  50% { transform: scale(1.05); }
+/* Speaking state: lively head nod, hand gesture, glowing rings */
+.phx-aria-ring.speaking {
+  box-shadow: 0 0 0 10px rgba(245, 158, 11, .34), 0 0 40px rgba(196, 181, 253, .9);
+}
+.phx-aria-ring.speaking .aria-head { animation: ariaSpeakNod .65s ease-in-out infinite; }
+.phx-aria-ring.speaking .aria-hand { animation: ariaWave .85s ease-in-out infinite; }
+
+/* Listening state: attentive lean & emerald glow */
+.phx-aria-ring.listening {
+  transform: scale(1.04);
+  box-shadow: 0 0 0 12px rgba(34, 197, 94, .32), 0 0 38px rgba(52, 211, 153, .85);
+}
+.phx-aria-ring.listening .aria-head { transform: rotate(-4deg) translateY(2px); animation: none; }
+
+/* Celebrating state: joyful bounce */
+.phx-aria-ring.happy {
+  box-shadow: 0 0 0 12px rgba(251, 191, 36, .45), 0 0 42px rgba(251, 191, 36, .85);
+}
+.phx-aria-ring.happy .aria-body { animation: ariaCelebrate .5s ease-in-out 3; }
+
+/* Live voice equalizer bars */
+.phx-eq {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 18px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(15, 10, 35, .65);
+  opacity: 0;
+  transition: opacity .2s ease;
+}
+.phx-aria-ring.speaking .phx-eq,
+.phx-aria-ring.listening .phx-eq { opacity: 1; }
+.phx-eq i {
+  display: block;
+  width: 3.5px;
+  height: 5px;
+  border-radius: 3px;
+  background: #fbbf24;
+  animation: eqBounce .45s ease-in-out infinite alternate;
+}
+.phx-aria-ring.listening .phx-eq i { background: #34d399; }
+.phx-eq i:nth-child(2) { animation-delay: .1s; }
+.phx-eq i:nth-child(3) { animation-delay: .2s; }
+.phx-eq i:nth-child(4) { animation-delay: .05s; }
+.phx-eq i:nth-child(5) { animation-delay: .18s; }
+
+@keyframes ariaBreathe { 50% { transform: translateY(-2.5px) scaleY(1.012); } }
+@keyframes ariaIdleHead { 0%,100% { transform: rotate(0deg); } 35% { transform: rotate(2.5deg); } 70% { transform: rotate(-2deg); } }
+@keyframes ariaSpeakNod { 0%,100% { transform: rotate(-2deg) translateY(0); } 50% { transform: rotate(3deg) translateY(-2.5px); } }
+@keyframes ariaWave { 0%,100% { transform: rotate(0deg) translateY(0); } 50% { transform: rotate(-14deg) translateY(-10px); } }
+@keyframes ariaCelebrate { 50% { transform: translateY(-7px) scale(1.03); } }
+@keyframes ariaBlink { 0%,92%,100% { transform: scaleY(1); } 96% { transform: scaleY(.08); } }
+@keyframes eqBounce { from { height: 4px; } to { height: 15px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .aria-body, .aria-head, .aria-eyes, .aria-hand, .phx-eq i { animation: none !important; }
 }
 
 .phx-aria-badge {
