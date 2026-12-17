@@ -65,16 +65,16 @@
       const app = document.getElementById('app');
 
       function openPortal(session) {
-        if (window.OmegaAdmin && typeof window.OmegaAdmin.render === 'function') {
-          window.OmegaAdmin.render(app, session, () => {
-            window.OmegaAPI.logout().then(() => location.reload());
+        if (window.OMEGA_ADMIN && typeof window.OMEGA_ADMIN.render === 'function') {
+          window.OMEGA_ADMIN.render(app, session, () => {
+            window.OMEGA_API.logout().then(() => location.reload());
           });
         } else {
           location.href = 'index.html';
         }
       }
 
-      const existing = window.OmegaAPI && window.OmegaAPI.getSession ? window.OmegaAPI.getSession() : null;
+      const existing = window.OMEGA_API && window.OMEGA_API.getSession ? window.OMEGA_API.getSession() : null;
       if (existing && ['super_admin', 'branch_admin', 'teacher'].includes(existing.role)) {
         openPortal(existing);
       }
@@ -87,7 +87,7 @@
         try {
           const email = document.getElementById('admEmail').value.trim();
           const pass = document.getElementById('admPass').value;
-          const session = await window.OmegaAPI.loginStaff(email, pass);
+          const session = await window.OMEGA_API.loginStaff(email, pass);
           openPortal(session);
         } catch (err) {
           errEl.textContent = (err && err.message) ? err.message : 'Sign-in failed.';
