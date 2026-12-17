@@ -454,3 +454,85 @@
 }
 .learn-visual-3d b { display: block; font-size: 14.5px; color: var(--pri2, var(--pri)); }
 .learn-visual-3d span { font-size: 13px; color: var(--mut); }
+
+
+/* 3D Animated Phonics Videos Section */
+.phx-videos-section {
+  margin-top: 20px;
+}
+
+.phx-videos-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.phx-videos-head h3 {
+  margin: 0;
+}
+
+.phx-videos-sub {
+  font-size: 13px;
+  color: #645c7a;
+}
+
+.phx-videos-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 760px) {
+  .phx-videos-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.phx-video-card {
+  background: #f8f7ff;
+  border: 2px solid #e4ddff;
+  border-radius: 16px;
+  padding: 12px;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.phx-video-card.active {
+  border-color: #7c3aed;
+  box-shadow: 0 8px 24px rgba(124, 58, 237, .16);
+}
+
+.phx-video-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.phx-video-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #fff;
+  background: linear-gradient(135deg, #6d28d9, #7c3aed);
+}
+
+.phx-video-desc {
+  font-size: 12.5px;
+  color: #4c4363;
+  font-weight: 600;
+}
+
+.phx-video-player {
+  width: 100%;
+  border-radius: 12px;
+  background: #1e1038;
+  display: block;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}

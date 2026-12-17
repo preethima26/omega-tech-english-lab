@@ -235,6 +235,43 @@
                 <div id="phxFb" class="phx-fb">${feedbackHtml}</div>
               </div>
             </div>
+
+            <div class="phx-card-3d phx-videos-section">
+              <div class="phx-videos-head">
+                <h3>🎬 3D Animated Phonics Videos</h3>
+                <span class="phx-videos-sub">Watch &amp; sing along with cartoon phonics lessons</span>
+              </div>
+              <div class="phx-videos-grid">
+                <div class="phx-video-card ${selIdx >= 0 && selIdx <= 6 ? 'active' : ''}">
+                  <div class="phx-video-meta">
+                    <span class="phx-video-badge">Letters A – G</span>
+                    <span class="phx-video-desc">Apple, Ball, Cat, Dog, Elephant, Fish, Goat</span>
+                  </div>
+                  <video class="phx-video-player" controls playsinline preload="metadata" src="assets/phonics-a-g.mp4"></video>
+                </div>
+                <div class="phx-video-card ${selIdx >= 7 && selIdx <= 13 ? 'active' : ''}">
+                  <div class="phx-video-meta">
+                    <span class="phx-video-badge">Letters H – N</span>
+                    <span class="phx-video-desc">Hat, Igloo, Jam, Kite, Lion, Mango, Nest</span>
+                  </div>
+                  <video class="phx-video-player" controls playsinline preload="metadata" src="assets/phonics-h-n.mp4"></video>
+                </div>
+                <div class="phx-video-card ${selIdx >= 14 && selIdx <= 20 ? 'active' : ''}">
+                  <div class="phx-video-meta">
+                    <span class="phx-video-badge">Letters O – U</span>
+                    <span class="phx-video-desc">Orange, Pen, Queen, Rabbit, Sun, Tiger, Umbrella</span>
+                  </div>
+                  <video class="phx-video-player" controls playsinline preload="metadata" src="assets/phonics-o-u.mp4"></video>
+                </div>
+                <div class="phx-video-card ${selIdx >= 21 && selIdx <= 25 ? 'active' : ''}">
+                  <div class="phx-video-meta">
+                    <span class="phx-video-badge">Letters V – Z</span>
+                    <span class="phx-video-desc">Violin, Whale, Xylophone, Yak, Zebra</span>
+                  </div>
+                  <video class="phx-video-player" controls playsinline preload="metadata" src="assets/phonics-v-z.mp4"></video>
+                </div>
+              </div>
+            </div>
           ` : ''}
 
           ${tab === 'pairs' ? `
