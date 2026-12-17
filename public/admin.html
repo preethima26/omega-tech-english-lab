@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Admin &amp; Staff Portal — Omega Tech English Lab</title>
+  <meta name="theme-color" content="#5b21b6">
+  <link rel="icon" href="assets/icon-192.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/landing.css?v=16">
+  <link rel="stylesheet" href="css/admin.css?v=16">
+  <style>
+    .adm-gate { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; background: radial-gradient(circle at 50% 25%, #6d28d9 0%, #3b0764 58%, #17092b 100%); font-family: 'Inter', system-ui, sans-serif; }
+    .adm-card { width: 100%; max-width: 420px; background: #fff; border-radius: 20px; padding: 28px 24px; box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+    .adm-card h1 { margin: 0 0 6px; font-family: 'Outfit', sans-serif; font-size: 24px; color: #2e1065; }
+    .adm-card p { margin: 0 0 18px; font-size: 13.5px; color: #645c7a; }
+    .adm-field { margin-bottom: 14px; }
+    .adm-field label { display: block; font-size: 12.5px; font-weight: 700; color: #3b0764; margin-bottom: 6px; }
+    .adm-field input { width: 100%; box-sizing: border-box; padding: 11px 12px; border: 1.5px solid #ddd6fe; border-radius: 10px; font-size: 14px; }
+    .adm-btn { width: 100%; padding: 12px; border: 0; border-radius: 12px; background: linear-gradient(135deg, #6d28d9, #7c3aed); color: #fff; font-weight: 700; font-size: 15px; cursor: pointer; }
+    .adm-err { margin-top: 12px; font-size: 13px; color: #b91c1c; font-weight: 600; min-height: 18px; }
+    .adm-back { display: inline-block; margin-top: 14px; font-size: 13px; color: #6d28d9; text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <div class="adm-gate">
+      <form id="admLoginForm" class="adm-card">
+        <h1>Admin &amp; Staff Portal</h1>
+        <p>Sign in with your Firebase Authentication staff account.</p>
+        <div class="adm-field">
+          <label for="admEmail">Staff Email</label>
+          <input id="admEmail" type="email" required autocomplete="email" placeholder="admin@omegatechenglish.com">
+        </div>
+        <div class="adm-field">
+          <label for="admPass">Password</label>
+          <input id="admPass" type="password" required autocomplete="current-password" placeholder="••••••••">
+        </div>
+        <button type="submit" class="adm-btn" id="admSubmit">Sign In to Admin Portal</button>
+        <div id="admErr" class="adm-err"></div>
+        <a class="adm-back" href="index.html">← Back to Student &amp; Phonics App</a>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="js/config.js?v=15"></script>
+  <script src="js/seed-data.js?v=15"></script>
+  <script src="js/scoring.js?v=15"></script>
+  <script src="js/api.js?v=15"></script>
+  <script src="js/admin/overview.js?v=15"></script>
+  <script src="js/admin/batches.js?v=15"></script>
+  <script src="js/admin/learner.js?v=15"></script>
+  <script src="js/admin/assessments.js?v=15"></script>
+  <script src="js/admin/reports.js?v=15"></script>
+  <script src="js/admin/management.js?v=15"></script>
+  <script>
+    (function () {
+      const form = document.getElementById('admLoginForm');
+      const errEl = document.getElementById('admErr');
+      const btn = document.getElementById('admSubmit');
+      const app = document.getElementById('app');
+
+      function openPortal(session) {
+        if (window.OmegaAdmin && typeof window.OmegaAdmin.render === 'function') {
+          window.OmegaAdmin.render(app, session, () => {
+            window.OmegaAPI.logout().then(() => location.reload());
+          });
+        } else {
+          location.href = 'index.html';
+        }
+      }
+
+      const existing = window.OmegaAPI && window.OmegaAPI.getSession ? window.OmegaAPI.getSession() : null;
+      if (existing && ['super_admin', 'branch_admin', 'teacher'].includes(existing.role)) {
+        openPortal(existing);
+      }
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        errEl.textContent = '';
+        btn.disabled = true;
+        btn.textContent = 'Signing in…';
+        try {
+          const email = document.getElementById('admEmail').value.trim();
+          const pass = document.getElementById('admPass').value;
+          const session = await window.OmegaAPI.loginStaff(email, pass);
+          openPortal(session);
+        } catch (err) {
+          errEl.textContent = (err && err.message) ? err.message : 'Sign-in failed.';
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Sign In to Admin Portal';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
