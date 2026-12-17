@@ -54,15 +54,14 @@
     { icon: '🐚', title: '5. S & SH Precision Twister', desc: 'Keep your tongue agile switching cleanly between S and SH.', phrase: 'She sells seashells by the seashore on sunny Saturdays.' }
   ];
 
-  /* ---------- Animated, Lip-Syncing 3D-Styled Teacher Avatar SVG ("Ms. Aria") ---------- */
-  const MOUTH_SHAPES = {
-    rest:  '<path d="M87 109 Q100 116 113 109" fill="none" stroke="#8a3342" stroke-width="3.2" stroke-linecap="round"/>',
-    smile: '<path d="M84 107 Q100 120 116 107" fill="#fff" stroke="#8a3342" stroke-width="2.6" stroke-linecap="round"/>',
-    openA: '<ellipse cx="100" cy="112" rx="11" ry="9" fill="#5c1624" stroke="#8a3342" stroke-width="2.4"/><path d="M91 107 Q100 109 109 107" stroke="#fff" stroke-width="3" stroke-linecap="round"/><ellipse cx="100" cy="117" rx="6" ry="3.2" fill="#e86f82"/>',
-    openE: '<path d="M85 110 Q100 119 115 110 Q100 105 85 110 Z" fill="#5c1624" stroke="#8a3342" stroke-width="2.2"/><path d="M88 109 Q100 111 112 109" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>',
-    roundO:'<ellipse cx="100" cy="112" rx="7.5" ry="9" fill="#5c1624" stroke="#8a3342" stroke-width="2.5"/>',
-    biteFV:'<path d="M87 110 Q100 113 113 110" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><path d="M88 113 Q100 116 112 113" fill="none" stroke="#8a3342" stroke-width="2.6" stroke-linecap="round"/>',
-    closed:'<path d="M88 111 Q100 112 112 111" fill="none" stroke="#8a3342" stroke-width="3.4" stroke-linecap="round"/>'
+  /* ---------- 3D Ms. Aria Avatar + Live Voice Movement & Phoneme Cues ---------- */
+  const VOICE_CUES = {
+    openA: '👄 Open Wide ("Aaa")',
+    openE: '😊 Smile Open ("Eee / Eh")',
+    roundO: '😮 Round Lips ("Ooo / Wuh")',
+    biteFV: '😬 Teeth on Lip ("Fff / Vvv")',
+    closed: '😌 Press Lips ("Mmm / Buh / Puh")',
+    rest: '🎙️ Ready to Teach'
   };
 
   function visemeForChar(ch) {
@@ -79,80 +78,7 @@
   function ariaAvatarSvg() {
     return `
       <div class="phx-aria-stage">
-        <svg class="phx-aria-svg" viewBox="0 0 200 200" aria-label="Ms. Aria Animated Phonics Teacher">
-          <defs>
-            <linearGradient id="ariaBlazer" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#7c3aed"/>
-              <stop offset="100%" stop-color="#4c1d95"/>
-            </linearGradient>
-            <linearGradient id="ariaSkin" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#f2b88c"/>
-              <stop offset="100%" stop-color="#dfa074"/>
-            </linearGradient>
-            <linearGradient id="ariaHair" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#23192d"/>
-              <stop offset="100%" stop-color="#110b18"/>
-            </linearGradient>
-          </defs>
-          <!-- Subtle studio halo -->
-          <circle cx="100" cy="95" r="74" fill="rgba(196,181,253,0.12)"/>
-          <circle cx="100" cy="95" r="58" fill="rgba(255,255,255,0.08)"/>
-
-          <g class="aria-body">
-            <!-- Back hair -->
-            <ellipse cx="100" cy="94" rx="50" ry="56" fill="url(#ariaHair)"/>
-            <!-- Shoulders & Royal Purple Blazer with Metallic Silver Collar -->
-            <path d="M36 196 C40 152 68 140 100 140 C132 140 160 152 164 196 Z" fill="url(#ariaBlazer)"/>
-            <path d="M84 140 L100 168 L116 140 Z" fill="#f8fafc"/>
-            <path d="M74 142 L94 176 L82 144 Z" fill="#cbd5e1" opacity="0.85"/>
-            <path d="M126 142 L106 176 L118 144 Z" fill="#cbd5e1" opacity="0.85"/>
-            <!-- Neck -->
-            <rect x="89" y="122" width="22" height="24" rx="10" fill="url(#ariaSkin)"/>
-
-            <!-- Expressive Head -->
-            <g class="aria-head">
-              <!-- Ears -->
-              <circle cx="60" cy="90" r="8" fill="url(#ariaSkin)"/>
-              <circle cx="140" cy="90" r="8" fill="url(#ariaSkin)"/>
-              <circle cx="60" cy="96" r="2.8" fill="#fbbf24"/>
-              <circle cx="140" cy="96" r="2.8" fill="#fbbf24"/>
-              <!-- Face -->
-              <rect x="62" y="46" width="76" height="86" rx="36" fill="url(#ariaSkin)"/>
-              <!-- Soft cheeks -->
-              <ellipse cx="75" cy="99" rx="7" ry="4" fill="#f472b6" opacity="0.28"/>
-              <ellipse cx="125" cy="99" rx="7" ry="4" fill="#f472b6" opacity="0.28"/>
-              <!-- Hair bangs -->
-              <path d="M58 84 C58 44 82 32 104 34 C132 36 144 54 143 84 C134 62 122 54 104 54 C84 54 70 62 58 84 Z" fill="url(#ariaHair)"/>
-              <!-- Small bindi -->
-              <circle cx="100" cy="72" r="2.1" fill="#7c3aed"/>
-              <!-- Eyebrows -->
-              <path d="M74 74 Q84 70 92 74" fill="none" stroke="#1f152b" stroke-width="2.8" stroke-linecap="round"/>
-              <path d="M108 74 Q116 70 126 74" fill="none" stroke="#1f152b" stroke-width="2.8" stroke-linecap="round"/>
-              <!-- Blinking Eyes -->
-              <g class="aria-eyes">
-                <ellipse cx="83" cy="84" rx="5.5" ry="6" fill="#1e1535"/>
-                <circle cx="85" cy="82" r="2" fill="#fff"/>
-                <ellipse cx="117" cy="84" rx="5.5" ry="6" fill="#1e1535"/>
-                <circle cx="119" cy="82" r="2" fill="#fff"/>
-              </g>
-              <!-- Nose -->
-              <path d="M100 86 Q103 95 98 97" fill="none" stroke="#c07b53" stroke-width="2" stroke-linecap="round"/>
-              <!-- Dynamic Lip-Sync Mouth -->
-              <g id="ariaMouth">${MOUTH_SHAPES.rest}</g>
-              <!-- Wireless Studio Headset Mic -->
-              <path d="M58 86 C56 46 144 46 142 86" fill="none" stroke="#cbd5e1" stroke-width="3.5" stroke-linecap="round"/>
-              <rect x="52" y="80" width="9" height="18" rx="4" fill="#4c1d95" stroke="#e2e8f0" stroke-width="1.5"/>
-              <path d="M57 96 Q68 113 84 114" fill="none" stroke="#e2e8f0" stroke-width="2.4" stroke-linecap="round"/>
-              <circle cx="85" cy="114" r="3.4" fill="#fbbf24"/>
-            </g>
-
-            <!-- Expressive Teaching Hand -->
-            <g class="aria-hand">
-              <circle cx="156" cy="154" r="11" fill="url(#ariaSkin)"/>
-              <path d="M150 148 L153 136 M156 146 L159 134 M162 148 L166 138" stroke="url(#ariaSkin)" stroke-width="4.2" stroke-linecap="round"/>
-            </g>
-          </g>
-        </svg>
+        <img class="phx-aria-3d-img" src="assets/teacher-phonics.jpg" alt="Ms. Aria — Animated 3D Omega Phonics Coach">
         <div class="phx-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
       </div>
     `;
@@ -161,21 +87,21 @@
   let lipTimer = null;
   function stopLipSync(container) {
     if (lipTimer) { clearInterval(lipTimer); lipTimer = null; }
-    const m = container && container.querySelector('#ariaMouth');
-    if (m) m.innerHTML = MOUTH_SHAPES.rest;
+    const cue = container && container.querySelector('#ariaCue');
+    if (cue) cue.textContent = VOICE_CUES.rest;
   }
 
   function startLipSync(container, text, rate) {
     stopLipSync(container);
-    const chars = String(text || '').replace(/[^a-zA-Z ]/g, '').split('');
+    const chars = String(text || '').replace(/[^a-zA-Z]/g, '').split('');
     if (!chars.length) return;
     let idx = 0;
-    const stepMs = Math.max(70, Math.round(105 / (rate || 1)));
+    const stepMs = Math.max(140, Math.round(190 / (rate || 1)));
     lipTimer = setInterval(() => {
-      const m = container && container.querySelector('#ariaMouth');
-      if (!m) { stopLipSync(container); return; }
-      const ch = chars[idx % chars.length];
-      m.innerHTML = MOUTH_SHAPES[visemeForChar(ch)] || MOUTH_SHAPES.rest;
+      const cue = container && container.querySelector('#ariaCue');
+      if (!cue) { stopLipSync(container); return; }
+      const v = visemeForChar(chars[idx % chars.length]);
+      cue.textContent = VOICE_CUES[v] || VOICE_CUES.rest;
       idx++;
     }, stepMs);
   }
@@ -200,8 +126,8 @@
     };
     u.onboundary = ev => {
       if (!container || ev.charIndex == null) return;
-      const m = container.querySelector('#ariaMouth');
-      if (m) m.innerHTML = MOUTH_SHAPES[visemeForChar(text[ev.charIndex])] || MOUTH_SHAPES.openE;
+      const cue = container.querySelector('#ariaCue');
+      if (cue) cue.textContent = VOICE_CUES[visemeForChar(text[ev.charIndex])] || VOICE_CUES.openE;
     };
     u.onend = u.onerror = () => {
       if (container) stopLipSync(container);
@@ -245,9 +171,10 @@
       if (!av) return;
       av.classList.remove('speaking', 'listening', 'happy');
       if (st !== 'idle') av.classList.add(st);
-      const m = container.querySelector('#ariaMouth');
-      if (m && st === 'happy') m.innerHTML = MOUTH_SHAPES.smile;
-      else if (m && st === 'idle') m.innerHTML = MOUTH_SHAPES.rest;
+      const cue = container.querySelector('#ariaCue');
+      if (cue && st === 'listening') cue.textContent = '🎧 Listening to You…';
+      else if (cue && st === 'happy') cue.textContent = '🌟 Awesome Pronunciation!';
+      else if (cue && st === 'idle') cue.textContent = VOICE_CUES.rest;
     };
     const setSpeaking = on => setAriaState(on ? 'speaking' : 'idle');
 
@@ -262,7 +189,8 @@
               <div id="ariaRing" class="phx-aria-ring ${ariaState !== 'idle' ? ariaState : ''}">
                 ${ariaAvatarSvg()}
               </div>
-              <span class="phx-aria-badge">👩‍🏫 Ms. Aria · Live Animated Coach</span>
+              <span class="phx-aria-badge">👩‍🏫 Ms. Aria · 3D Phonics Coach</span>
+              <span id="ariaCue" class="phx-cue-pill">${VOICE_CUES.rest}</span>
             </div>
             <div class="phx-speech-col">
               <div class="phx-free-pill">✨ FREE FOR ALL LEVELS · ALPHABET PHONICS &amp; VOCAL STUDIO</div>

@@ -51,39 +51,62 @@
   overflow: hidden;
   background: radial-gradient(circle at 50% 30%, #6d28d9 0%, #3b0764 70%, #1e1038 100%);
   position: relative;
+  perspective: 600px;
 }
 
-.phx-aria-svg {
+.phx-aria-3d-img {
   width: 100%;
   height: 100%;
+  object-fit: cover;
   display: block;
+  transform-origin: 50% 62%;
+  animation: aria3dIdle 4.6s ease-in-out infinite;
+  transition: transform .2s ease, filter .25s ease;
 }
 
-/* Natural alive idle animations */
-.aria-body { transform-origin: 100px 180px; animation: ariaBreathe 3.4s ease-in-out infinite; }
-.aria-head { transform-origin: 100px 105px; animation: ariaIdleHead 4.8s ease-in-out infinite; }
-.aria-eyes { transform-origin: 100px 84px; animation: ariaBlink 4.2s infinite; }
-.aria-hand { transform-origin: 152px 158px; transition: transform .35s ease; }
+/* Expanding voice soundwave ripple rings behind/around 3D avatar */
+.phx-aria-ring::before,
+.phx-aria-ring::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(251, 191, 36, .7);
+  opacity: 0;
+  pointer-events: none;
+}
 
-/* Speaking state: lively head nod, hand gesture, glowing rings */
+.phx-aria-ring.speaking::before { animation: ariaRipple 1.2s ease-out infinite; }
+.phx-aria-ring.speaking::after  { animation: ariaRipple 1.2s ease-out .55s infinite; }
+.phx-aria-ring.listening::before { border-color: rgba(52, 211, 153, .8); animation: ariaRipple 1.2s ease-out infinite; }
+.phx-aria-ring.listening::after  { border-color: rgba(52, 211, 153, .6); animation: ariaRipple 1.2s ease-out .55s infinite; }
+
+/* Speaking state: lively 3D voice movement + glowing halo */
 .phx-aria-ring.speaking {
-  box-shadow: 0 0 0 10px rgba(245, 158, 11, .34), 0 0 40px rgba(196, 181, 253, .9);
+  box-shadow: 0 0 0 10px rgba(245, 158, 11, .34), 0 0 42px rgba(196, 181, 253, .92);
 }
-.phx-aria-ring.speaking .aria-head { animation: ariaSpeakNod .65s ease-in-out infinite; }
-.phx-aria-ring.speaking .aria-hand { animation: ariaWave .85s ease-in-out infinite; }
+.phx-aria-ring.speaking .phx-aria-3d-img {
+  animation: aria3dSpeak .52s ease-in-out infinite;
+  filter: brightness(1.06) saturate(1.08);
+}
 
-/* Listening state: attentive lean & emerald glow */
+/* Listening state: attentive 3D lean-in & emerald glow */
 .phx-aria-ring.listening {
   transform: scale(1.04);
   box-shadow: 0 0 0 12px rgba(34, 197, 94, .32), 0 0 38px rgba(52, 211, 153, .85);
 }
-.phx-aria-ring.listening .aria-head { transform: rotate(-4deg) translateY(2px); animation: none; }
-
-/* Celebrating state: joyful bounce */
-.phx-aria-ring.happy {
-  box-shadow: 0 0 0 12px rgba(251, 191, 36, .45), 0 0 42px rgba(251, 191, 36, .85);
+.phx-aria-ring.listening .phx-aria-3d-img {
+  animation: aria3dListen 1.4s ease-in-out infinite;
 }
-.phx-aria-ring.happy .aria-body { animation: ariaCelebrate .5s ease-in-out 3; }
+
+/* Celebrating state: joyful 3D bounce */
+.phx-aria-ring.happy {
+  box-shadow: 0 0 0 12px rgba(251, 191, 36, .48), 0 0 44px rgba(251, 191, 36, .9);
+}
+.phx-aria-ring.happy .phx-aria-3d-img {
+  animation: aria3dHappy .48s ease-in-out 3;
+  filter: brightness(1.1);
+}
 
 /* Live voice equalizer bars */
 .phx-eq {
@@ -93,11 +116,12 @@
   transform: translateX(-50%);
   display: flex;
   align-items: flex-end;
-  gap: 3px;
-  height: 18px;
-  padding: 3px 8px;
+  gap: 3.5px;
+  height: 20px;
+  padding: 4px 10px;
   border-radius: 999px;
-  background: rgba(15, 10, 35, .65);
+  background: rgba(15, 10, 35, .74);
+  backdrop-filter: blur(4px);
   opacity: 0;
   transition: opacity .2s ease;
 }
@@ -109,7 +133,7 @@
   height: 5px;
   border-radius: 3px;
   background: #fbbf24;
-  animation: eqBounce .45s ease-in-out infinite alternate;
+  animation: eqBounce .4s ease-in-out infinite alternate;
 }
 .phx-aria-ring.listening .phx-eq i { background: #34d399; }
 .phx-eq i:nth-child(2) { animation-delay: .1s; }
@@ -117,16 +141,44 @@
 .phx-eq i:nth-child(4) { animation-delay: .05s; }
 .phx-eq i:nth-child(5) { animation-delay: .18s; }
 
-@keyframes ariaBreathe { 50% { transform: translateY(-2.5px) scaleY(1.012); } }
-@keyframes ariaIdleHead { 0%,100% { transform: rotate(0deg); } 35% { transform: rotate(2.5deg); } 70% { transform: rotate(-2deg); } }
-@keyframes ariaSpeakNod { 0%,100% { transform: rotate(-2deg) translateY(0); } 50% { transform: rotate(3deg) translateY(-2.5px); } }
-@keyframes ariaWave { 0%,100% { transform: rotate(0deg) translateY(0); } 50% { transform: rotate(-14deg) translateY(-10px); } }
-@keyframes ariaCelebrate { 50% { transform: translateY(-7px) scale(1.03); } }
-@keyframes ariaBlink { 0%,92%,100% { transform: scaleY(1); } 96% { transform: scaleY(.08); } }
-@keyframes eqBounce { from { height: 4px; } to { height: 15px; } }
+/* Live spoken phoneme cue pill */
+.phx-cue-pill {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #fef3c7;
+  background: rgba(15, 10, 35, .55);
+  border: 1px solid rgba(251, 191, 36, .45);
+  border-radius: 999px;
+  padding: 3px 10px;
+  min-height: 22px;
+  transition: opacity .2s ease;
+}
+
+@keyframes aria3dIdle {
+  0%, 100% { transform: scale(1.03) translateY(0px) rotate(0deg); }
+  35%      { transform: scale(1.055) translateY(-2.5px) rotate(1.4deg); }
+  70%      { transform: scale(1.04) translateY(-1px) rotate(-1.4deg); }
+}
+@keyframes aria3dSpeak {
+  0%, 100% { transform: scale(1.05) translateY(0px) rotate(-1.8deg); }
+  50%      { transform: scale(1.11) translateY(-4px) rotate(2.2deg); }
+}
+@keyframes aria3dListen {
+  0%, 100% { transform: scale(1.07) translateY(-1px) rotate(-2deg); }
+  50%      { transform: scale(1.1) translateY(-3px) rotate(1deg); }
+}
+@keyframes aria3dHappy {
+  0%, 100% { transform: scale(1.06) translateY(0); }
+  50%      { transform: scale(1.14) translateY(-6px); }
+}
+@keyframes ariaRipple {
+  0%   { transform: scale(1); opacity: .85; }
+  100% { transform: scale(1.26); opacity: 0; }
+}
+@keyframes eqBounce { from { height: 4px; } to { height: 16px; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .aria-body, .aria-head, .aria-eyes, .aria-hand, .phx-eq i { animation: none !important; }
+  .phx-aria-3d-img, .phx-aria-ring::before, .phx-aria-ring::after, .phx-eq i { animation: none !important; }
 }
 
 .phx-aria-badge {
