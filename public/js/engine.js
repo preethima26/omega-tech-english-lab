@@ -728,7 +728,7 @@
             </div>
           </div>
         </div>
-        ${R.i === 0 && !R.gym ? `<p class="obj"><b>${A.pro ? 'Outcome' : 'Today you will'}:</b> ${esc(R.d.o)}</p>` : ''}
+        ${R.i === 0 && !R.gym ? `<p class="obj"><b>${A.pro ? 'Outcome' : 'Today you will'}:</b> ${esc(R.d.o)}</p>${(() => { const vMap = { 'grade1-3': 'little-speakers', 'Little Speakers': 'little-speakers', 'grade4-6': 'word-explorers', 'Word Explorers': 'word-explorers', 'grade7-12': 'speak-up-arena', 'Speak Up Arena': 'speak-up-arena', 'college': 'campus', 'Campus Talk Lab': 'campus', 'pro': 'prospeak', 'ProSpeak': 'prospeak', 'ProSpeak Executive Portal': 'prospeak' }; const vf = vMap[A.id] || vMap[A.key] || vMap[A.title]; return vf ? `<div class="card" style="margin:0 0 16px;padding:12px"><div style="font-weight:700;margin-bottom:8px">🎬 Day ${R.n} Video Lesson</div><video controls playsinline preload="metadata" style="width:100%;border-radius:12px;max-height:360px;background:#000" src="videos/${vf}/day-${String(R.n).padStart(2, '0')}.mp4"></video></div>` : ''; })()}` : ''}
         <div class="stage card" id="stage">
           ${catMeta && catMeta.image ? `<div class="learn-visual-3d"><img src="${esc(s[0] === 'say' || s[0] === 'pairs' ? 'assets/teacher-phonics.jpg' : catMeta.image)}" alt="Learning visual"><div><b>${esc(KIND[s[0]] || s[0])} · ${esc(A.title)}</b><span>${s[0] === 'say' || s[0] === 'pairs' ? 'Ms. Aria says: Listen first, watch your pronunciation, and speak with confidence!' : 'Stay focused, think clearly, and complete this interactive activity.'}</span></div></div>` : ''}
           <span class="kind">${KIND[s[0]] || s[0]}</span><h2>${esc(s[1])}</h2><div id="act"></div>
